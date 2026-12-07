@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Тренажёр первого дня</title>
-<meta name="claude:search" content="Обучающая игра-тренажёр в виде терминала на телефоне: готовит к первому дню интенсива по программированию без интернета. Игрок вводит настоящие команды bash, git и Python в симуляторе командной строки, получает объяснения, примеры, подсказки и разборы ошибок. Тёмный терминал с рядом клавиш как в Termux, письма из будущего и шкала из 4 096 байт. Похоже на интерактивный курс или квест в командной строке.">
+<title>Тренажёр к Бассейну</title>
+<meta name="claude:search" content="Обучающая игра-тренажёр в виде терминала на телефоне: готовит к интенсиву по программированию без интернета. Игрок вводит настоящие команды bash, git и Python в симуляторе командной строки, получает объяснения, примеры, подсказки и разборы ошибок. Тёмный терминал с рядом клавиш как в Termux, письма из будущего и шкала из 4&nbsp;096 байт. Похоже на интерактивный курс или квест в командной строке.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
@@ -204,6 +204,7 @@ body.kb #tbar{display:none}
 .cont b{display:block;font-size:17px}.cont small{font-size:14px;opacity:.85}
 .chs{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .day{font:600 17px/1.25 var(--disp);margin:6px 0 10px}.day small{display:block;font:400 14px/1.4 var(--sans);color:var(--dim);margin-top:4px}
+.ph{list-style:none;padding:18px 4px 4px;margin-top:6px;border-top:1px solid var(--line);font:600 17px/1.25 var(--disp)}.ph:first-child{border-top:0;margin-top:0;padding-top:4px}.ph b{color:var(--mint)}.ph small{display:block;font:400 13px/1.4 var(--sans);color:var(--dim);margin-top:2px}
 .tg{padding:14px 4px 2px;color:var(--coral);font-size:15px;line-height:1.3}.tg b{font-weight:700}.tg small{display:block;color:var(--dim);font-size:12.5px}
 .chr{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--panel);border-radius:14px;padding:8px 10px 8px 12px;min-height:62px}
 .chr .go{border:0;background:transparent;text-align:left;padding:4px 0;display:flex;flex-direction:column;line-height:1.25;min-height:44px;justify-content:center}
@@ -289,13 +290,15 @@ details.about[open] summary{margin-bottom:4px}
   #tbar{cursor:default}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Code is typed character by character: no ligatures (JetBrains Mono would draw != and == as single signs). The font shorthand resets these, so they come last. */
+pre,code,kbd,input,textarea,.chip,.pl,.packet,#ps,#keys button,.cg dt,.wfile,.wbar,.st i,.fld span,td{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
 </style>
 </head>
 <body>
 <div id="app">
   <header id="top">
     <button class="ib" id="bmap" aria-label="Карта глав"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-    <div id="tt"><b>Тренажёр первого дня</b><small>Загружаю…</small></div>
+    <div id="tt"><b>Тренажёр к Бассейну</b><small>Загружаю…</small></div>
     <button class="ib" id="brst" aria-label="Начать главу заново"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button>
     <button class="ib" id="bcheat" aria-label="Шпаргалка команд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h7M9 14h7M9 18h4"/></svg></button>
     <div id="bar"></div>
@@ -316,10 +319,10 @@ details.about[open] summary{margin-bottom:4px}
 
 <section id="intro" class="ov" hidden><div class="in intro">
   <div class="packet" id="ipk"></div>
-  <h1>Тренажёр первого дня Бассейна</h1>
-  <p>Здесь ты заранее, с подсказками, пройдёшь всё, что ждёт тебя в первый день Бассейна: терминал, Git и Python. Команды настоящие, и компьютер отвечает как настоящий.</p>
+  <h1>Тренажёр к Бассейну</h1>
+  <p>Здесь ты заранее и с подсказками попробуешь всё, что пригодится в Бассейне: терминал, Git и Python. Команды настоящие, и компьютер отвечает как настоящий.</p>
   <div class="about" id="iabout"></div>
-  <p>За каждую задачу — байты. Наберёшь 4 096 — откроется вторая часть письма.</p>
+  <p>За каждую решённую задачу ты получаешь очки — здесь они называются байтами. Их видно в полоске вверху и на карте. Соберёшь все 4&nbsp;096 — откроется вторая часть письма из 2030 года.</p>
   <div class="field"><label for="login">Твой логин в терминале</label><input id="login" maxlength="16" value="pir" autocapitalize="none" autocorrect="off" spellcheck="false"><small>Маленькие латинские буквы и цифры. В терминале будет так: <span id="lprev">pir@campus</span></small></div>
   <ol>
     <li>Команды пишешь в поле внизу. Над ним — ряд кнопок: Tab, стрелки и символы, которые на телефоне трудно найти.</li>
@@ -328,20 +331,20 @@ details.about[open] summary{margin-bottom:4px}
   </ol>
   <div class="honest">Проходи тренажёр до Бассейна. В сам Бассейн подсказки с телефона — против правил: там помогают только справочники, встроенная справка программ и пиры.</div>
   <button class="btn main" id="istart">Начать</button>
-  <p class="fine">Неофициальный тренажёр по описанию первого дня. Адреса и файлы здесь учебные — в Бассейне они будут другими. Bash в терминале — <a href="https://github.com/vercel-labs/just-bash">just-bash</a> (Apache-2.0), Python — настоящий CPython 3.12 через <a href="https://pyodide.org">Pyodide</a> (MPL-2.0), он загружается при первом запуске.</p>
+  <p class="fine">Неофициальный тренажёр по заданиям Бассейна. Адреса и файлы здесь учебные — в Бассейне они будут другими. Bash в терминале — <a href="https://github.com/vercel-labs/just-bash">just-bash</a> (Apache-2.0), Python — настоящий CPython 3.12 через <a href="https://pyodide.org">Pyodide</a> (MPL-2.0), он загружается при первом запуске.</p>
 </div></section>
 
 <section id="map" class="ov" hidden><div class="in">
   <div class="ovh"><h2>Карта</h2><button class="x" id="mclose" aria-label="Закрыть карту">✕</button></div>
-  <div class="lab">Обратный канал · сегмент 2 из 2</div>
+  <div class="lab">Твои байты — очки за решённые задачи</div>
   <div class="bytes" id="mbytes"></div>
   <div class="buf" id="mbuf" aria-hidden="true"></div>
   <button class="cont" id="mcont"></button>
   <div class="day" id="mday"></div>
   <ol class="chs" id="mlist"></ol>
   <details class="about" id="mabout"><summary>Что такое Бассейн, пир и письмо из 2030?</summary></details>
-  <div class="more"><button class="btn" id="msand">Песочница</button><button class="btn" id="mcheat">Шпаргалка</button><button class="btn" id="mletter" hidden>Вторая часть письма</button><button class="btn" id="mtr">Пояснения на русском: вкл</button><button class="btn" id="mreset">Сбросить прогресс</button></div>
-  <p class="fine">Неофициальный тренажёр по описанию первого дня. Адреса и файлы здесь учебные — в Бассейне они будут другими. Bash в терминале — <a href="https://github.com/vercel-labs/just-bash">just-bash</a> (Apache-2.0), Python — настоящий CPython 3.12 через <a href="https://pyodide.org">Pyodide</a> (MPL-2.0), он загружается при первом запуске.</p>
+  <div class="more"><button class="btn" id="msand">Песочница</button><button class="btn" id="mcheat">Шпаргалка</button><button class="btn" id="mletter" hidden>Вторая часть письма</button><button class="btn" id="mletter2" hidden>Письмо после проекта 2</button><button class="btn" id="mtr">Пояснения на русском: вкл</button><button class="btn" id="mreset">Сбросить прогресс</button></div>
+  <p class="fine">Неофициальный тренажёр по заданиям Бассейна. Адреса и файлы здесь учебные — в Бассейне они будут другими. Bash в терминале — <a href="https://github.com/vercel-labs/just-bash">just-bash</a> (Apache-2.0), Python — настоящий CPython 3.12 через <a href="https://pyodide.org">Pyodide</a> (MPL-2.0), он загружается при первом запуске.</p>
 </div></section>
 
 <section id="cheat" class="ov" hidden><div class="in">
@@ -361,11 +364,11 @@ details.about[open] summary{margin-bottom:4px}
 </section>
 
 <template id="tabout">
-  <p><b>Бассейн</b> — это вступительный отбор в «Школу 21», бесплатную школу программирования. Он идёт как интенсив: каждый день — новый проект с заданиями. Лекций и учителей нет: разбираешься сама — по справочникам, встроенной справке программ и вместе с другими участниками. На 5-й и 12-й день — экзамены. По итогам Бассейна решают, возьмут ли тебя учиться дальше.</p>
-  <p><b>Почему «Бассейн»?</b> «Школа 21» устроена по образцу французской школы 42, где такой отбор называется piscine — «бассейн»: тебя бросают в воду, и плавать ты учишься сама. Плавать по-настоящему не придётся.</p>
+  <p><b>Бассейн</b> — вступительный интенсив «Школы 21», бесплатной школы программирования. Каждый день — новый проект с заданиями и без лекций: разбираешься сама — по справочникам, встроенной справке программ и вместе с другими участниками.</p>
+  <p><b>Почему «Бассейн»?</b> «Школа 21» устроена по образцу французской школы 42, где такой интенсив называется piscine — «бассейн»: тебя бросают в воду, и плавать ты учишься сама. Плавать по-настоящему не придётся.</p>
   <p><b>Пир</b> (от англ. peer — «равный») — так называют участников. Пиры учат друг друга и проверяют работы друг друга.</p>
-  <p><b>Письмо из 2030 года</b> — сюжет задания первого дня: оно начинается с письма, которое пишет тебе ты сама из будущего. Тренажёр продолжает эту историю: письмо лежит на рабочем столе, по ходу приходят «пакеты из 2030», а каждая выполненная задача — это байты. Наберёшь 4 096 — откроется вторая часть письма.</p>
-  <p><b>Капсула</b> — учебный репозиторий тренажёра. В Бассейне вместо неё будет проект дня с банком вопросов <code>datasets/bank.csv</code>. Здесь та же работа, но на списке профессий — чтобы ты научилась, а не получила готовые ответы.</p>
+  <p><b>Письмо из 2030 года</b> — история из описания заданий Бассейна: тебе пишет ты сама из будущего. Тренажёр её продолжает: первая часть письма лежит на рабочем столе (файл <code>letter.txt</code>), а по ходу приходят «пакеты из 2030». За каждую решённую задачу — очки, они называются байтами. Соберёшь все 4&nbsp;096 — откроется вторая, последняя часть письма.</p>
+  <p><b>Капсула</b> — учебный проект тренажёра (папка <code>capsule</code>). В Бассейне ты будешь чинить, считать и проверять файл с вопросами <code>datasets/bank.csv</code>. В тренажёре вместо него похожий файл — список профессий <code>datasets/professions.csv</code>. Команды и приёмы те же, меняются только данные. Во втором проекте — папка <code>capsule2</code>: программа на Python читает этот список так же, как в Бассейне программа будет читать банк вопросов.</p>
 </template>
 
 <div id="dlg" hidden><div class="in"><p id="dtext"></p><div class="row"><button class="btn main" id="dyes">Да</button><button class="btn" id="dno">Отмена</button></div></div></div>
@@ -2051,7 +2054,7 @@ just-bash/dist/bundle/browser.js:
 */
 </script>
 <script>window.PT = window.PT || {};
-PT.HARNESS_PY = "# Harness that runs learner code inside Pyodide (real CPython 3.12) the way a terminal would.\n# Input is replayed: a run that needs a line which has not been typed yet stops with _NeedInput,\n# the page asks the learner, and the program is run again from the start with one more line.\nimport builtins, codeop, io, linecache, os, sys, traceback, types\n\nHARNESS = \"<harness>\"\n\n\nclass _NeedInput(BaseException):\n    pass\n\n\nclass _Runaway(BaseException):\n    pass\n\n\nclass _Stdin(io.TextIOBase):\n    def __init__(self, lines, eof, interactive, intr):\n        self._lines = list(lines)\n        self._eof = eof\n        self._interactive = interactive\n        self._intr = intr\n        self.used = 0\n\n    def readable(self):\n        return True\n\n    def _next(self):\n        if self._lines:\n            self.used += 1\n            return self._lines.pop(0)\n        if self._intr:\n            raise KeyboardInterrupt\n        if self._eof or not self._interactive:\n            return None\n        raise _NeedInput\n\n    def readline(self, size=-1):\n        line = self._next()\n        return \"\" if line is None else line + \"\\n\"\n\n    def read(self, size=-1):\n        parts = []\n        while True:\n            line = self._next()\n            if line is None:\n                return \"\".join(parts)\n            parts.append(line + \"\\n\")\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        line = self.readline()\n        if line == \"\":\n            raise StopIteration\n        return line\n\n\ndef _make_input(stdin, out):\n    def input(prompt=\"\"):\n        if prompt != \"\":\n            out.write(str(prompt))\n        line = stdin._next()\n        if line is None:\n            raise EOFError(\"EOF when reading a line\")\n        return line\n    return input\n\n\ndef _limit(max_lines):\n    count = [0]\n\n    def tracer(frame, event, arg):\n        if event == \"line\" and frame.f_code.co_filename != HARNESS:\n            count[0] += 1\n            if count[0] > max_lines:\n                raise _Runaway\n        return tracer\n    return tracer\n\n\ndef _format(exc):\n    tb = exc.__traceback__\n    while tb is not None and tb.tb_frame.f_code.co_filename == HARNESS:\n        tb = tb.tb_next\n    exc = exc.with_traceback(tb)\n    te = traceback.TracebackException.from_exception(exc)\n    te.stack = traceback.StackSummary.from_list([f for f in te.stack if f.filename != HARNESS])\n    return \"\".join(te.format())\n\n\ndef _setup_io(lines, eof, interactive, intr):\n    out = io.StringIO()\n    stdin = _Stdin(lines, eof, interactive, intr)\n    return out, stdin\n\n\ndef run_program(src, filename, argv, lines, eof, interactive, intr, executable, cwd, max_lines=300000):\n    \"\"\"Returns dict(out, err, code, need).\"\"\"\n    out, stdin = _setup_io(lines, eof, interactive, intr)\n    err = io.StringIO()\n    saved = (sys.stdout, sys.stderr, sys.stdin, sys.argv, builtins.input, sys.executable)\n    sys.stdout, sys.stderr, sys.stdin, sys.argv = out, err, stdin, list(argv)\n    builtins.input = _make_input(stdin, out)\n    sys.executable = executable\n    linecache.checkcache()\n    try:\n        os.chdir(cwd)\n    except OSError:\n        pass\n    main = types.ModuleType(\"__main__\")\n    main.__file__ = filename\n    main.__builtins__ = builtins\n    sys.modules[\"__main__\"] = main\n    code = 0\n    need = False\n    err_type = None\n    try:\n        try:\n            compiled = compile(src, filename, \"exec\")\n        except SyntaxError as e:\n            err.write(\"\".join(traceback.format_exception_only(type(e), e)))\n            code = 1\n            err_type = type(e).__name__\n        else:\n            sys.settrace(_limit(max_lines))\n            try:\n                exec(compiled, main.__dict__)\n            finally:\n                sys.settrace(None)\n    except _NeedInput:\n        need = True\n    except _Runaway:\n        err.write(\"[тренажёр] программа работала слишком долго — похоже на бесконечный цикл. Остановлено, как по Ctrl+C.\\n\")\n        code = 130\n    except SystemExit as e:\n        c = e.code\n        if c is None:\n            code = 0\n        elif isinstance(c, int):\n            code = c\n        else:\n            err.write(str(c) + \"\\n\")\n            code = 1\n    except KeyboardInterrupt as e:\n        err.write(_format(e))\n        code = 130\n        err_type = \"KeyboardInterrupt\"\n    except BaseException as e:\n        err.write(_format(e))\n        code = 1\n        err_type = type(e).__name__\n    finally:\n        sys.stdout, sys.stderr, sys.stdin, sys.argv, builtins.input, sys.executable = saved\n    return {\"out\": out.getvalue(), \"err\": err.getvalue(), \"code\": code, \"need\": need, \"err_type\": err_type}\n\n\nclass Repl:\n    def __init__(self, executable):\n        self.ns = {\"__name__\": \"__main__\", \"__builtins__\": builtins}\n        self.executable = executable\n        self.buf = []\n\n    def more(self, line):\n        \"\"\"Feed one typed line. Returns 'more' when a block continues, else the source to run.\"\"\"\n        self.buf.append(line)\n        src = \"\\n\".join(self.buf)\n        try:\n            code = codeop.compile_command(src, \"<stdin>\", \"single\")\n        except (SyntaxError, OverflowError, ValueError):\n            code = True\n        if code is None and line.strip() != \"\":\n            return None\n        self.buf = []\n        return src\n\n    def var_info(self, name):\n        if name not in self.ns:\n            return None\n        value = self.ns[name]\n        return {\"repr\": repr(value), \"is_str\": isinstance(value, str)}\n\n    def run(self, src, lines, eof, intr, max_lines=300000):\n        \"\"\"Returns dict(out, err, need, exit, code, value_repr, is_str, err_type).\"\"\"\n        out, stdin = _setup_io(lines, eof, True, intr)\n        err = io.StringIO()\n        saved = (sys.stdout, sys.stderr, sys.stdin, builtins.input, sys.executable, sys.displayhook)\n        shown = {\"value\": None, \"has\": False}\n\n        def hook(value):\n            if value is None:\n                return\n            shown[\"value\"] = value\n            shown[\"has\"] = True\n            builtins._ = value\n            out.write(repr(value) + \"\\n\")\n\n        snapshot = dict(self.ns)\n        sys.stdout, sys.stderr, sys.stdin = out, err, stdin\n        builtins.input = _make_input(stdin, out)\n        sys.executable = self.executable\n        sys.displayhook = hook\n        res = {\"need\": False, \"exit\": False, \"code\": 0, \"err_type\": None}\n        try:\n            try:\n                compiled = compile(src, \"<stdin>\", \"single\")\n            except SyntaxError as e:\n                err.write(\"\".join(traceback.format_exception_only(type(e), e)))\n                res[\"err_type\"] = type(e).__name__\n            else:\n                sys.settrace(_limit(max_lines))\n                try:\n                    exec(compiled, self.ns)\n                finally:\n                    sys.settrace(None)\n        except _NeedInput:\n            self.ns.clear()\n            self.ns.update(snapshot)\n            res[\"need\"] = True\n        except _Runaway:\n            err.write(\"[тренажёр] слишком долго — похоже на бесконечный цикл. Остановлено.\\n\")\n            res[\"err_type\"] = \"KeyboardInterrupt\"\n        except SystemExit as e:\n            res[\"exit\"] = True\n            res[\"code\"] = e.code if isinstance(e.code, int) else (0 if e.code is None else 1)\n        except BaseException as e:\n            err.write(_format(e))\n            res[\"err_type\"] = type(e).__name__\n        finally:\n            sys.stdout, sys.stderr, sys.stdin, builtins.input, sys.executable, sys.displayhook = saved\n        res[\"out\"] = out.getvalue()\n        res[\"err\"] = err.getvalue()\n        res[\"has_value\"] = shown[\"has\"]\n        res[\"value_repr\"] = repr(shown[\"value\"]) if shown[\"has\"] else None\n        res[\"is_str\"] = isinstance(shown[\"value\"], str) if shown[\"has\"] else False\n        return res\n\n\ndef pydoc_text(name):\n    import pydoc\n    try:\n        obj, _ = pydoc.resolve(name)\n    except ImportError:\n        return None\n    return pydoc.render_doc(obj, \"Help on %s:\", renderer=pydoc.plaintext)\n";
+PT.HARNESS_PY = "# Harness that runs learner code inside Pyodide (real CPython 3.12) the way a terminal would.\n# Input is replayed: a run that needs a line which has not been typed yet stops with _NeedInput,\n# the page asks the learner, and the program is run again from the start with one more line.\nimport builtins, codeop, importlib, io, linecache, os, sys, traceback, types\n\nHARNESS = \"<harness>\"\n# The learner edits files between runs: never cache bytecode, and forget learner modules before each run.\nsys.dont_write_bytecode = True\n_BASE_PATH = list(sys.path)\n\n\ndef _fresh_imports(first):\n    \"\"\"sys.path as python3 builds it (the script's folder first) and no learner modules left from a past run.\"\"\"\n    for name, mod in list(sys.modules.items()):\n        where = getattr(mod, \"__file__\", None) or \"\"\n        if where.startswith(\"/home/\") or where.startswith(\"/tmp/\"):\n            del sys.modules[name]\n    importlib.invalidate_caches()\n    sys.path[:] = [first] + _BASE_PATH\n\n\nclass _NeedInput(BaseException):\n    pass\n\n\nclass _Runaway(BaseException):\n    pass\n\n\nclass _Stdin(io.TextIOBase):\n    def __init__(self, lines, eof, interactive, intr):\n        self._lines = list(lines)\n        self._eof = eof\n        self._interactive = interactive\n        self._intr = intr\n        self.used = 0\n\n    def readable(self):\n        return True\n\n    def _next(self):\n        if self._lines:\n            self.used += 1\n            return self._lines.pop(0)\n        if self._intr:\n            raise KeyboardInterrupt\n        if self._eof or not self._interactive:\n            return None\n        raise _NeedInput\n\n    def readline(self, size=-1):\n        line = self._next()\n        return \"\" if line is None else line + \"\\n\"\n\n    def read(self, size=-1):\n        parts = []\n        while True:\n            line = self._next()\n            if line is None:\n                return \"\".join(parts)\n            parts.append(line + \"\\n\")\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        line = self.readline()\n        if line == \"\":\n            raise StopIteration\n        return line\n\n\ndef _make_input(stdin, out):\n    def input(prompt=\"\"):\n        if prompt != \"\":\n            out.write(str(prompt))\n        line = stdin._next()\n        if line is None:\n            raise EOFError(\"EOF when reading a line\")\n        return line\n    return input\n\n\ndef _limit(max_lines):\n    count = [0]\n\n    def tracer(frame, event, arg):\n        if event == \"line\" and frame.f_code.co_filename != HARNESS:\n            count[0] += 1\n            if count[0] > max_lines:\n                raise _Runaway\n        return tracer\n    return tracer\n\n\ndef _format(exc):\n    tb = exc.__traceback__\n    while tb is not None and tb.tb_frame.f_code.co_filename == HARNESS:\n        tb = tb.tb_next\n    exc = exc.with_traceback(tb)\n    te = traceback.TracebackException.from_exception(exc)\n    te.stack = traceback.StackSummary.from_list([f for f in te.stack if f.filename != HARNESS])\n    return \"\".join(te.format())\n\n\ndef _setup_io(lines, eof, interactive, intr):\n    out = io.StringIO()\n    stdin = _Stdin(lines, eof, interactive, intr)\n    return out, stdin\n\n\ndef run_program(src, filename, argv, lines, eof, interactive, intr, executable, cwd, max_lines=300000):\n    \"\"\"Returns dict(out, err, code, need).\"\"\"\n    out, stdin = _setup_io(lines, eof, interactive, intr)\n    err = io.StringIO()\n    saved = (sys.stdout, sys.stderr, sys.stdin, sys.argv, builtins.input, sys.executable)\n    saved_path = list(sys.path)\n    sys.stdout, sys.stderr, sys.stdin, sys.argv = out, err, stdin, list(argv)\n    builtins.input = _make_input(stdin, out)\n    sys.executable = executable\n    linecache.checkcache()\n    try:\n        os.chdir(cwd)\n    except OSError:\n        pass\n    _fresh_imports(os.path.dirname(filename) if filename.startswith(\"/\") else \"\")\n    main = types.ModuleType(\"__main__\")\n    main.__file__ = filename\n    main.__builtins__ = builtins\n    sys.modules[\"__main__\"] = main\n    code = 0\n    need = False\n    err_type = None\n    try:\n        try:\n            compiled = compile(src, filename, \"exec\")\n        except SyntaxError as e:\n            err.write(\"\".join(traceback.format_exception_only(type(e), e)))\n            code = 1\n            err_type = type(e).__name__\n        else:\n            sys.settrace(_limit(max_lines))\n            try:\n                exec(compiled, main.__dict__)\n            finally:\n                sys.settrace(None)\n    except _NeedInput:\n        need = True\n    except _Runaway:\n        err.write(\"[тренажёр] программа работала слишком долго — похоже на бесконечный цикл. Остановлено, как по Ctrl+C.\\n\")\n        code = 130\n    except SystemExit as e:\n        c = e.code\n        if c is None:\n            code = 0\n        elif isinstance(c, int):\n            code = c\n        else:\n            err.write(str(c) + \"\\n\")\n            code = 1\n    except KeyboardInterrupt as e:\n        err.write(_format(e))\n        code = 130\n        err_type = \"KeyboardInterrupt\"\n    except BaseException as e:\n        err.write(_format(e))\n        code = 1\n        err_type = type(e).__name__\n    finally:\n        sys.stdout, sys.stderr, sys.stdin, sys.argv, builtins.input, sys.executable = saved\n        sys.path[:] = saved_path\n    return {\"out\": out.getvalue(), \"err\": err.getvalue(), \"code\": code, \"need\": need, \"err_type\": err_type}\n\n\nclass Repl:\n    def __init__(self, executable, cwd=\"/\"):\n        self.ns = {\"__name__\": \"__main__\", \"__builtins__\": builtins}\n        self.executable = executable\n        self.cwd = cwd\n        self.buf = []\n\n    def more(self, line):\n        \"\"\"Feed one typed line. Returns 'more' when a block continues, else the source to run.\"\"\"\n        self.buf.append(line)\n        src = \"\\n\".join(self.buf)\n        try:\n            code = codeop.compile_command(src, \"<stdin>\", \"single\")\n        except (SyntaxError, OverflowError, ValueError):\n            code = True\n        if code is None and line.strip() != \"\":\n            return None\n        self.buf = []\n        return src\n\n    def var_info(self, name):\n        if name not in self.ns:\n            return None\n        value = self.ns[name]\n        return {\"repr\": repr(value), \"is_str\": isinstance(value, str)}\n\n    def run(self, src, lines, eof, intr, max_lines=300000):\n        \"\"\"Returns dict(out, err, need, exit, code, value_repr, is_str, err_type).\"\"\"\n        out, stdin = _setup_io(lines, eof, True, intr)\n        err = io.StringIO()\n        saved = (sys.stdout, sys.stderr, sys.stdin, builtins.input, sys.executable, sys.displayhook)\n        shown = {\"value\": None, \"has\": False}\n\n        def hook(value):\n            if value is None:\n                return\n            shown[\"value\"] = value\n            shown[\"has\"] = True\n            builtins._ = value\n            out.write(repr(value) + \"\\n\")\n\n        snapshot = dict(self.ns)\n        try:\n            os.chdir(self.cwd)\n        except OSError:\n            pass\n        saved_path = list(sys.path)\n        sys.path[:] = [\"\"] + _BASE_PATH\n        sys.stdout, sys.stderr, sys.stdin = out, err, stdin\n        builtins.input = _make_input(stdin, out)\n        sys.executable = self.executable\n        sys.displayhook = hook\n        res = {\"need\": False, \"exit\": False, \"code\": 0, \"err_type\": None}\n        try:\n            try:\n                compiled = compile(src, \"<stdin>\", \"single\")\n            except SyntaxError as e:\n                err.write(\"\".join(traceback.format_exception_only(type(e), e)))\n                res[\"err_type\"] = type(e).__name__\n            else:\n                sys.settrace(_limit(max_lines))\n                try:\n                    exec(compiled, self.ns)\n                finally:\n                    sys.settrace(None)\n        except _NeedInput:\n            self.ns.clear()\n            self.ns.update(snapshot)\n            res[\"need\"] = True\n        except _Runaway:\n            err.write(\"[тренажёр] слишком долго — похоже на бесконечный цикл. Остановлено.\\n\")\n            res[\"err_type\"] = \"KeyboardInterrupt\"\n        except SystemExit as e:\n            res[\"exit\"] = True\n            res[\"code\"] = e.code if isinstance(e.code, int) else (0 if e.code is None else 1)\n        except BaseException as e:\n            err.write(_format(e))\n            res[\"err_type\"] = type(e).__name__\n        finally:\n            sys.stdout, sys.stderr, sys.stdin, builtins.input, sys.executable, sys.displayhook = saved\n            sys.path[:] = saved_path\n        res[\"out\"] = out.getvalue()\n        res[\"err\"] = err.getvalue()\n        res[\"has_value\"] = shown[\"has\"]\n        res[\"value_repr\"] = repr(shown[\"value\"]) if shown[\"has\"] else None\n        res[\"is_str\"] = isinstance(shown[\"value\"], str) if shown[\"has\"] else False\n        return res\n\n\ndef pydoc_text(name):\n    import pydoc\n    try:\n        obj, _ = pydoc.resolve(name)\n    except ImportError:\n        return None\n    return pydoc.render_doc(obj, \"Help on %s:\", renderer=pydoc.plaintext)\n";
 /* ===== py.js ===== */
 /* Mini-Python for the trainer: a careful subset (strings, numbers, lists, tuples, sets,
    if/elif/else, for, while, try/except, input/print) with CPython-like messages. */
@@ -3219,6 +3222,15 @@ const eisdir = (op, p) => new Error("EISDIR: illegal operation on a directory, "
 const enotdir = (op, p) => new Error("ENOTDIR: not a directory, " + op + " '" + p + "'");
 const decoder = typeof TextDecoder !== 'undefined' ? new TextDecoder() : null;
 const asText = c => typeof c === 'string' ? c : (decoder ? decoder.decode(c) : String(c));
+const strict = typeof TextDecoder !== 'undefined' ? new TextDecoder('utf-8', { fatal: true }) : null;
+const isBin = o => o === 'binary' || !!(o && typeof o === 'object' && o.encoding === 'binary');
+/* A "binary" string carries one char per byte. Decode it as UTF-8 when it is valid UTF-8, otherwise keep it. */
+function fromBinary(c) {
+  if (typeof c !== 'string' || !strict || !/[\x80-\xff]/.test(c)) return c;
+  const u = new Uint8Array(c.length);
+  for (let i = 0; i < c.length; i++) { const k = c.charCodeAt(i); if (k > 255) return c; u[i] = k; }
+  try { return strict.decode(u); } catch (e) { return c; }
+}
 function absPath(p) {
   const parts = [];
   for (const seg of String(p).split('/')) { if (!seg || seg === '.') continue; if (seg === '..') parts.pop(); else parts.push(seg); }
@@ -3233,7 +3245,8 @@ class VfsFs {
   }
   async readFile(p) { const n = this.get(p); if (!n) throw enoent('open', p); if (n.d) throw eisdir('read', p); return n.t; }
   async readFileBuffer(p) { return enc.encode(await this.readFile(p)); }
-  async writeFile(p, content) {
+  async writeFile(p, content, opts) {
+    if (isBin(opts)) content = fromBinary(content);
     const a = absPath(p); const parent = this.parentOf(a, 'open'); const name = split(a)[1];
     const ex = parent.c[name]; if (ex && ex.d) throw eisdir('open', p);
     if (ex) { ex.t = asText(content); delete ex.prog; ex.m = Date.now(); } else parent.c[name] = Fl(asText(content), { m: Date.now() });
@@ -3243,7 +3256,7 @@ class VfsFs {
     const parent = node(this.S, split(a)[0]); if (!parent || !parent.d) return;
     parent.c[split(a)[1]] = Fl(asText(content), { x: true });
   }
-  async appendFile(p, content) { const n = this.get(p); if (n && n.f) { n.t += asText(content); n.m = Date.now(); return; } return this.writeFile(p, content); }
+  async appendFile(p, content, opts) { if (isBin(opts)) content = fromBinary(content); const n = this.get(p); if (n && n.f) { n.t += asText(content); n.m = Date.now(); return; } return this.writeFile(p, content); }
   async exists(p) { return !!this.get(p); }
   async stat(p) {
     const n = this.get(p); if (!n) throw enoent('stat', p);
@@ -3317,11 +3330,12 @@ CMD.python3 = async (a, ctx) => {
     if (ctx.tty) { await ctx.io.pager(doc); return ok(''); }
     return ok(doc);
   }
+  if (PT.pyb.kind() === 'mini' && S.remoteRepo && S.remoteRepo.realPy) return fail('[тренажёр] Для второго проекта нужен настоящий Python, а он здесь не загрузился. Проверь интернет и перезагрузи страницу.', 1);
   let src, file, argv;
   if (a[0] === '-c') { src = a[1] || ''; file = '<string>'; argv = ['-c'].concat(a.slice(2)); }
   else if (!a.length) {
     if (ctx.stdin !== null) { src = ctx.stdin; file = '<stdin>'; argv = ['']; }
-    else { S.py = PT.pyb.newRepl(exe); return { out: BANNER(PT.pyb.version()), code: 0, repl: true }; }
+    else { S.py = PT.pyb.newRepl(exe, S.cwd); return { out: BANNER(PT.pyb.version()), code: 0, repl: true }; }
   } else {
     file = norm(S, a[0]); const n = node(S, file);
     if (!n) return fail("python3: can't open file '" + file + "': [Errno 2] No such file or directory", 2);
@@ -3392,13 +3406,13 @@ const GIT = {};
 GIT.clone = (a, ctx) => {
   const S = ctx.S; const args = a.filter(x => !x.startsWith('-'));
   if (!args.length) return fail('fatal: You must specify a repository to clone.\n\nusage: git clone [<options>] [--] <repo> [<dir>]', 129);
-  const url = args[0]; const R = S.remoteRepo;
+  const url = args[0]; const R = S.remoteRepo; const RN = R.name || 'capsule';
   const nm = url.replace(/\/$/, '').replace(/\.git$/, '').split(/[\/:]/).pop();
   const dir = args[1] || nm;
   const target = norm(S, dir); const ex = node(S, target);
   if (ex && (!ex.d || Object.keys(ex.c).length)) return fail("fatal: destination path '" + dir + "' already exists and is not an empty directory.", 128);
-  const okUrl = /^(git@gitlab\.capsule:|https:\/\/gitlab\.capsule\/|ssh:\/\/git@gitlab\.capsule\/)pir\/capsule(\.git)?\/?$/.test(url.replace(/\/\/+/g, '//').replace('pir/', 'pir/'));
-  const userUrl = new RegExp('^(git@gitlab\\.capsule:|https://gitlab\\.capsule/)' + S.user + '/capsule(\\.git)?/?$').test(url);
+  const okUrl = new RegExp('^(git@gitlab\\.capsule:|https://gitlab\\.capsule/|ssh://git@gitlab\\.capsule/)pir/' + RN + '(\\.git)?/?$').test(url.replace(/\/\/+/g, '//'));
+  const userUrl = new RegExp('^(git@gitlab\\.capsule:|https://gitlab\\.capsule/)' + S.user + '/' + RN + '(\\.git)?/?$').test(url);
   if (!okUrl && !userUrl) {
     if (!/gitlab\.capsule/.test(url)) return { out: "Cloning into '" + dir + "'...\n", err: (url.includes('@') || url.includes('://') ? 'ssh: Could not resolve hostname ' + (url.split('@').pop().split(/[:/]/)[0]) + ': Name or service not known\n' : "fatal: repository '" + url + "' does not exist\n") + 'fatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\n', code: 128 };
     return { out: "Cloning into '" + dir + "'...\n", err: "ERROR: The project you were looking for could not be found or you don't have permission to view it.\n\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\n", code: 128 };
@@ -3593,16 +3607,16 @@ GIT.push = (a, ctx, g) => {
     b = g.HEAD;
   }
   if (b === 'HEAD') b = g.HEAD;
-  if (!g.heads[b]) return fail('error: src refspec ' + b + ' does not match any\nerror: failed to push some refs to \'gitlab.capsule:pir/capsule.git\'', 1);
+  if (!g.heads[b]) return fail('error: src refspec ' + b + ' does not match any\nerror: failed to push some refs to \'gitlab.capsule:pir/' + (S.remoteRepo.name || 'capsule') + '.git\'', 1);
   const local = g.heads[b], rem = g.remote[b];
-  const urlShow = 'gitlab.capsule:pir/capsule.git';
+  const urlShow = 'gitlab.capsule:pir/' + (S.remoteRepo.name || 'capsule') + '.git';
   if (rem === local) { if (u) g.upstream[b] = b; return { out: '', err: 'Everything up-to-date\n', code: 0 }; }
   const newc = commitsOf(g, local).map(c => c.id); const k = rem ? newc.indexOf(rem) : newc.length;
   if (rem && k < 0) return fail(' ! [rejected]        ' + b + ' -> ' + b + ' (non-fast-forward)\nerror: failed to push some refs', 1);
   const cnt = rem ? k : Math.max(1, newc.length - (g.remote.master ? commitsOf(g, g.remote.master).length : 0));
   const objs = cnt * 3 + 1;
   let o = 'Enumerating objects: ' + (objs + 3) + ', done.\nCounting objects: 100% (' + (objs + 3) + '/' + (objs + 3) + '), done.\nDelta compression using up to 8 threads\nCompressing objects: 100% (' + objs + '/' + objs + '), done.\nWriting objects: 100% (' + objs + '/' + objs + '), ' + (380 + cnt * 37) + ' bytes | ' + (380 + cnt * 37) + '.00 KiB/s, done.\nTotal ' + objs + ' (delta 1), reused 0 (delta 0), pack-reused 0\n';
-  if (!rem) o += 'remote: \nremote: To create a merge request for ' + b + ', visit:\nremote:   https://gitlab.capsule/pir/capsule/-/merge_requests/new?merge_request%5Bsource_branch%5D=' + b + '\nremote: \n';
+  if (!rem) o += 'remote: \nremote: To create a merge request for ' + b + ', visit:\nremote:   https://gitlab.capsule/pir/' + (S.remoteRepo.name || 'capsule') + '/-/merge_requests/new?merge_request%5Bsource_branch%5D=' + b + '\nremote: \n';
   o += 'To ' + urlShow + '\n' + (rem ? '   ' + rem.slice(0, 7) + '..' + local.slice(0, 7) + '  ' + b + ' -> ' + b : ' * [new branch]      ' + b + ' -> ' + b) + '\n';
   g.remote[b] = local; S.remoteRepo.heads[b] = local; Object.assign(S.remoteRepo.commits, g.commits);
   if (u) { g.upstream[b] = b; o += "branch '" + b + "' set up to track 'origin/" + b + "'.\n"; }
@@ -3846,9 +3860,9 @@ PT.pyb = {
     const r = toJs(H.get('run_program')(o.src, o.file, py.toPy(o.argv), py.toPy(st.q), !!st.eof, !!st.interactive, !!st.intr, o.exe, o.cwd || '/'));
     return { out: r.out, err: r.err, code: r.code, need: r.need, errType: r.err_type || null };
   },
-  newRepl(exe) {
+  newRepl(exe, cwd) {
     if (state !== 'ready') return mini.newRepl(exe);
-    return { obj: H.get('Repl')(exe), exe, more: false };
+    return { obj: H.get('Repl')(exe, cwd || '/'), exe, more: false };
   },
   feed(R, line) {
     if (R.mini) { const s = mini.feed(R, line); R.more = s === null; return s; }
@@ -3894,6 +3908,26 @@ G.PT.PYDOC_OFFLINE = {
  "sorted": "Help on built-in function sorted in module builtins:\n\nsorted(iterable, /, *, key=None, reverse=False)\n    Return a new list containing all items from the iterable in ascending order.\n\n    A custom key function can be supplied to customize the sort order, and the\n    reverse flag can be set to request the result in descending order.\n",
  "repr": "Help on built-in function repr in module builtins:\n\nrepr(obj, /)\n    Return the canonical string representation of the object.\n\n    For many object types, including most builtins, eval(repr(obj)) == obj.\n",
  "int": "Help on class int in module builtins:\n\nclass int(object)\n |  int([x]) -> integer\n |  int(x, base=10) -> integer\n |\n |  Convert a number or string to an integer, or return 0 if no arguments\n |  are given.  If x is a number, return x.__int__().  For floating-point\n |  numbers, this truncates towards zero.\n |\n |  If x is not a number or if base is given, then x must be a string,\n |  bytes, or bytearray instance representing an integer literal in the\n |  given base.  The literal can be preceded by '+' or '-' and be surrounded\n |  by whitespace.  The base defaults to 10.  Valid bases are 0 and 2-36.\n |  Base 0 means to interpret the base from the string as an integer literal.\n |  >>> int('0b100', base=0)\n |  4\n |\n |  Built-in subclasses:\n |      bool\n |\n |  Methods defined here:\n |\n |  __abs__(self, /)\n |      abs(self)\n |\n |  __add__(self, value, /)\n |      Return self+value.\n |\n |  __and__(self, value, /)\n |      Return self&value.\n |\n |  __bool__(self, /)\n |      True if self else False\n |\n |  __ceil__(...)\n |      Ceiling of an Integral returns itself.\n |\n |  __divmod__(self, value, /)\n |      Return divmod(self, value).\n |\n |  __eq__(self, value, /)\n |      Return self==value.\n |\n |  __float__(self, /)\n |      float(self)\n |\n |  __floor__(...)\n |      Flooring an Integral returns itself.\n |\n |  __floordiv__(self, value, /)\n |      Return self//value.\n |\n |  __format__(self, format_spec, /)\n |      Convert to a string according to format_spec.\n |\n |  __ge__(self, value, /)\n |      Return self>=value.\n |\n |  __getattribute__(self, name, /)\n |      Return getattr(self, name).\n |\n |  __getnewargs__(self, /)\n |\n |  __gt__(self, value, /)\n |      Return self>value.\n |\n |  __hash__(self, /)\n |      Return hash(self).\n |\n |  __index__(self, /)\n |      Return self converted to an integer, if self is suitable for use as an index into a list.\n |\n |  __int__(self, /)\n |      int(self)\n |\n |  __invert__(self, /)\n |      ~self\n |\n |  __le__(self, value, /)\n |      Return self<=value.\n |\n |  __lshift__(self, value, /)\n |      Return self<<value.\n |\n |  __lt__(self, value, /)\n |      Return self<value.\n |\n |  __mod__(self, value, /)\n |      Return self%value.\n |\n |  __mul__(self, value, /)\n |      Return self*value.\n |\n |  __ne__(self, value, /)\n |      Return self!=value.\n |\n |  __neg__(self, /)\n |      -self\n |\n |  __or__(self, value, /)\n |      Return self|value.\n |\n |  __pos__(self, /)\n |      +self\n |\n |  __pow__(self, value, mod=None, /)\n |      Return pow(self, value, mod).\n |\n |  __radd__(self, value, /)\n |      Return value+self.\n |\n |  __rand__(self, value, /)\n |      Return value&self.\n |\n |  __rdivmod__(self, value, /)\n |      Return divmod(value, self).\n |\n |  __repr__(self, /)\n |      Return repr(self).\n |\n |  __rfloordiv__(self, value, /)\n |      Return value//self.\n |\n |  __rlshift__(self, value, /)\n |      Return value<<self.\n |\n |  __rmod__(self, value, /)\n |      Return value%self.\n |\n |  __rmul__(self, value, /)\n |      Return value*self.\n |\n |  __ror__(self, value, /)\n |      Return value|self.\n |\n |  __round__(...)\n |      Rounding an Integral returns itself.\n |\n |      Rounding with an ndigits argument also returns an integer.\n |\n |  __rpow__(self, value, mod=None, /)\n |      Return pow(value, self, mod).\n |\n |  __rrshift__(self, value, /)\n |      Return value>>self.\n |\n |  __rshift__(self, value, /)\n |      Return self>>value.\n |\n |  __rsub__(self, value, /)\n |      Return value-self.\n |\n |  __rtruediv__(self, value, /)\n |      Return value/self.\n |\n |  __rxor__(self, value, /)\n |      Return value^self.\n |\n |  __sizeof__(self, /)\n |      Returns size in memory, in bytes.\n |\n |  __sub__(self, value, /)\n |      Return self-value.\n |\n |  __truediv__(self, value, /)\n |      Return self/value.\n |\n |  __trunc__(...)\n |      Truncating an Integral returns itself.\n |\n |  __xor__(self, value, /)\n |      Return self^value.\n |\n |  as_integer_ratio(self, /)\n |      Return a pair of integers, whose ratio is equal to the original int.\n |\n |      The ratio is in lowest terms and has a positive denominator.\n |\n |      >>> (10).as_integer_ratio()\n |      (10, 1)\n |      >>> (-10).as_integer_ratio()\n |      (-10, 1)\n |      >>> (0).as_integer_ratio()\n |      (0, 1)\n |\n |  bit_count(self, /)\n |      Number of ones in the binary representation of the absolute value of self.\n |\n |      Also known as the population count.\n |\n |      >>> bin(13)\n |      '0b1101'\n |      >>> (13).bit_count()\n |      3\n |\n |  bit_length(self, /)\n |      Number of bits necessary to represent self in binary.\n |\n |      >>> bin(37)\n |      '0b100101'\n |      >>> (37).bit_length()\n |      6\n |\n |  conjugate(...)\n |      Returns self, the complex conjugate of any int.\n |\n |  is_integer(self, /)\n |      Returns True. Exists for duck type compatibility with float.is_integer.\n |\n |  to_bytes(self, /, length=1, byteorder='big', *, signed=False)\n |      Return an array of bytes representing an integer.\n |\n |      length\n |        Length of bytes object to use.  An OverflowError is raised if the\n |        integer is not representable with the given number of bytes.  Default\n |        is length 1.\n |      byteorder\n |        The byte order used to represent the integer.  If byteorder is 'big',\n |        the most significant byte is at the beginning of the byte array.  If\n |        byteorder is 'little', the most significant byte is at the end of the\n |        byte array.  To request the native byte order of the host system, use\n |        `sys.byteorder' as the byte order value.  Default is to use 'big'.\n |      signed\n |        Determines whether two's complement is used to represent the integer.\n |        If signed is False and a negative integer is given, an OverflowError\n |        is raised.\n |\n |  ----------------------------------------------------------------------\n |  Class methods defined here:\n |\n |  from_bytes(bytes, byteorder='big', *, signed=False)\n |      Return the integer represented by the given array of bytes.\n |\n |      bytes\n |        Holds the array of bytes to convert.  The argument must either\n |        support the buffer protocol or be an iterable object producing bytes.\n |        Bytes and bytearray are examples of built-in objects that support the\n |        buffer protocol.\n |      byteorder\n |        The byte order used to represent the integer.  If byteorder is 'big',\n |        the most significant byte is at the beginning of the byte array.  If\n |        byteorder is 'little', the most significant byte is at the end of the\n |        byte array.  To request the native byte order of the host system, use\n |        `sys.byteorder' as the byte order value.  Default is to use 'big'.\n |      signed\n |        Indicates whether two's complement is used to represent the integer.\n |\n |  ----------------------------------------------------------------------\n |  Static methods defined here:\n |\n |  __new__(*args, **kwargs)\n |      Create and return a new object.  See help(type) for accurate signature.\n |\n |  ----------------------------------------------------------------------\n |  Data descriptors defined here:\n |\n |  denominator\n |      the denominator of a rational number in lowest terms\n |\n |  imag\n |      the imaginary part of a complex number\n |\n |  numerator\n |      the numerator of a rational number in lowest terms\n |\n |  real\n |      the real part of a complex number\n"
+};
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== world2-files.js ===== */
+/* Generated by tools/gen-world2.js from world2/. Edit the files there, not this one. */
+(function (G) {
+'use strict';
+G.PT = G.PT || {};
+G.PT.W2 = {
+ "tree": {
+  "README.md": "# Капсула-2\n\nВторой тренировочный репозиторий из 2030 года. Программа читает список профессий:\nсчитает их, показывает любую и пропускает испорченные строки.\n\nЗапуск из корня репозитория:\n\n    python3 src/main.py datasets/professions.csv              сколько профессий\n    python3 src/main.py datasets/professions.csv --show 1     показать профессию 1\n    python3 src/main.py datasets/professions.csv --stats      сколько профессий каких\n    python3 src/main.py datasets/professions.csv --matrix     таблица сфер и уровней\n\nПроверка после каждого задания:\n\n    python3 testing/test_catalog.py НОМЕР_ЗАДАНИЯ\n    python3 src/partner/lint.py src\n\nФайлы:\n\n- src/main.py — точка входа, готова, менять не нужно\n- src/catalog.py — твой модуль: функции есть, тел нет\n- datasets/professions.csv — 20 профессий, все в порядке\n- datasets/professions_dirty.csv — те же 20 и испорченные строки\n- testing/test_catalog.py — тесты для catalog.py\n- src/partner/lint.py — линтер\n- src/partner/check_list.py — проверка формата списка\n\nФормат строки: id;сфера;уровень;формат;профессия;инструменты;часов\n\n- сферы: данные, дизайн, it, медиа\n- уровень: 1, 2 или 3\n- формат: удалёнка, офис или гибрид\n- инструменты через |, поле может быть пустым\n- перенос строки в названии записан двумя символами \\n\n\nПустые клетки списка — сочетания сферы и уровня, где профессий нет:\nдизайн 3, медиа 3.\n",
+  "datasets/professions.csv": "id;сфера;уровень;формат;профессия;инструменты;часов\n1;данные;1;удалёнка;Аналитик данных;Excel|SQL|Python;40\n2;дизайн;1;офис;UX-дизайнер;Figma|блокнот;40\n3;it;2;гибрид;Бэкенд-разработчик;Python|Git|SQL;40\n4;медиа;1;удалёнка;SMM-специалист;Telegram|Canva;25\n5;данные;2;гибрид;Data scientist\\nучит модели предсказывать;Python|Jupyter;40\n6;медиа;1;удалёнка;Монтажёр видео\\nклипы и рилсы;Premiere|CapCut;20\n7;it;1;офис;Тестировщик;Python|терминал;40\n8;данные;1;офис;Инженер данных;SQL|Python;40\n9;it;3;гибрид;DevOps-инженер;Linux|Docker|Git;40\n10;дизайн;2;удалёнка;Моушн-дизайнер;After Effects|Figma;30\n11;дизайн;1;гибрид;Иллюстратор;Procreate|Figma;20\n12;медиа;2;удалёнка;Продюсер подкастов\\nищет гостей и темы выпусков;;20\n13;it;2;удалёнка;Фронтенд-разработчик;JavaScript|Figma|Git;40\n14;данные;3;гибрид;Архитектор данных\\nрешает, где и как хранить данные;;40\n15;медиа;2;офис;Редактор новостей;Telegram|Google Docs;40\n16;it;1;удалёнка;Техподдержка;терминал|почта;30\n17;дизайн;2;офис;Дизайнер интерфейсов игр;Figma|Unity;40\n18;данные;2;удалёнка;Аналитик соцсетей;Excel|Python;20\n19;it;3;офис;Специалист по кибербезопасности\\nищет дыры в защите;Linux|Python;40\n20;медиа;1;гибрид;Копирайтер;;20\n",
+  "datasets/professions_dirty.csv": "id;сфера;уровень;формат;профессия;инструменты;часов\n1;данные;1;удалёнка;Аналитик данных;Excel|SQL|Python;40\n2;дизайн;1;офис;UX-дизайнер;Figma|блокнот;40\n3;it;2;гибрид;Бэкенд-разработчик;Python|Git|SQL;40\n24;дизайн;два;офис;Дизайнер шрифтов;Glyphs;30\n4;медиа;1;удалёнка;SMM-специалист;Telegram|Canva;25\n5;данные;2;гибрид;Data scientist\\nучит модели предсказывать;Python|Jupyter;40\n6;медиа;1;удалёнка;Монтажёр видео\\nклипы и рилсы;Premiere|CapCut;20\n\n7;it;1;офис;Тестировщик;Python|терминал;40\n8;данные;1;офис;Инженер данных;SQL|Python;40\n21;медиа;1;офис;Блогер; стример;OBS;30\n9;it;3;гибрид;DevOps-инженер;Linux|Docker|Git;40\n10;дизайн;2;удалёнка;Моушн-дизайнер;After Effects|Figma;30\n11;дизайн;1;гибрид;Иллюстратор;Procreate|Figma;20\n23;данные;0;офис;Стажёр-аналитик;Excel;20\n12;медиа;2;удалёнка;Продюсер подкастов\\nищет гостей и темы выпусков;;20\n13;it;2;удалёнка;Фронтенд-разработчик;JavaScript|Figma|Git;40\n14;данные;3;гибрид;Архитектор данных\\nрешает, где и как хранить данные;;40\n\n15;медиа;2;офис;Редактор новостей;Telegram|Google Docs;40\n16;it;1;удалёнка;Техподдержка;терминал|почта;30\n22;it;4;гибрид;Главный по роботам;ROS|Python;40\n17;дизайн;2;офис;Дизайнер интерфейсов игр;Figma|Unity;40\n18;данные;2;удалёнка;Аналитик соцсетей;Excel|Python;20\n19;it;3;офис;Специалист по кибербезопасности\\nищет дыры в защите;Linux|Python;40\n20;медиа;1;гибрид;Копирайтер;;20\n",
+  "src/catalog.py": "\"\"\"Список профессий: чтение файла и подсчёты.\n\nЭтот модуль ничего не печатает. Он возвращает результат, а печатает main.py.\nНазвания функций и то, что они принимают, менять нельзя: их вызывают\nmain.py и тесты. Меняй только тела функций — то, что под описанием.\n\nПока тела не написаны, функции возвращают пустые значения: программа\nзапускается, но отвечает нулями.\n\"\"\"\n\nSPHERES = [\"данные\", \"дизайн\", \"it\", \"медиа\"]\n\n\ndef load_catalog(path):\n    \"\"\"Прочитать список профессий из файла path.\n\n    Возвращает два значения: список профессий и число пропущенных строк.\n    Профессия — словарь с ключами id, sphere, level, format, name, tools, hours.\n    id и level — числа. tools — список инструментов, пустой, если поле пустое.\n    В name записанные в файле \\\\n становятся настоящими переносами строки.\n    \"\"\"\n    return [], 0\n\n\ndef find_job(jobs, jid):\n    \"\"\"Найти в списке jobs профессию с номером jid (число).\n\n    Возвращает словарь этой профессии или None, если такого номера нет.\n    \"\"\"\n    return None\n\n\ndef job_lines(job):\n    \"\"\"Строки карточки профессии — списком.\n\n    Сначала строки названия, потом инструменты: \"1) ...\", \"2) ...\" и так далее.\n    Сфера, уровень, формат и часы в эти строки не попадают.\n    \"\"\"\n    return []\n\n\ndef count_levels(jobs):\n    \"\"\"Сколько профессий на каждом уровне.\n\n    Возвращает словарь {уровень: число}, например {1: 5, 2: 3, ...}.\n    \"\"\"\n    return {}\n\n\ndef count_spheres(jobs):\n    \"\"\"Сколько профессий в каждой сфере.\n\n    Возвращает словарь {сфера: число}, например {\"данные\": 4, ...}.\n    \"\"\"\n    return {}\n\n\ndef count_matrix(jobs):\n    \"\"\"Бонус. Сколько профессий каждой сферы на каждом уровне.\n\n    Возвращает словарь словарей {сфера: {уровень: число}},\n    например {\"данные\": {1: 3, 2: 1, 3: 0}, ...}.\n    \"\"\"\n    return {}\n",
+  "src/main.py": "\"\"\"Точка входа. Этот файл уже готов, менять его не нужно.\n\nОн разбирает команду запуска, вызывает функции из catalog.py и печатает\nрезультат. Сам список он не читает и ничего не считает: это работа catalog.py.\n\n    python3 src/main.py ПУТЬ_К_СПИСКУ              сколько профессий\n    python3 src/main.py ПУТЬ_К_СПИСКУ --show ID    показать профессию\n    python3 src/main.py ПУТЬ_К_СПИСКУ --stats      сколько профессий каких\n    python3 src/main.py ПУТЬ_К_СПИСКУ --matrix     таблица сфер и уровней\n\"\"\"\n\nimport sys\n\nimport catalog\n\nLEVELS = [1, 2, 3]\n\n\ndef show(jobs, raw_id):\n    job = None\n    if raw_id.isdigit():\n        job = catalog.find_job(jobs, int(raw_id))\n    if job is None:\n        print(\"Нет профессии с id \" + raw_id)\n        return 1\n    for line in catalog.job_lines(job):\n        print(line)\n    return 0\n\n\ndef stats(jobs):\n    levels = catalog.count_levels(jobs)\n    for level in LEVELS:\n        print(\"Уровень %d: %d\" % (level, levels.get(level, 0)))\n    spheres = catalog.count_spheres(jobs)\n    for sphere in catalog.SPHERES:\n        print(\"%s: %d\" % (sphere, spheres.get(sphere, 0)))\n    return 0\n\n\ndef matrix(jobs):\n    table = catalog.count_matrix(jobs)\n    print(\"\\t\".join([\"сфера\", \"1\", \"2\", \"3\"]))\n    for sphere in catalog.SPHERES:\n        row = [sphere]\n        for level in LEVELS:\n            row.append(str(table.get(sphere, {}).get(level, 0)))\n        print(\"\\t\".join(row))\n    return 0\n\n\ndef main():\n    if len(sys.argv) < 2:\n        print(\"Запуск: python3 src/main.py ПУТЬ_К_СПИСКУ\")\n        return 1\n    path = sys.argv[1]\n    flags = sys.argv[2:]\n    try:\n        jobs, skipped = catalog.load_catalog(path)\n    except FileNotFoundError:\n        print(\"Файл не найден: \" + path)\n        return 1\n\n    if not flags:\n        print(\"Профессий: %d\" % len(jobs))\n        if skipped > 0:\n            print(\"Пропущено строк: %d\" % skipped)\n        return 0\n    if flags[0] == \"--show\":\n        raw_id = flags[1] if len(flags) > 1 else \"\"\n        return show(jobs, raw_id)\n    if flags[0] == \"--stats\":\n        return stats(jobs)\n    if flags[0] == \"--matrix\":\n        return matrix(jobs)\n    print(\"Неизвестный флаг: \" + flags[0])\n    return 1\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+  "src/partner/check_list.py": "\"\"\"Проверка списка профессий. Выданная программа: читать можно, менять нельзя.\n\nПроверяет только формат: поля, сферы, уровни, форматы, номера.\nНастоящая ли профессия, она не знает: это проверяют люди.\n\n    python3 src/partner/check_list.py datasets/professions.csv\n\"\"\"\n\nimport sys\n\nHEADER = \"id;сфера;уровень;формат;профессия;инструменты;часов\"\nSPHERES = [\"данные\", \"дизайн\", \"it\", \"медиа\"]\nFORMATS = [\"удалёнка\", \"офис\", \"гибрид\"]\n\n\ndef number(text):\n    return text.isdigit() and text[0] != \"0\"\n\n\ndef problems(fields, seen):\n    if len(fields) != 7:\n        return [\"полей %d, а должно быть 7 (поля разделяются символом ;)\" % len(fields)]\n    jid, sphere, level, form, name, tools, hours = fields\n    found = []\n    if not number(jid):\n        found.append(\"id «%s» — не целое число больше нуля без нулей в начале\" % jid)\n    elif jid in seen:\n        found.append(\"id %s уже был выше\" % jid)\n    if sphere not in SPHERES:\n        found.append(\"сфера «%s» — не одна из: %s\" % (sphere, \", \".join(SPHERES)))\n    if level not in [\"1\", \"2\", \"3\"]:\n        found.append(\"уровень «%s» — не число от 1 до 3\" % level)\n    if form not in FORMATS:\n        found.append(\"формат «%s» — не один из: %s\" % (form, \", \".join(FORMATS)))\n    if name.strip() == \"\":\n        found.append(\"пустое название профессии\")\n    if tools != \"\" and \"\" in tools.split(\"|\"):\n        found.append(\"пустой инструмент: лишний символ | в «%s»\" % tools)\n    if not number(hours):\n        found.append(\"часов «%s» — не целое число больше нуля\" % hours)\n    return found\n\n\ndef main():\n    if len(sys.argv) != 2:\n        print(\"Запуск: python3 src/partner/check_list.py ПУТЬ_К_СПИСКУ\")\n        return 1\n    path = sys.argv[1]\n    try:\n        with open(path, encoding=\"utf-8\") as source:\n            lines = source.read().split(\"\\n\")\n    except FileNotFoundError:\n        print(\"Файл не найден: %s\" % path)\n        return 1\n    if lines and lines[-1] == \"\":\n        lines.pop()\n    report = []\n    if not lines or lines[0] != HEADER:\n        report.append(\"Строка 1: заголовок должен быть ровно таким: \" + HEADER)\n    seen = set()\n    count = 0\n    for line_no, line in enumerate(lines[1:], start=2):\n        if line.strip() == \"\":\n            report.append(\"Строка %d: пустая строка\" % line_no)\n            continue\n        count += 1\n        fields = line.split(\";\")\n        for text in problems(fields, seen):\n            report.append(\"Строка %d: %s\" % (line_no, text))\n        seen.add(fields[0])\n    if report:\n        for item in report:\n            print(item)\n        print(\"Найдено проблем: %d. Список не в порядке.\" % len(report))\n        return 1\n    print(\"Список в порядке. Профессий: %d.\" % count)\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+  "src/partner/lint.py": "\"\"\"Линтер. Выданная программа: читать можно, менять нельзя.\n\nЧитает код, не запуская его, и показывает места, написанные небрежно.\nВерно ли считает программа, он не знает: это работа тестов.\n\n    python3 src/partner/lint.py src\n\nПроверяет все файлы .py в указанной папке, кроме папки partner.\n\"\"\"\n\nimport ast\nimport os\nimport sys\n\nLIMIT = 100\n\n\ndef text_notes(source):\n    notes = []\n    for number, line in enumerate(source.split(\"\\n\"), 1):\n        if len(line) > LIMIT:\n            notes.append((number, \"L001\", \"строка длиннее %d символов\" % LIMIT))\n        if \"\\t\" in line:\n            notes.append((number, \"L002\", \"табуляция в строке: отступы делаются пробелами\"))\n    return notes\n\n\ndef names_in(tree):\n    seen = set()\n    for node in ast.walk(tree):\n        if isinstance(node, ast.Name):\n            seen.add(node.id)\n        elif isinstance(node, ast.Attribute):\n            base = node\n            while isinstance(base, ast.Attribute):\n                base = base.value\n            if isinstance(base, ast.Name):\n                seen.add(base.id)\n    return seen\n\n\ndef import_notes(tree):\n    notes = []\n    used = names_in(tree)\n    for node in ast.walk(tree):\n        if isinstance(node, (ast.Import, ast.ImportFrom)):\n            for item in node.names:\n                name = (item.asname or item.name).split(\".\")[0]\n                if name not in used:\n                    notes.append((node.lineno, \"L010\", \"импорт «%s» не используется\" % name))\n    return notes\n\n\ndef variable_notes(tree):\n    notes = []\n    for func in ast.walk(tree):\n        if not isinstance(func, (ast.FunctionDef, ast.AsyncFunctionDef)):\n            continue\n        first = {}\n        loaded = set()\n        for node in ast.walk(func):\n            if isinstance(node, ast.Assign):\n                for target in node.targets:\n                    if isinstance(target, ast.Name) and target.id not in first:\n                        first[target.id] = node.lineno\n            if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load):\n                loaded.add(node.id)\n        for name, line in first.items():\n            if not name.startswith(\"_\") and name not in loaded:\n                notes.append((line, \"L011\", \"переменная «%s» заведена и не используется\" % name))\n    return notes\n\n\ndef print_notes(tree):\n    notes = []\n    for node in ast.walk(tree):\n        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) \\\n                and node.func.id == \"print\":\n            notes.append((node.lineno, \"L020\", \"модуль не должен печатать: печатает точка входа\"))\n    return notes\n\n\ndef imports(tree, module):\n    for node in ast.walk(tree):\n        if isinstance(node, ast.Import) and any(i.name == module for i in node.names):\n            return True\n        if isinstance(node, ast.ImportFrom) and node.module == module:\n            return True\n    return False\n\n\ndef check(path):\n    with open(path, encoding=\"utf-8\") as source:\n        text = source.read()\n    notes = text_notes(text)\n    try:\n        tree = ast.parse(text, filename=path)\n    except SyntaxError as error:\n        return notes + [(error.lineno or 1, \"L000\", \"файл не разбирается: %s\" % error.msg)]\n    notes += import_notes(tree) + variable_notes(tree)\n    name = os.path.basename(path)\n    if name == \"catalog.py\":\n        notes += print_notes(tree)\n    if name == \"main.py\" and not imports(tree, \"catalog\"):\n        notes.append((1, \"L021\", \"нет импорта модуля «catalog»\"))\n    return notes\n\n\ndef python_files(target):\n    if os.path.isfile(target):\n        return [target]\n    found = []\n    for folder, dirs, files in os.walk(target):\n        dirs[:] = sorted(d for d in dirs if d not in (\"partner\", \"__pycache__\"))\n        found += [os.path.join(folder, f) for f in sorted(files) if f.endswith(\".py\")]\n    return found\n\n\ndef main():\n    if len(sys.argv) != 2:\n        print(__doc__)\n        return 1\n    files = python_files(sys.argv[1])\n    if not files:\n        print(\"Файлов .py не найдено: \" + sys.argv[1])\n        return 1\n    report = []\n    for path in files:\n        report += [(path, line, code, text) for line, code, text in check(path)]\n    for path, line, code, text in sorted(report):\n        print(\"%s:%d: %s %s\" % (path, line, code, text))\n    if report:\n        print(\"\")\n        print(\"Замечаний: %d\" % len(report))\n        return 1\n    print(\"Замечаний нет.\")\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+  "testing/test_catalog.py": "\"\"\"Тесты для src/catalog.py. Читать можно, менять нельзя.\n\nЗапуск из корня репозитория:\n\n    python3 testing/test_catalog.py      все задания\n    python3 testing/test_catalog.py 2    только Задание 2\n\nТесты вызывают функции из src/catalog.py и сравнивают то, что они вернули,\nс тем, что должно получиться. Для каждого задания печатается одна строка:\n«пройдено», «не пройдено» с первой найденной причиной или «не начато».\n\nТесты Заданий 2, 3 и 8 дают функциям готовые профессии, поэтому\nне зависят от того, работает ли load_catalog.\n\"\"\"\n\nimport os\nimport sys\nimport tempfile\n\nsys.path.insert(0, \"src\")\n\nCLEAN = os.path.join(\"datasets\", \"professions.csv\")\nDIRTY = os.path.join(\"datasets\", \"professions_dirty.csv\")\nHEADER = \"id;сфера;уровень;формат;профессия;инструменты;часов\"\nKEYS = [\"format\", \"hours\", \"id\", \"level\", \"name\", \"sphere\", \"tools\"]\n\nSMALL = [\n    HEADER,\n    \"7;it;2;офис;Тестировщик игр;консоль|таблицы;30\",\n    \"8;медиа;1;удалёнка;Ведущий стримов\\\\nиграет и болтает;;20\",\n    \"9;данные;3;гибрид;Аналитик;Excel;40\",\n]\nSMALL_DIRTY = [\n    HEADER,\n    \"7;it;2;офис;Тестировщик игр;консоль|таблицы;30\",\n    \"\",\n    \"10;it;1;офис;Лишнее поле;;20;x\",\n    \"11;it;5;офис;Пятый уровень;;20\",\n    \"    \",\n    \"12;дизайн;три;офис;Уровень словом;;20\",\n    \"9;данные;3;гибрид;Аналитик;Excel;40\",\n]\n\n# Готовые профессии в том виде, в каком их возвращает load_catalog.\nREADY = [\n    {\"id\": 7, \"sphere\": \"it\", \"level\": 2, \"format\": \"офис\", \"name\": \"Тестировщик игр\",\n     \"tools\": [\"консоль\", \"таблицы\"], \"hours\": \"30\"},\n    {\"id\": 8, \"sphere\": \"медиа\", \"level\": 1, \"format\": \"удалёнка\",\n     \"name\": \"Ведущий стримов\\nиграет и болтает\", \"tools\": [], \"hours\": \"20\"},\n    {\"id\": 9, \"sphere\": \"данные\", \"level\": 3, \"format\": \"гибрид\", \"name\": \"Аналитик\",\n     \"tools\": [\"Excel\"], \"hours\": \"40\"},\n]\nMORE = [\n    {\"id\": 10, \"sphere\": \"it\", \"level\": 1, \"format\": \"офис\", \"name\": \"Сисадмин\",\n     \"tools\": [\"Linux\"], \"hours\": \"40\"},\n    {\"id\": 11, \"sphere\": \"дизайн\", \"level\": 2, \"format\": \"гибрид\", \"name\": \"Дизайнер шрифтов\",\n     \"tools\": [], \"hours\": \"30\"},\n    {\"id\": 12, \"sphere\": \"it\", \"level\": 2, \"format\": \"удалёнка\", \"name\": \"Разработчик игр\",\n     \"tools\": [\"Unity\", \"Git\"], \"hours\": \"40\"},\n]\nADDED = {\"id\": 41, \"sphere\": \"данные\", \"level\": 3, \"format\": \"офис\", \"name\": \"Новая\",\n         \"tools\": [], \"hours\": \"10\"}\n\n\nclass NotStarted(Exception):\n    pass\n\n\nclass Failed(Exception):\n    pass\n\n\ndef expect(condition, message):\n    if not condition:\n        raise Failed(message)\n\n\ndef temp_file(lines):\n    handle, path = tempfile.mkstemp(suffix=\".csv\")\n    with os.fdopen(handle, \"w\", encoding=\"utf-8\") as target:\n        target.write(\"\\n\".join(lines) + \"\\n\")\n    return path\n\n\ndef load(catalog, path):\n    result = catalog.load_catalog(path)\n    expect(isinstance(result, tuple) and len(result) == 2,\n           \"load_catalog должна возвращать два значения: список профессий и число пропущенных\")\n    jobs, skipped = result\n    expect(isinstance(jobs, list), \"первое значение load_catalog должно быть списком\")\n    return jobs, skipped\n\n\ndef load_temp(catalog, lines):\n    path = temp_file(lines)\n    try:\n        return load(catalog, path)\n    finally:\n        os.remove(path)\n\n\ndef by_id(jobs, jid):\n    for job in jobs:\n        if isinstance(job, dict) and job.get(\"id\") == jid:\n            return job\n    raise Failed(\"в списке нет профессии с \\\"id\\\" = %d (id должен быть числом)\" % jid)\n\n\ndef fresh(jobs):\n    \"\"\"Копии готовых профессий: функция не испортит данные следующей проверки.\"\"\"\n    return [dict(job, tools=list(job[\"tools\"])) for job in jobs]\n\n\ndef counted(result, name):\n    expect(isinstance(result, dict), \"%s должна возвращать словарь\" % name)\n    return {key: value for key, value in result.items() if value}\n\n\ndef task_1(catalog):\n    jobs, skipped = load(catalog, CLEAN)\n    if jobs == [] and skipped == 0:\n        raise NotStarted()\n    expect(len(jobs) == 20, \"из datasets/professions.csv прочитано профессий: %d, а их 20\"\n           % len(jobs))\n    expect(skipped == 0, \"в datasets/professions.csv нет испорченных строк, а пропущено %s\"\n           % skipped)\n    first = jobs[0]\n    expect(isinstance(first, dict), \"профессия должна быть словарём\")\n    expect(sorted(first) == KEYS,\n           \"у профессии должны быть ключи id, sphere, level, format, name, tools, hours\")\n    expect(first[\"id\"] == 1 and first[\"level\"] == 1,\n           \"\\\"id\\\" и \\\"level\\\" должны быть числами: у первой профессии 1 и 1\")\n    expect(first[\"sphere\"] == \"данные\" and first[\"format\"] == \"удалёнка\"\n           and first[\"hours\"] == \"40\",\n           \"у первой профессии сфера «данные», формат «удалёнка», часов «40»\")\n    expect(first[\"tools\"] == [\"Excel\", \"SQL\", \"Python\"],\n           \"у профессии 1 \\\"tools\\\" должен быть списком: ['Excel', 'SQL', 'Python']\")\n    job = by_id(jobs, 12)\n    expect(job[\"tools\"] == [], \"у профессии 12 поле инструментов пустое, и \\\"tools\\\" должен \"\n           \"быть пустым списком [], а получилось %r\" % (job[\"tools\"],))\n    expect(job[\"name\"] == \"Продюсер подкастов\\nищет гостей и темы выпусков\",\n           \"в \\\"name\\\" записи \\\\n из файла должны стать настоящими переносами строки\")\n    small, _ = load_temp(catalog, SMALL)\n    expect(len(small) == 3, \"в файле из трёх профессий прочитано %d — число профессий \"\n           \"не должно быть вписано в код\" % len(small))\n    try:\n        catalog.load_catalog(os.path.join(\"datasets\", \"нет_такого_файла.csv\"))\n    except FileNotFoundError:\n        return\n    raise Failed(\"на несуществующем файле load_catalog должна дать ошибку FileNotFoundError, \"\n                 \"чтобы main.py сообщил «Файл не найден»\")\n\n\ndef task_2(catalog):\n    if catalog.find_job([], 1) is None and catalog.job_lines({\"name\": \"a\", \"tools\": []}) == []:\n        raise NotStarted()\n    jobs = fresh(READY)\n    found = catalog.find_job(jobs, 8)\n    expect(isinstance(found, dict) and found.get(\"id\") == 8,\n           \"find_job(профессии, 8) должна вернуть профессию с id 8\")\n    expect(catalog.find_job(jobs, 99) is None,\n           \"find_job(профессии, 99) должна вернуть None: такой профессии нет\")\n    expect(catalog.job_lines(jobs[0]) == [\"Тестировщик игр\", \"1) консоль\", \"2) таблицы\"],\n           \"job_lines для профессии 7: название, затем инструменты «1) консоль», «2) таблицы»\")\n    expect(catalog.job_lines(jobs[1]) == [\"Ведущий стримов\", \"играет и болтает\"],\n           \"job_lines для профессии 8: две строки названия, инструментов нет\")\n\n\ndef task_3(catalog):\n    if catalog.count_levels([]) == {} and catalog.count_spheres([]) == {} and \\\n            catalog.count_levels([{\"level\": 1, \"sphere\": \"it\"}]) == {}:\n        raise NotStarted()\n    checks = [(READY, \"на готовом списке из трёх профессий\",\n               {2: 1, 1: 1, 3: 1}, {\"it\": 1, \"медиа\": 1, \"данные\": 1}),\n              (READY + MORE, \"на готовом списке из шести профессий\",\n               {1: 2, 2: 3, 3: 1}, {\"it\": 3, \"медиа\": 1, \"данные\": 1, \"дизайн\": 1})]\n    for jobs, where, want_levels, want_spheres in checks:\n        levels = counted(catalog.count_levels(fresh(jobs)), \"count_levels\")\n        expect(levels == want_levels, \"count_levels %s вернула %s, а должно быть %s\"\n               % (where, levels, want_levels))\n        spheres = counted(catalog.count_spheres(fresh(jobs)), \"count_spheres\")\n        expect(spheres == want_spheres, \"count_spheres %s вернула %s, а должно быть %s\"\n               % (where, spheres, want_spheres))\n\n\ndef task_4(catalog):\n    jobs, skipped = load(catalog, CLEAN)\n    if jobs == [] and skipped == 0:\n        raise NotStarted()\n    dirty, dirty_skipped = load(catalog, DIRTY)\n    expect(len(dirty) == 20, \"из datasets/professions_dirty.csv должно остаться 20 профессий, \"\n           \"а осталось %d\" % len(dirty))\n    expect(dirty_skipped == 6, \"в datasets/professions_dirty.csv 6 испорченных строк, \"\n           \"а пропущено %s\" % dirty_skipped)\n    small, small_skipped = load_temp(catalog, SMALL_DIRTY)\n    expect([job.get(\"id\") for job in small] == [7, 9],\n           \"в маленьком испорченном списке должны остаться профессии 7 и 9\")\n    expect(small_skipped == 5, \"в маленьком испорченном списке 5 испорченных строк, \"\n           \"а пропущено %s\" % small_skipped)\n\n\ndef task_8(catalog):\n    if catalog.count_matrix([]) == {} and \\\n            catalog.count_matrix([{\"level\": 1, \"sphere\": \"it\"}]) == {}:\n        raise NotStarted()\n    checks = [(READY, \"на готовом списке из трёх профессий\",\n               {\"данные\": [0, 0, 1], \"дизайн\": [0, 0, 0], \"it\": [0, 1, 0], \"медиа\": [1, 0, 0]}),\n              (READY + [ADDED], \"после добавления профессии сферы «данные» уровня 3\",\n               {\"данные\": [0, 0, 2], \"дизайн\": [0, 0, 0], \"it\": [0, 1, 0], \"медиа\": [1, 0, 0]})]\n    for jobs, where, want in checks:\n        table = catalog.count_matrix(fresh(jobs))\n        expect(isinstance(table, dict), \"count_matrix должна возвращать словарь словарей\")\n        for sphere, row in want.items():\n            got = [table.get(sphere, {}).get(level, 0) for level in [1, 2, 3]]\n            expect(got == row, \"count_matrix %s: для сферы «%s» получилось %s, а должно быть %s\"\n                   % (where, sphere, got, row))\n\n\nTASKS = [(1, \"Задание 1\", task_1), (2, \"Задание 2\", task_2), (3, \"Задание 3\", task_3),\n         (4, \"Задание 4\", task_4), (8, \"Задание 8 (бонус)\", task_8)]\n\n\ndef main():\n    if not os.path.isfile(os.path.join(\"src\", \"catalog.py\")):\n        print(\"Нет файла src/catalog.py. Запускай тесты из корня репозитория.\")\n        return 1\n    try:\n        import catalog\n    except Exception as error:\n        print(\"src/catalog.py не загружается: %s: %s\" % (type(error).__name__, error))\n        return 1\n    only = sys.argv[1] if len(sys.argv) > 1 else None\n    chosen = [task for task in TASKS if only is None or str(task[0]) == only]\n    if not chosen:\n        print(\"Тесты есть для заданий 1, 2, 3, 4 и 8.\")\n        return 1\n    failed = False\n    for number, name, test in chosen:\n        try:\n            test(catalog)\n            print(\"%s: пройдено\" % name)\n        except NotStarted:\n            print(\"%s: не начато\" % name)\n            if number != 8:\n                failed = True\n        except Failed as problem:\n            failed = True\n            print(\"%s: не пройдено — %s\" % (name, problem))\n        except Exception as error:\n            failed = True\n            print(\"%s: не пройдено — функция упала: %s: %s\"\n                  % (name, type(error).__name__, error))\n    return 1 if failed else 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n"
+ },
+ "solution": "\"\"\"Список профессий: чтение файла и подсчёты.\n\nЭтот модуль ничего не печатает. Он возвращает результат, а печатает main.py.\nНазвания функций и то, что они принимают, менять нельзя: их вызывают\nmain.py и тесты. Меняй только тела функций — то, что под описанием.\n\nПока тела не написаны, функции возвращают пустые значения: программа\nзапускается, но отвечает нулями.\n\"\"\"\n\nSPHERES = [\"данные\", \"дизайн\", \"it\", \"медиа\"]\n\n\ndef load_catalog(path):\n    \"\"\"Прочитать список профессий из файла path.\n\n    Возвращает два значения: список профессий и число пропущенных строк.\n    Профессия — словарь с ключами id, sphere, level, format, name, tools, hours.\n    id и level — числа. tools — список инструментов, пустой, если поле пустое.\n    В name записанные в файле \\\\n становятся настоящими переносами строки.\n    \"\"\"\n    with open(path, encoding=\"utf-8\") as source:\n        text = source.read()\n    lines = text.split(\"\\n\")\n    if lines and lines[-1] == \"\":\n        lines.pop()\n    jobs = []\n    skipped = 0\n    for line in lines[1:]:\n        fields = line.split(\";\")\n        if len(fields) != 7 or fields[2] not in [\"1\", \"2\", \"3\"]:\n            skipped = skipped + 1\n            continue\n        tools = []\n        if fields[5] != \"\":\n            tools = fields[5].split(\"|\")\n        job = {\"id\": int(fields[0]), \"sphere\": fields[1], \"level\": int(fields[2]),\n               \"format\": fields[3], \"name\": fields[4].replace(\"\\\\n\", \"\\n\"),\n               \"tools\": tools, \"hours\": fields[6]}\n        jobs.append(job)\n    return jobs, skipped\n\n\ndef find_job(jobs, jid):\n    \"\"\"Найти в списке jobs профессию с номером jid (число).\n\n    Возвращает словарь этой профессии или None, если такого номера нет.\n    \"\"\"\n    for job in jobs:\n        if job[\"id\"] == jid:\n            return job\n    return None\n\n\ndef job_lines(job):\n    \"\"\"Строки карточки профессии — списком.\n\n    Сначала строки названия, потом инструменты: \"1) ...\", \"2) ...\" и так далее.\n    Сфера, уровень, формат и часы в эти строки не попадают.\n    \"\"\"\n    result = job[\"name\"].split(\"\\n\")\n    number = 1\n    for tool in job[\"tools\"]:\n        result.append(str(number) + \") \" + tool)\n        number = number + 1\n    return result\n\n\ndef count_levels(jobs):\n    \"\"\"Сколько профессий на каждом уровне.\n\n    Возвращает словарь {уровень: число}, например {1: 5, 2: 3, ...}.\n    \"\"\"\n    counts = {}\n    for job in jobs:\n        level = job[\"level\"]\n        counts[level] = counts.get(level, 0) + 1\n    return counts\n\n\ndef count_spheres(jobs):\n    \"\"\"Сколько профессий в каждой сфере.\n\n    Возвращает словарь {сфера: число}, например {\"данные\": 4, ...}.\n    \"\"\"\n    counts = {}\n    for job in jobs:\n        sphere = job[\"sphere\"]\n        counts[sphere] = counts.get(sphere, 0) + 1\n    return counts\n\n\ndef count_matrix(jobs):\n    \"\"\"Бонус. Сколько профессий каждой сферы на каждом уровне.\n\n    Возвращает словарь словарей {сфера: {уровень: число}},\n    например {\"данные\": {1: 3, 2: 1, 3: 0}, ...}.\n    \"\"\"\n    table = {}\n    for sphere in SPHERES:\n        table[sphere] = {1: 0, 2: 0, 3: 0}\n    for job in jobs:\n        sphere = job[\"sphere\"]\n        level = job[\"level\"]\n        table[sphere][level] = table[sphere][level] + 1\n    return table\n"
 };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -4016,7 +4050,7 @@ PT.makeRemote = function () {
     heads: { master: c3 }, meta: {}
   };
 };
-const LETTER = 'ОБРАТНЫЙ КАНАЛ · ВХОДЯЩИЙ ПАКЕТ\nотправлено: 2030\nадресат: ты\nсегмент 1 из 2 · второй в буфере приёмника\n\nПривет, пир. Это ты. Ты из будущего.\nПервые 4 дня не будет выхода в интернет и ИИ.\nПройти дни без этого — дело чести.\nОЧЕНЬ ВАЖНО СОБРАТЬ СВОЙ ТРЕНИРОВОЧНЫЙ ЭКЗАМЕН.\nТЫ СМОЖЕШЬ ЭТО СДЕЛАТЬ.\n\nPS. Второй сегмент дойдёт, когда буфер наполнится:\n4 096 байт. Каждая верная команда — это байты.\n';
+const LETTER = 'ВХОДЯЩИЙ ПАКЕТ · ПИСЬМО ИЗ 2030\nотправлено: 2030\nадресат: ты\nчасть 1 из 2\n\nПривет, пир. Это ты. Ты из будущего.\nВ Бассейне поначалу не будет интернета и ИИ,\nпоэтому тренируемся сейчас, пока можно.\nОшибаться здесь не страшно. Ты справишься.\n\nPS. Вторая часть письма откроется, когда ты соберёшь\n4 096 байт — это очки за задачи в тренажёре.\n';
 const FILMS = ['Интерстеллар', 'Начало', 'Матрица', 'Тайна Коко', 'Унесённые призраками', 'Дюна', 'Вверх', 'Головоломка', 'Бегущий по лезвию 2049', 'Отель «Гранд Будапешт»', 'Её', 'Человек-паук: Через вселенные'].join('\n') + '\n';
 const ACTIVATE = 'source "$HOME/.venvs/bassein-12-10/bin/activate"';
 const WHICHPY = "python3 -c 'import sys; print(sys.executable)'";
@@ -4045,6 +4079,8 @@ const demo = (cmds, note) => ({ k: 'demo', cmds: [].concat(cmds), note });
 
 /* ---------- day and tasks (README «День 01. Один ответ») ---------- */
 PT.DAY = { n: '01', title: 'Один ответ' };
+/* Projects of the Pool, one repository each. A chapter belongs to project p1 unless it says proj. */
+PT.PROJECTS = [{ id: 'p1', n: 'Проект 1', title: 'Один ответ', world: user => PT.freshWorld(user) }];
 PT.TASKS = {
   t1: { n: 'Задание 1', title: 'Старт' },
   t2: { n: 'Задание 2', title: 'Почини банк' },
@@ -4069,7 +4105,7 @@ const PT = G.PT;
 const { L, isSh, sh, pkt, say, quiz } = PT.K;
 
 PT.CH.push({ id: 'start', title: 'Первый вход', sub: 'Терминал, bash, папки', task: 't1', cwd: 'home', steps: [
-  pkt('Привет, пир — так в Бассейне зовут участников. Это я, ты из 2030-го. Задание первого дня Бассейна начнётся с моего письма, а интернета и ИИ первые четыре дня не будет. Готовимся сейчас.\n\nЯ собрала тебе тренажёр — симуляцию терминала. Настоящий не сломаешь, а этот — тем более. Ошибайся смело.'),
+  pkt('Привет, пир — так в Бассейне зовут участников. Это я, ты из 2030-го. Задания в Бассейне начнутся с моего письма, а интернета и ИИ там поначалу не будет. Поэтому готовимся сейчас.\n\nЯ собрала тебе тренажёр — симуляцию терминала. Настоящий не сломаешь, а этот — тем более. Ошибайся смело.'),
   say('**Терминал** — переписка с компьютером: пишешь команду, жмёшь ⏎, компьютер отвечает. Терминал — тёмное окно внизу (на широком экране — справа), а здесь мои пояснения и задачи.\n\n**Приглашение** — строка перед курсором: кто ты, где ты. Сейчас там `pir@campus ~ %` — так выглядит **оболочка** zsh, программа, которая выполняет команды. В Бассейне нужна другая оболочка — **bash**.'),
   { k: 'do', goal: 'Включи bash', t: 'Набери `bash` и нажми кнопку ⏎ справа от поля ввода. На компьютере это Enter.', ok: (ev, S) => sh(/^bash$/)(ev) && S.shell === 'bash', ans: 'bash', hint: ['Набери название нужной оболочки — четыре буквы', '`bash`, потом ⏎'], after: 'Приглашение стало `pir@campus:~$`. Знак `$` в конце — примета bash.' },
   say('На Mac после `bash` приглашение бывает таким: `bash-3.2$`, а перед ним строчка `The default interactive shell is now zsh…`. Это не ошибка, а совет системы — его можно пропустить.'),
@@ -4100,7 +4136,7 @@ const { V, L, isSh, sh, ROOT, inRoot, gitStatus, README, pkt, say, quiz } = PT.K
 
 PT.CH.push({ id: 'clone', title: 'Своя копия', sub: 'Клон, ветки, develop', task: 't1', cwd: 'home', steps: [
   pkt('Каждый день в Бассейне начинается одинаково: забрать проект с сервера GitLab к себе. Я положила туда тренировочный проект — «капсулу». Забирай.'),
-  say('**Git** — машина времени для файлов: он запоминает сохранённые состояния проекта. **Репозиторий** — папка проекта вместе с этой историей. **GitLab** — сервер с общей копией: оттуда работу забирают и туда отправляют. **Клонировать** — скачать репозиторий к себе целиком, с историей.'),
+  say('Новые слова этой главы:\n- **Git** — программа, которая запоминает версии файлов. Как сохранения в игре: каждое сохранение помнит, как всё выглядело, и к нему можно вернуться.\n- **Репозиторий** — папка проекта, за которой следит Git: файлы и все их сохранения.\n- **GitLab** — сайт, где лежит общая копия репозитория. Как облако: оттуда забираешь проект и туда отправляешь свою работу, там её видят проверяющие.\n- **Клонировать** — скачать репозиторий к себе целиком, со всеми сохранениями.'),
   say('Адрес репозитория берут в **карточке проекта на учебной платформе** — сайте школы с твоими проектами. В GitLab это кнопка **Clone** и строка с `git@…`.\n\nАдрес копируют, а не набирают руками. На кампусе вставка в терминал — `Ctrl+Shift+V`.'),
   { k: 'clone' },
   { k: 'do', goal: 'Склонируй капсулу', t: '`git clone адрес` скачивает репозиторий в новую папку. Нажми «Вставить в терминал» в карточке GitLab, потом ⏎.', ok: (ev, S) => !!S.git && !!V.node(S, ROOT(S)), ans: 'git clone git@gitlab.capsule:pir/capsule.git', hint: ['Кнопка «Вставить в терминал» — в карточке GitLab. Команда появится в поле ввода, останется нажать ⏎', '`git clone`, пробел, адрес `git@gitlab.capsule:pir/capsule.git`'], after: 'Git скачал файлы и всю историю.' },
@@ -4132,7 +4168,7 @@ PT.CH.push({ id: 'files', title: 'Файлы', sub: 'Создать, запис�
   { k: 'do', goal: 'Создай файл', t: '`touch` создаёт пустой файл. Создай `plan.txt`.', ok: (ev, S) => file(S, S.home + '/notes/plan.txt') !== null, ans: 'touch plan.txt', hint: ['`touch`, пробел, имя файла вместе с `.txt`', '`touch plan.txt`'] },
   say('Текст можно записать в файл прямо из терминала. `echo` печатает текст, а `>` отправляет этот **вывод** не на экран, а в файл.\n\nОсторожно: `>` **перезаписывает** файл целиком и ничего не спрашивает. А `>>` **дописывает** в конец.'),
   { k: 'do', goal: 'Запиши строку в файл', t: 'Запиши в `plan.txt` строку `пройти тренажёр`:\n`echo "пройти тренажёр" > plan.txt`', ok: (ev, S) => lines(file(S, S.home + '/notes/plan.txt')).includes('пройти тренажёр'), ans: 'echo "пройти тренажёр" > plan.txt', hint: ['Кавычки — прямые `"`, они есть в ряду кнопок над клавиатурой', '`echo "пройти тренажёр" > plan.txt`'], after: 'На экране пусто: вывод ушёл в файл.' },
-  { k: 'do', goal: 'Допиши вторую строку', t: 'Допиши в `plan.txt` строку `сдать экзамен`, не стерев первую.', ok: (ev, S) => { const l = lines(file(S, S.home + '/notes/plan.txt')); return l.includes('пройти тренажёр') && l.includes('сдать экзамен'); }, ans: 'echo "сдать экзамен" >> plan.txt', hint: ['Нужен знак, который дописывает в конец, а не перезаписывает', '`echo "сдать экзамен" >> plan.txt`'], near: [[(ev, S) => lines(file(S, S.home + '/notes/plan.txt')).join('|') === 'сдать экзамен', 'Первая строка исчезла — это сделал `>`: он перезаписывает файл. Не страшно: допиши её обратно через `>>`.']] },
+  { k: 'do', goal: 'Допиши вторую строку', t: 'Допиши в `plan.txt` строку `сделать перерыв`, не стерев первую.', ok: (ev, S) => { const l = lines(file(S, S.home + '/notes/plan.txt')); return l.includes('пройти тренажёр') && l.includes('сделать перерыв'); }, ans: 'echo "сделать перерыв" >> plan.txt', hint: ['Нужен знак, который дописывает в конец, а не перезаписывает', '`echo "сделать перерыв" >> plan.txt`'], near: [[(ev, S) => lines(file(S, S.home + '/notes/plan.txt')).join('|') === 'сделать перерыв', 'Первая строка исчезла — это сделал `>`: он перезаписывает файл. Не страшно: допиши её обратно через `>>`.']] },
   { k: 'do', goal: 'Покажи файл', t: 'Выведи содержимое `plan.txt` на экран.', ok: ev => sh(/^cat \S*plan\.txt$/)(ev) && ev.code === 0, ans: 'cat plan.txt', hint: ['Файл на экран выводит команда из трёх букв', '`cat plan.txt`'] },
   say('Для больших файлов есть `head` и `tail` — начало и конец. `head -n 3 файл` — первые 3 строки, `tail -n 2 файл` — последние 2. Число после `-n` можно менять. А `wc -l файл` считает строки (word count, `-l` — lines).'),
   { k: 'do', goal: 'Покажи начало файла', t: 'В `~/Documents/films.txt` лежит список фильмов (`~` — домашняя папка). Выведи первые 3 строки.', same: 'head -n 3 ~/Documents/films.txt', ans: 'head -n 3 ~/Documents/films.txt', hint: ['`head -n 3` и путь к файлу', '`head -n 3 ~/Documents/films.txt`'] },
@@ -4157,10 +4193,10 @@ const { L, isSh, sh, out, echoCode, CHECK, runCheck, ACTIVATE, WHICHPY, pkt, say
 PT.CH.push({ id: 'code', title: 'Код завершения', sub: 'Окружение, запуск, echo $?', task: 't2', cwd: 'repo', steps: [
   say('Программу на Python запускают так: `python3 путь/к/файлу.py`, а после пути через пробел идут **аргументы** — то, что программе передают.\n\nВ Бассейне команды запускают из **корня репозитория** — верхней папки проекта, поэтому пути пишут от неё.'),
   say('Сначала — **окружение Python**: отдельный Python с нужными **пакетами** — дополнениями. Его готовят один раз и больше не повторяют: `bash run.sh` в папке из выданного архива, по справочнику `materials/setup_environment.md`. `FAIL` или ошибка в конце — вывод терминала отдают **стаффу**, сотрудникам кампуса.\n\nА **включать** окружение нужно в каждом новом терминале, перед командами Python.'),
-  { k: 'do', goal: 'Включи окружение Python', t: 'Включи окружение. Команда длинная — вставь её кнопкой «Вставить команду» и нажми ⏎. На кампусе она есть в `setup_environment.md`, а потом ↑ найдёт её в истории.', chips: [{ label: 'Вставить команду', text: ACTIVATE }], ok: (ev, S) => !!S.env.VIRTUAL_ENV, ans: ACTIVATE, near: [[/^bash .*activate/, 'Этот файл не запускают через `bash`: только `source` меняет текущий терминал. Вставь команду кнопкой в задаче.']], after: 'Слева в приглашении появилось `(bassein-12-10)` — окружение включено.', hint: ['Кнопка «Вставить команду» — в задаче. Команда появится в поле ввода, останется нажать ⏎', 'Получилось, если в начале приглашения появилось имя окружения в скобках'] },
+  { k: 'do', goal: 'Включи окружение Python', t: 'Включи окружение. Команда длинная — вставь её кнопкой «Вставить команду» и нажми ⏎. На кампусе она есть в `setup_environment.md`, а потом ↑ найдёт её в истории.', chips: [{ label: 'Вставить команду', text: ACTIVATE }], ok: (ev, S) => !!S.env.VIRTUAL_ENV, ans: ACTIVATE, near: [[/^bash .*activate/, 'Этот файл не запускают через `bash`: только `source` меняет текущий терминал. Вставь команду кнопкой в задаче.']], after: 'Слева в приглашении появилось имя окружения `(bassein-12-10)` — окружение включено. На телефоне тренажёр показывает его короче: `(venv)`.', hint: ['Кнопка «Вставить команду» — в задаче. Команда появится в поле ввода, останется нажать ⏎', 'Получилось, если в начале приглашения появилось имя окружения в скобках'] },
   { k: 'do', goal: 'Проверь, какой Python работает', t: 'Проверь, какой Python сейчас работает. Команда на кнопке «Вставить команду» печатает путь к нему.', chips: [{ label: 'Вставить команду', text: WHICHPY }], ok: ev => isSh(ev) && /\/\.venvs\/bassein-12-10\/bin\//.test(out(ev)), ans: WHICHPY, after: 'Путь ведёт внутрь `.venvs/bassein-12-10` — значит, всё правильно. Если путь другой, окружение не включено: повтори `source`.', hint: ['Команда — на кнопке «Вставить команду» в задаче', 'Путь должен вести в `.venvs/bassein-12-10` — значит, работает Python окружения'] },
   quiz('Подготовка окружения закончилась строкой `FAIL`. Что делаешь?', ['Сама ставлю недостающие пакеты', 'Отдаю стаффу вывод терминала', 'Запускаю `run.sh`, пока не повезёт'], 1, 'Так велит `setup_environment.md`: стаффу отдают вывод терминала и файл `preflight.json`. Ставить пакеты в системный Python нельзя, а поломки компьютера — не часть заданий.'),
-  say('В **капсуле** — учебном репозитории тренажёра — есть **проверка** — программа, которая ищет ошибки в списке профессий. В её `README.md` написано:\n`python3 src/partner/check_list.py datasets/professions.csv`\nВ Бассейне похожая проверялка будет у **банка вопросов** — файла с вопросами экзамена.'),
+  say('В **капсуле** — учебном репозитории тренажёра — есть **проверка** — программа, которая ищет ошибки в списке профессий. В её `README.md` написано:\n`python3 src/partner/check_list.py datasets/professions.csv`\nВ Бассейне похожая проверялка будет у **банка вопросов** — файла с вопросами.'),
   { k: 'do', goal: 'Запусти проверку', t: 'Запусти проверку командой из `README.md` капсулы. Tab допишет длинные пути за тебя.', ok: runCheck, ans: S => S.hist.some(h => /partner\/check_list/.test(h)) ? CHECK : 'python3 src/partner/check_list.py datasets/professions.csv', ff: CHECK, hint: ['Начни с команды из `README.md`', 'Файла по этому пути нет? Посмотри, что лежит в `src`: `ls src`', '`' + CHECK + '`'], near: [[ev => /partner\/check_list/.test(L(ev)) && ev.code === 2, 'Python не нашёл файл по пути из README: проект обновили, файл переехал, а README не поправили. Посмотри, что лежит в папке `src`: `ls src`.'], [/^python /, 'На многих компьютерах команды `python` просто нет. Пиши `python3`.'], [/check_list\.py$/, 'Проверке не сказали, какой файл проверять. Допиши после пути к программе, через пробел, `datasets/professions.csv`.']], after: 'Проверка прочитала файл и нашла проблему.' },
   pkt('Признаюсь: проверку перенесла я, а README поправить забыла. В Бассейне так тоже бывает: в одной версии проекта `check_bank.py` переехал из `src/partner/` в `src/`, а README остался старым.\n\nПуть не работает — не паникуй: `ls` и ищи. Историю переезда покажет `git log`.'),
   say('Проверка написала словами, что не так. Но у каждой программы есть и тихий ответ — **код завершения**, число: `0` — всё хорошо, любое другое — что-то не так.\n\nНа экран код не выводится: его читают другие программы. И ты, если спросишь.'),
@@ -4181,7 +4217,7 @@ const PT = G.PT;
 const { L, isSh, sh, echoCode, CHECK, runCheck, CSV_FIXED, csvState, writeRepo, pkt, say, quiz, demo } = PT.K;
 
 PT.CH.push({ id: 'csv', title: 'Сломанная строка', sub: 'CSV, лишняя `;`, правка в nano', task: 't2', cwd: 'repo', steps: [
-  say('**CSV** — таблица в виде простого текста: одна строка — одна запись. Значения в строке (**поля**) разделены знаком `;`. Первая строка — **заголовок** с названиями полей. Пустых строк в таком файле не бывает.\n\nВ Бассейне так записан **банк вопросов** экзамена. В тренажёре вместо него список профессий `datasets/professions.csv`.'),
+  say('**CSV** — таблица в виде простого текста: одна строка — одна запись. Значения в строке (**поля**) разделены знаком `;`. Первая строка — **заголовок** с названиями полей. Пустых строк в таком файле не бывает.\n\nВ Бассейне так записан **банк вопросов** — файл с вопросами. В тренажёре вместо него список профессий `datasets/professions.csv`.'),
   demo(['head -n 3 datasets/professions.csv']),
   { k: 'fields', n: 2, t: 'Строка 2 по полям. Полей 7, а `;` между ними — 6. Первое поле стоит в начале строки, последнее — в конце, остальные — между двумя `;`.' },
   say('**Проверка** — программа `src/check_list.py`, которая ищет ошибки в списке. Её ответ: «Строка 8: полей 8, а должно быть 7». 8 — номер строки **в файле**, заголовок считается строкой 1.\n\n`cat -n` выводит файл с номерами строк.'),
@@ -4207,7 +4243,7 @@ const PT = G.PT;
 const { L, sh, file, head, gitStatus, staffFix, CSV_FIXED, pkt, say, quiz } = PT.K;
 
 PT.CH.push({ id: 'commit', title: 'Коммит и пуш', sub: 'add, commit, log, push', task: 't3', part: 'часть 3.1', cwd: 'repo', steps: [
-  say('Git хранит историю файлов. Сохранить правку — три шага, как отправить посылку:\n- `git add` — положить файл в **коробку**\n- `git commit -m "…"` — запечатать и подписать\n- `git push` — отправить в GitLab\n\n**Коммит** — точка истории, пока только у тебя. **Пуш** — отправка коммитов в **GitLab**: сервер, где их видят другие.'),
+  say('Git запоминает версии файлов, как сохранения в игре. Сохранить правку — три шага, как отправить посылку:\n- `git add` — положить файл в **коробку**\n- `git commit -m "…"` — запечатать и подписать\n- `git push` — отправить в GitLab\n\n**Коммит** — одно такое сохранение, пока только у тебя. **Пуш** — отправка коммитов в **GitLab**: сервер, где их видят другие.'),
   { k: 'flow' },
   { k: 'do', goal: 'Посмотри состояние', t: 'В `datasets/professions.csv` есть правка — исправленная строка 8. Спроси git о состоянии: `git status`.', ok: gitStatus, ans: 'git status', after: 'Красным — `modified: datasets/professions.csv`: git видит правку, но в коробке её пока нет.', hint: ['Набери `git status`: git покажет, какие файлы изменены'] },
   { k: 'do', goal: 'Посмотри саму правку', t: '`git diff` показывает саму правку: `-` красным — как было, `+` зелёным — как стало. Изменённая строка видна парой: `-` и `+`.', ok: sh(/^git diff( \S*professions\.csv)?$/), ans: 'git diff', after: 'Строка 8 ушла со знаком `-` и вернулась исправленной со знаком `+`. Изменена ровно одна строка — так и надо.', hint: ['Два слова: `git diff`', 'Если внизу двоеточие `:`, ты в **просмотрщике** длинного текста: выйти — клавиша `q`'] },
@@ -4228,7 +4264,7 @@ PT.CH.push({ id: 'commit', title: 'Коммит и пуш', sub: 'add, commit, l
     ['Updates were rejected', 'Не пушить принудительно, попросить помочь разобраться'],
     ['src refspec develop does not match any', 'Ветки `develop` нет или в ней нет коммитов']
   ] },
-  quiz('Чем коммит отличается от пуша?', ['Ничем: это два названия одного', 'Коммит — у тебя, пуш — в GitLab', 'Пуш — у тебя, коммит — в GitLab'], 1, 'Коммит — как фото в галерее телефона: оно есть, но только у тебя. Пуш — загрузка в облако: фото видят другие, и оно не пропадёт вместе с ноутбуком.'),
+  quiz('Чем коммит отличается от пуша?', ['Ничем: это два названия одного', 'Коммит — у тебя, пуш — в GitLab', 'Пуш — у тебя, коммит — в GitLab'], 1, 'Коммит — как сохранение в игре на твоём компьютере: оно есть, но только у тебя. Пуш — загрузка сохранения в облако: теперь его видят другие, и оно не пропадёт, даже если с компьютером что-то случится.'),
   quiz('Ты сделала коммит, а пуш — нет. Утром **проверяющий** (тот, кто оценивает работу) скачает репозиторий из GitLab. Что он увидит?', ['Твой новый коммит', 'Проект без твоей работы', 'Сообщение об ошибке'], 1, 'Коммит остался на твоём компьютере, а проверяющий берёт работу из GitLab. «Работа, которой нет в GitLab, не существует для проверки».'),
   pkt('С этого момента правило простое: готов результат → коммит → пуш. Как почистить зубы.')
 ] });
@@ -4266,7 +4302,7 @@ const PT = G.PT;
 const { L, isSh, out, lines, head, pkt, say, quiz, demo } = PT.K;
 
 PT.CH.push({ id: 'pipes', title: 'Каналы и подсчёты', sub: '| wc tail head grep', task: 't4', cwd: 'repo', steps: [
-  say('**Канал** `|` передаёт **вывод** одной команды (то, что она печатает) на вход следующей, как конвейер. `cat файл | wc -l`: `cat` выдаёт строки, `wc -l` их считает.\n\nВ Задании 4 Бассейна так изучают **банк вопросов** — файл с вопросами экзамена. В тренажёре вместо него список профессий.'),
+  say('**Канал** `|` передаёт **вывод** одной команды (то, что она печатает) на вход следующей, как конвейер. `cat файл | wc -l`: `cat` выдаёт строки, `wc -l` их считает.\n\nВ Задании 4 Бассейна так изучают **банк вопросов** — файл с вопросами. В тренажёре вместо него список профессий.'),
   { k: 'do', goal: 'Посчитай строки', t: 'Сколько строк в `datasets/professions.csv`?', ok: ev => isSh(ev) && /wc/.test(L(ev)) && /^15(\s|$)/.test(out(ev).trim()), ans: 'wc -l datasets/professions.csv', hint: ['Строки считает `wc -l` (lines, «строки»)', '`wc -l datasets/professions.csv`'] },
   say('В файле 15 строк, но первая — **заголовок** с названиями полей, а не профессия. `tail -n +2 файл` выводит всё **начиная со второй строки**, то есть без заголовка.'),
   { k: 'do', goal: 'Посчитай профессии', t: 'Соедини каналом `tail -n +2` и `wc -l`, чтобы вывелось только число профессий — без заголовка.', ok: ev => isSh(ev) && out(ev).trim() === '14', ans: 'tail -n +2 datasets/professions.csv | wc -l', hint: ['Слева от `|` — файл без заголовка, справа — подсчёт строк', '`tail -n +2 файл | wc -l` — вместо «файл» путь к списку'], near: [[ev => /^15/.test(out(ev).trim()), '15 — это вместе с заголовком. Отрежь его: начни с `tail -n +2`.']] },
@@ -4452,7 +4488,7 @@ const PT = G.PT;
 const { V, isSh, file, lines, TEMPLATE, pkt, say, quiz } = PT.K;
 
 PT.CH.push({ id: 'self', title: 'Саморегуляция', sub: 'Эмоции, паузы, запись в .md', task: 't7', cwd: 'repo', steps: [
-  pkt('Задание 7 — не про код, а про тебя. В Бассейне будет непонятно, и это нормально: неясность первого дня — часть работы, а не сбой. Важно, что ты делаешь, когда непонятно.'),
+  pkt('Задание 7 — не про код, а про тебя. В Бассейне будет непонятно, и это нормально: неясность в начале — часть работы, а не сбой. Важно, что ты делаешь, когда непонятно.'),
   say('**Саморегуляция** — умение заметить своё состояние и выбрать, что делать, а не действовать на автомате. Это не «ничего не чувствовать», а «чувствую — и всё равно рулю».\n\nВ Задании 7 ты опишешь в файле `src/stress_tolerance.md` трудный момент из Бассейна и то, как ты с ним справлялась.'),
   { k: 'hard' },
   { k: 'pick', q: 'Что обычно чувствуешь, когда что-то не получается? Отметь всё, что узнаёшь.', opts: ['растерянность', 'раздражение', 'тревога', 'злость', 'обида на себя', 'усталость', 'скука', 'азарт', 'любопытство', 'спокойствие'] },
@@ -4516,7 +4552,7 @@ PT.CH.push({ id: 'final', title: 'Чек-поинт', sub: 'Чек-лист, п�
   quiz('Чем вывод программы отличается от кода завершения?', ['Ничем, это одно и то же', 'Вывод — для людей, код — для программ', 'Код — это первая строка вывода'], 1, 'Вывод — текст на экране. Код завершения — число, `0` значит успех. Его видно, только если спросить: `echo $?`.'),
   quiz('Как увидеть, что ещё не попало в коммит?', ['`git status` и `git diff`', '`git log --oneline`', '`git push` и `git log`'], 0, '`git status` покажет, какие файлы изменены, `git diff` — что именно. `git log` — про то, что уже в коммитах.'),
   quiz('Коммит есть, пуша нет. Где твоя работа?', ['Только на твоём компьютере', 'Уже на сервере GitLab', 'Пока нигде не сохранена'], 0, 'Коммит сохраняет точку истории у тебя. Пуш отправляет её в GitLab.'),
-  quiz('**Банк вопросов** — файл с вопросами экзамена, поля в нём разделены `;`. Почему в тексте вопросов нет `;`?', ['Лишняя `;` создаст лишнее поле', 'Так решил дизайнер банка', 'Python не умеет печатать `;`'], 0, 'Разделитель внутри текста ломает разбивку строки на поля. Поэтому в коде внутри вопроса вместо `;` — перенос строки, записанный как `\\n`.'),
+  quiz('**Банк вопросов** — файл с вопросами, поля в нём разделены `;`. Почему в тексте вопросов нет `;`?', ['Лишняя `;` создаст лишнее поле', 'Так решил дизайнер банка', 'Python не умеет печатать `;`'], 0, 'Разделитель внутри текста ломает разбивку строки на поля. Поэтому в коде внутри вопроса вместо `;` — перенос строки, записанный как `\\n`.'),
   quiz('Человек ввёл три пробела. Что выведет программа-проверка из Задания 5?', ['неверно', 'нет ответа', 'программа упадёт'], 1, '`strip()` уберёт пробелы, останется пустая строка. А пустой ответ — это «нет ответа».'),
   quiz('Как проверить ответ, на котором программа ещё не запускалась?', ['Запустить и поверить выводу', 'Предсказать вывод, потом запустить', 'Спросить соседа, что выйдет'], 1, 'Ожидание решают до запуска. Иначе легко убедить себя, что любой вывод «правильный».'),
   say('Финальный забег — четыре задачи. «Подсказка» и «Ответ» на месте, но попробуй без них.'),
@@ -4525,6 +4561,485 @@ PT.CH.push({ id: 'final', title: 'Чек-поинт', sub: 'Чек-лист, п�
   { k: 'do', goal: 'Посчитай примеры', t: 'Посчитай, сколько файлов `.in` лежит в `datasets/examples`. Выведи только число.', ok: ev => isSh(ev) && out(ev).trim() === '8', ans: 'ls datasets/examples/*.in | wc -l', hint: ['Звёздочка `*` подставляет все подходящие имена: `datasets/examples/*.in`', 'Список этих файлов передай по каналу `|` команде, которая считает строки'] },
   { k: 'do', goal: 'Прогони пример 07', t: '**Контрольный прогон** — проверка на готовом примере. Прогони `src/quiz.py` на `datasets/examples/07.in` и сравни результат с `07.out`. Временные файлы — только в `/tmp`.', ok: ev => isSh(ev) && /diff/.test(L(ev)) && /07\.out/.test(L(ev)) && ev.code === 0, ans: S => file(S, '/tmp/07.txt') === null ? 'python3 src/quiz.py < datasets/examples/07.in > /tmp/07.txt' : 'diff /tmp/07.txt datasets/examples/07.out', ff: ['python3 src/quiz.py < datasets/examples/07.in > /tmp/07.txt', 'diff /tmp/07.txt datasets/examples/07.out'], hint: ['Два шага: запуск с `<` и `>` в `/tmp/07.txt`, потом `diff` с `07.out`', '`python3 src/quiz.py < datasets/examples/07.in > /tmp/07.txt`'] },
   { k: 'final' }
+] });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== content/20-world2.js ===== */
+/* Content, project 2 «Ошибки в тесте и ошибки теста»: the second practice repository (capsule2),
+   checks and code tiles. The repository files themselves live in world2/ (see tools/gen-world2.js).
+   Aligned with the project's materials: python_day02, bank_format, tests_and_linter, traceback_40, stuck. */
+(function (G) {
+'use strict';
+const PT = G.PT;
+const V = PT.vfs;
+const { L, isSh, isPy, sh, out, lines, pyv, pyVar, pkt, say, quiz } = PT.K;
+
+/* ---------- the world ---------- */
+const NAME = 'capsule2';
+const ROOT2 = S => S.home + '/' + NAME;
+const file2 = (S, p) => { const n = V.node(S, p.startsWith('/') ? p : ROOT2(S) + '/' + p); return n && n.f ? n.t : null; };
+const writeRepo2 = (S, p, t) => V.writeFile(S, ROOT2(S) + '/' + p, t);
+const CLONE2 = 'git clone git@gitlab.capsule:pir/' + NAME + '.git';
+PT.makeRemote2 = function () {
+  const c1 = '0d2e7f1a9b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e';
+  return {
+    name: NAME, realPy: true,
+    commits: { [c1]: { id: c1, tree: Object.assign({}, PT.W2.tree), msg: 'Капсула-2 из 2030: заготовка', author: 'Ты из 2030 <future@capsule>', date: 'Fri Dec 6 04:20:00 2030 +0300', parent: null } },
+    heads: { master: c1 }, meta: {}
+  };
+};
+/* Same computer as in project 1 (home folder, letter, git identity), new repository on the server. */
+PT.freshWorld2 = function (user) {
+  const S = PT.freshWorld(user);
+  S.remoteRepo = PT.makeRemote2();
+  S.gitIdent = { name: user, email: user + '@campus' };
+  return S;
+};
+PT.PROJECTS.push({ id: 'p2', n: 'Проект 2', title: 'Ошибки в тесте и ошибки теста', world: user => PT.freshWorld2(user) });
+
+/* ---------- tasks (README «День 02. Ошибки в тесте и ошибки теста») ---------- */
+Object.assign(PT.TASKS, {
+  b0: { n: 'Старт', title: 'Новый репозиторий' },
+  b1: { n: 'Задание 1', title: 'Сколько вопросов' },
+  b2: { n: 'Задание 2', title: 'Покажи вопрос' },
+  b3: { n: 'Задание 3', title: 'Карта банка' },
+  b4: { n: 'Задание 4', title: 'Отбраковка' },
+  b5: { n: 'Задание 5', title: 'Три своих вопроса' },
+  b6: { n: 'Задание 6', title: 'От затруднения к проверяемому действию' },
+  b7: { n: 'Задание 7', title: 'Бонус: трудные вопросы' },
+  b8: { n: 'Задание 8', title: 'Бонус: матрица банка' },
+  bcp: { n: 'Чек-поинт', title: 'Сдача проекта' }
+});
+
+/* ---------- the reference answer, split into function bodies ---------- */
+function bodyOf(text, fn) {
+  const ls = text.split('\n'); const d = ls.findIndex(l => l.startsWith('def ' + fn + '('));
+  let i = d + 1;
+  if (/^\s+"""/.test(ls[i] || '')) { if (!/^\s+""".*"""\s*$/.test(ls[i])) { i++; while (!/"""\s*$/.test(ls[i])) i++; } i++; }
+  let j = i; while (j < ls.length && (ls[j] === '' || /^\s/.test(ls[j]))) j++;
+  while (ls[j - 1] === '') j--;
+  return ls.slice(i, j);
+}
+const SOL = PT.W2.solution;
+const BODY = {};
+for (const fn of ['load_catalog', 'find_job', 'job_lines', 'count_levels', 'count_spheres', 'count_matrix']) BODY[fn] = bodyOf(SOL, fn);
+/* Task 1 reads every line; the checks for broken lines come in Task 4. */
+const SKIP = ['    skipped = 0', '        if len(fields) != 7 or fields[2] not in ["1", "2", "3"]:', '            skipped = skipped + 1', '            continue'];
+BODY.load1 = BODY.load_catalog.filter(l => !SKIP.includes(l)).map(l => l === '    return jobs, skipped' ? '    return jobs, 0' : l);
+/* Tiles for the code puzzles: one tile per statement (the dictionary spans three lines). */
+function tiles(body) {
+  const out = []; let open = 0;
+  for (const l of body) {
+    if (open > 0) out[out.length - 1] += '\n' + l; else out.push(l);
+    const code = l.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '');
+    open = Math.max(0, open + (code.match(/[[{(]/g) || []).length - (code.match(/[\]})]/g) || []).length);
+  }
+  return out;
+}
+const withBody = (S, fn, body) => { const t = file2(S, 'src/catalog.py'); if (t !== null) writeRepo2(S, 'src/catalog.py', PT.runner ? PT.runner.replaceBody(t, fn, body) : t); };
+const fixLoad = t => PT.runner.replaceBody(t, 'load_catalog', BODY.load_catalog);
+/* A nano step, fast-forwarded: the world gets what the «Ответ» button in nano would write. */
+const absOf = (S, p) => p.startsWith('/') ? p : ROOT2(S) + '/' + p;
+const ffNano = (p, fix) => S => { V.writeFile(S, absOf(S, p), fix(file2(S, p) || '')); };
+
+/* ---------- checks ---------- */
+const MAIN = 'python3 src/main.py datasets/professions.csv';
+const DIRTY_RUN = 'python3 src/main.py datasets/professions_dirty.csv';
+const TEST = n => 'python3 testing/test_catalog.py' + (n ? ' ' + n : '');
+const LINT = 'python3 src/partner/lint.py src';
+const runs = re => ev => sh(re)(ev);
+const isMain = (flags, dirty) => sh(new RegExp('^python3 (\\./)?src/main\\.py (\\./)?datasets/professions' + (dirty ? '_dirty' : '') + '\\.csv' + (flags ? ' ' + flags : '') + '$'));
+const isTest = n => sh(new RegExp('^python3 (\\./)?testing/test_catalog\\.py' + (n ? ' ' + n : '( \\d)?') + '$'));
+const passed = n => ev => isTest(n)(ev) && new RegExp('Задание ' + n + '( \\(бонус\\))?: пройдено').test(out(ev));
+const isLint = sh(/^python3 (\.\/)?src\/partner\/lint\.py (\.\/)?src\/?$/);
+const lintClean = ev => isLint(ev) && /Замечаний нет\./.test(out(ev));
+const shown = (flags, text) => ev => isMain(flags)(ev) && out(ev) === text;
+function saveAns2(S, path, msg) {
+  const g = S.git; const W = file2(S, path);
+  if (g.index[path] !== W) return 'git add ' + path;
+  if (PT.sh.headTree(g)[path] !== W) return 'git commit -m "' + msg + '"';
+  if (g.remote[g.HEAD] !== g.heads[g.HEAD]) return g.upstream[g.HEAD] ? 'git push' : 'git push -u origin develop';
+  return 'git status';
+}
+const pushed2 = path => (ev, S) => !!(S.git && S.git.remote.develop && S.git.commits[S.git.remote.develop].tree[path] === file2(S, path) && file2(S, path) !== null);
+const saveStep = (path, msg, goal) => ({ k: 'do', goal: goal || 'Сохрани в GitLab', t: 'Закоммить `' + path + '` и запушь в ветку `develop`.', ok: pushed2(path), ans: S => saveAns2(S, path, msg), ff: ['git add ' + path, 'git commit -m "' + msg + '"', 'git push -u origin develop'], hint: ['Три команды по очереди. Первая: `git add ' + path + '`', 'Вторая: `git commit -m "…"` — в кавычках коротко, что сделано', 'Третья: `git push`. Если git попросит upstream — `git push -u origin develop`'] });
+/* A code puzzle for one function of src/catalog.py, checked by real runs of the repository's programs. */
+const puzzle = (fn, body, o) => Object.assign({ k: 'parsons', file: 'src/catalog.py', fn, given: [o.def], lines: tiles(body), extra: o.extra || [], run: o.run, pass: o.pass }, o);
+
+PT.K2 = { NAME, ROOT2, file2, ffNano, writeRepo2, CLONE2, BODY, tiles, withBody, fixLoad, MAIN, DIRTY_RUN, TEST, LINT, runs, isMain, isTest, passed, isLint, lintClean, shown, saveAns2, pushed2, saveStep, puzzle, L, isSh, isPy, sh, out, lines, pyv, pyVar, pkt, say, quiz };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== content/21-p2start.js ===== */
+/* Проект 2, глава «Новый репозиторий» (p2start). */
+(function (G) {
+'use strict';
+const PT = G.PT;
+const { ROOT2, file2, CLONE2, MAIN, TEST, LINT, isMain, isTest, lintClean, sh, out, pkt, say, quiz } = PT.K2;
+
+PT.CH.push({ id: 'p2start', proj: 'p2', title: 'Новый репозиторий', sub: 'Клон, ветка develop, программа из двух файлов', task: 'b0', cwd: 'home', steps: [
+  pkt('Привет, это снова я, ты из 2030. Новый проект — новый репозиторий. Сегодня твоя программа научится читать целый файл: считать строки, показывать любую и пропускать испорченные. Ошибки будут и в коде, и в тестах. По ним и видно, что чинить.'),
+  say('В Бассейне каждый проект — новый **репозиторий**, папка проекта под присмотром Git. Его клонируют из GitLab, а работают в ветке `develop`.\n\nТам программа будет читать банк вопросов `datasets/bank.csv`. В тренажёре вместо него похожий файл — список профессий. Приёмы те же, меняются только данные.'),
+  { k: 'clone' },
+  { k: 'do', goal: 'Склонируй капсулу-2', t: 'Скачай репозиторий себе: `git clone` и адрес из GitLab. Нажми «Вставить в терминал» на карточке выше и ⏎.', ok: (ev, S) => !!(S.git && S.git.root === ROOT2(S)), ans: CLONE2, hint: ['`git clone` и адрес репозитория', '`' + CLONE2 + '`'] },
+  { k: 'do', goal: 'Зайди в репозиторий', t: 'Перейди в папку `capsule2` — это **корень репозитория**, все команды проекта запускают отсюда.', ok: (ev, S) => S.cwd === ROOT2(S), ans: 'cd capsule2', hint: ['`cd` и имя папки', '`cd capsule2`'] },
+  { k: 'do', goal: 'Создай ветку develop', t: 'Работа идёт в ветке `develop`. Её ещё нет: создай и сразу перейди в неё.', ok: (ev, S) => !!(S.git && S.git.HEAD === 'develop'), ans: 'git checkout -b develop', hint: ['`git checkout` с флагом, который создаёт ветку', '`git checkout -b develop`'] },
+  { k: 'do', goal: 'Посмотри, что в src', t: 'Выведи список файлов в папке `src`.', ok: ev => sh(/^ls( -\w+)* (\.\/)?src\/?$/)(ev) && /catalog\.py/.test(out(ev)), ans: 'ls src', hint: ['`ls` и имя папки', '`ls src`'] },
+  say('Программа — из двух файлов:\n- `src/main.py` — **точка входа**, файл, который запускают. Он готов: разбирает команду, вызывает функции и печатает ответ.\n- `src/catalog.py` — **модуль**, файл с функциями для другой программы. Он твой: у функций есть имена и описания, а тел нет.'),
+  { k: 'do', goal: 'Запусти программу', t: 'Запусти программу на списке профессий: `' + MAIN + '`.', ok: ev => isMain()(ev) && out(ev) === 'Профессий: 0\n', ans: MAIN, after: 'Ноль: функции в `catalog.py` пока пустые и возвращают пустой список. Это и есть работа на проект.', hint: ['`python3`, путь к программе, путь к списку', '`' + MAIN + '`'] },
+  { k: 'do', goal: 'Найди все функции', t: 'Каждая функция начинается со слова `def`. Найди такие строки в `src/catalog.py` и выведи их с номерами.', ok: ev => sh(/^grep -n ["']?def ?["']? (\.\/)?src\/catalog\.py$/)(ev) && (out(ev).match(/def /g) || []).length === 6, ans: 'grep -n "def " src/catalog.py', after: 'Шесть функций, номер слева — строка файла. Пять нужны для основных заданий, `count_matrix` — для бонуса.', hint: ['`grep` ищет строки с текстом, флаг `-n` добавляет номера', '`grep -n "def " src/catalog.py`'] },
+  say('Проверять работу помогут две выданные программы:\n- **Тест** вызывает твои функции и сверяет, что они вернули. Отвечает на вопрос «правильно ли считает».\n- **Линтер** читает код, не запуская его, и ищет небрежности. Отвечает на вопрос «аккуратно ли написано».'),
+  { k: 'do', goal: 'Запусти тесты', t: 'Запусти все тесты: `' + TEST() + '`.', ok: ev => isTest()(ev) && /Задание 1: не начато/.test(out(ev)), ans: TEST(), after: '«Не начато» — функции ещё отдают пустые значения из заготовки. После каждого задания здесь будет «пройдено».', hint: ['`python3` и путь к файлу тестов', '`' + TEST() + '`'] },
+  { k: 'do', goal: 'Запусти линтер', t: 'Запусти линтер на папке `src`: `' + LINT + '`.', ok: lintClean, ans: LINT, after: 'Пустую заготовку не в чем упрекнуть. Линтер нужен после каждой правки кода.', hint: ['`python3`, путь к линтеру и папка `src`', '`' + LINT + '`'] },
+  quiz('Функция считает верно, но в ней осталась строка `print(…)`. Кто это заметит?', ['Тест', 'Линтер', 'Оба сразу'], 1, 'Тест смотрит только на то, что функция вернула, — печать он не видит. Линтер читает код и найдёт `print` в модуле.'),
+  pkt('Нули и «не начато» — нормальное начало. С каждой функцией строки тестов будут меняться на «пройдено».')
+] });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== content/22-p2read.js ===== */
+/* Проект 2, глава «Одна строка списка» (p2read). */
+(function (G) {
+'use strict';
+const PT = G.PT;
+const { isPy, sh, out, pyv, pyVar, pkt, say, quiz } = PT.K2;
+
+const OPEN = 'text = open("datasets/professions.csv", encoding="utf-8").read()';
+const FIELDS = "['1', 'данные', '1', 'удалёнка', 'Аналитик данных', 'Excel|SQL|Python', '40']";
+const RAW6 = 'print(lines[6].split(";")[4])';
+const FIX6 = 'print(lines[6].split(";")[4].replace("\\\\n", "\\n"))';
+const JOB = 'job = {"id": int(fields[0]), "sphere": fields[1]}';
+const varIs = (name, repr) => (ev, S) => isPy(ev) && !ev.err && (pyVar(S, name) || {}).repr === repr;
+
+PT.CH.push({ id: 'p2read', proj: 'p2', title: 'Одна строка списка', sub: 'open, split, int, словарь', task: 'b1', part: 'разбор строки', cwd: 'repo', steps: [
+  say('Задание 1 — функция `load_catalog`: прочитать файл и вернуть список профессий. В Бассейне это `load_bank` для банка вопросов.\n\nСовет из задания: сначала разберись с одной строкой, остальные устроены так же.'),
+  { k: 'do', goal: 'Посмотри начало файла', t: 'Выведи первые две строки `datasets/professions.csv`: заголовок и первую профессию.', ok: ev => sh(/^head -n ?2 (\.\/)?datasets\/professions\.csv$/)(ev), ans: 'head -n 2 datasets/professions.csv', hint: ['`head` с флагом `-n` и числом строк', '`head -n 2 datasets/professions.csv`'] },
+  { k: 'do', goal: 'Запусти Python', t: '`python3` без имени файла открывает **интерактивный режим**: Python выполняет каждую строку сразу, а приглашение становится `>>>`.', ok: (ev, S) => !!S.py, ans: 'python3', hint: ['Команда `python3` без имени файла'] },
+  { k: 'do', py: 1, goal: 'Прочитай файл', t: '`open` открывает файл, `read()` читает его целиком в одну строку. `encoding="utf-8"` нужен, чтобы прочитались русские буквы.', chips: [{ label: 'Вставить строку', text: OPEN }], ok: (ev, S) => isPy(ev) && !ev.err && /Аналитик данных/.test((pyVar(S, 'text') || {}).repr || ''), ans: OPEN, hint: ['Нажми «Вставить строку» в карточке задачи и ⏎'] },
+  { k: 'do', py: 1, goal: 'Разрежь на строки', t: 'Разрежь текст на строки файла: `lines = text.split("\\n")`. `"\\n"` — перевод строки.', ok: (ev, S) => isPy(ev) && !ev.err && /^\['id;сфера/.test((pyVar(S, 'lines') || {}).repr || ''), ans: 'lines = text.split("\\n")', hint: ['`split` режет строку по тому, что в скобках', '`lines = text.split("\\n")`'] },
+  { k: 'do', py: 1, goal: 'Посмотри первую строку', t: 'Номера в списке начинаются с нуля. Набери `lines[0]`.', ok: pyv("'id;сфера;уровень;формат;профессия;инструменты;часов'"), ans: 'lines[0]', after: 'Это **заголовок** — названия полей, а не профессия. В список профессий он не попадает.', hint: ['Имя списка и номер в квадратных скобках: `lines[0]`'] },
+  { k: 'do', py: 1, goal: 'Посмотри последнюю', t: '`-1` — номер последнего элемента. Набери `lines[-1]`.', ok: pyv("''"), ans: 'lines[-1]', after: 'Пустая строка: файл кончается переводом строки, и после него `split` даёт ещё один пустой кусок.', hint: ['`lines[-1]`'] },
+  { k: 'do', py: 1, goal: 'Убери пустой хвост', t: '`pop()` убирает последний элемент списка. Набери `lines.pop()`.', ok: ev => isPy(ev) && /pop\(\)/.test(ev.line) && ev.valueRepr === "''", ans: 'lines.pop()', hint: ['`lines.pop()` — со скобками'] },
+  { k: 'do', py: 1, goal: 'Посчитай строки', t: '`len` считает элементы списка. Сколько строк осталось?', ok: pyv('21'), ans: 'len(lines)', after: 'Заголовок и 20 профессий.', hint: ['`len(lines)`'] },
+  { k: 'do', py: 1, goal: 'Разрежь строку на поля', t: 'Поля разделены `;`. Разрежь первую профессию: `fields = lines[1].split(";")`.', ok: varIs('fields', FIELDS), ans: 'fields = lines[1].split(";")', hint: ['Строка `lines[1]`, метод `split` и разделитель `";"`', '`fields = lines[1].split(";")`'] },
+  { k: 'do', py: 1, goal: 'Посмотри поля', t: 'Набери `fields`.', ok: pyv(FIELDS), ans: 'fields', after: 'Семь полей, каждое — строка в кавычках, даже `\'1\'` и `\'40\'`.', hint: ['Просто `fields` и ⏎'] },
+  quiz('`fields[2]` — это `\'1\'`. Чему равно `fields[2] == 1`?', ['`True`', '`False`', 'Будет ошибка'], 1, 'Для Python строка `\'1\'` и число `1` — разные вещи, и сравнение даёт `False`. Поэтому `id` и уровень превращают в числа: `int(fields[2])`.'),
+  { k: 'do', py: 1, goal: 'Преврати в число', t: 'Набери `int(fields[2])`.', ok: pyv('1'), ans: 'int(fields[2])', after: 'Без кавычек — значит, число.', hint: ['`int(...)` вокруг `fields[2]`'] },
+  { k: 'do', py: 1, goal: 'Разрежь инструменты', t: 'Инструменты разделены `|`. Набери `fields[5].split("|")`.', ok: pyv("['Excel', 'SQL', 'Python']"), ans: 'fields[5].split("|")', hint: ['`split` с разделителем `"|"`', '`fields[5].split("|")`'] },
+  { k: 'do', py: 1, goal: 'Разрежь пустое поле', t: 'У некоторых профессий поле инструментов пустое. Что даст `split` на пустой строке? Набери `"".split("|")`.', ok: pyv("['']"), ans: '"".split("|")', after: 'Не пустой список `[]`, а список с пустой строкой. Поэтому пустое поле проверяют отдельно: если оно пустое, инструментов нет.', hint: ['Две кавычки подряд — пустая строка: `"".split("|")`'] },
+  { k: 'do', py: 1, goal: 'Напечатай название', t: 'В названии бывает вторая строка — чем занимается профессия. Напечатай название шестой профессии.', chips: [{ label: 'Вставить строку', text: RAW6 }], ok: ev => isPy(ev) && out(ev) === 'Монтажёр видео\\nклипы и рилсы\n', ans: RAW6, after: 'Перенос записан в файле двумя символами: `\\` и `n`. Это ещё не настоящий перенос строки.', hint: ['Нажми «Вставить строку» и ⏎'] },
+  { k: 'do', py: 1, goal: 'Замени записанный перенос', t: '`replace` меняет одно на другое. В Python два символа «`\\` и `n`» пишут как `"\\\\n"`, а настоящий перенос — `"\\n"`.', chips: [{ label: 'Вставить строку', text: FIX6 }], ok: ev => isPy(ev) && out(ev) === 'Монтажёр видео\nклипы и рилсы\n', ans: FIX6, after: 'Две строки на экране. Обратную косую в Python удваивают, иначе она меняет смысл следующей буквы.', hint: ['Нажми «Вставить строку» и ⏎'] },
+  say('**Словарь** хранит пары «ключ — значение»: `{"id": 1, "sphere": "данные"}`. Значение достают по ключу в квадратных скобках: `job["id"]`.'),
+  { k: 'do', py: 1, goal: 'Собери словарь', t: 'Собери начало профессии — словарь из двух пар.', chips: [{ label: 'Вставить строку', text: JOB }], ok: varIs('job', "{'id': 1, 'sphere': 'данные'}"), ans: JOB, hint: ['Нажми «Вставить строку» и ⏎'] },
+  { k: 'do', py: 1, goal: 'Достань значение', t: 'Достань номер профессии по ключу: `job["id"]`.', ok: pyv('1'), ans: 'job["id"]', hint: ['Имя словаря и ключ в квадратных скобках: `job["id"]`'] },
+  { k: 'do', py: 1, goal: 'Выйди из Python', t: 'Набери `exit()` или нажми `^D` в ряду над клавиатурой.', ok: (ev, S) => !S.py, ans: 'exit()', hint: ['`exit()` со скобками'] },
+  pkt('Одна строка разобрана: поля, числа, инструменты, перенос, словарь. Дальше то же самое в цикле — для всех строк.')
+] });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== content/23-p2load.js ===== */
+/* Проект 2, глава «Функция load_catalog» (p2load). */
+(function (G) {
+'use strict';
+const PT = G.PT;
+const { BODY, MAIN, TEST, LINT, isMain, passed, lintClean, saveStep, puzzle, out, pkt, say, quiz } = PT.K2;
+
+PT.CH.push({ id: 'p2load', proj: 'p2', title: 'Функция load_catalog', sub: 'def, return, with, цикл for', task: 'b1', part: 'сборка функции', cwd: 'repo', steps: [
+  say('**Функция** — именованный кусок программы. Её объявляют через `def имя(параметры):`, а тело пишут с отступом в четыре пробела. `return` — что функция **возвращает** тому, кто её вызвал. Вернуть можно два значения через запятую:\n```\nreturn jobs, 0\n```'),
+  quiz('Функция печатает список через `print`, но не возвращает его. Что получит `main.py`?', ['Тот же список', '`None` — ничего', 'Текст с экрана'], 1, '`print` показывает значение на экране, но не отдаёт его. Функция без `return` возвращает `None`.'),
+  say('Файл в функции открывают так:\n```\nwith open(path, encoding="utf-8") as source:\n    text = source.read()\n```\nФайл открыт, пока идут строки с отступом, потом закрывается сам. **Цикл** `for line in lines[1:]:` повторяет строки под ним для каждой строки файла, кроме первой — заголовка.'),
+  puzzle('load_catalog', BODY.load1, {
+    def: 'def load_catalog(path):', goal: 'Собери load_catalog',
+    t: 'Собери тело `load_catalog`. Функция читает файл, пропускает заголовок, из каждой строки делает словарь-профессию и возвращает список профессий и `0` — пока ничего не пропускаем. Описание функции в файле остаётся на месте.\n\nНажимай строки по порядку. Осторожно: три строки лишние. Проверка — тест Задания 1 и линтер.',
+    extra: ['        print(job)', '    return jobs', '    for line in lines:'],
+    run: [TEST(1), LINT], pass: outs => /Задание 1: пройдено/.test(outs[0].out) && /Замечаний нет\./.test(outs[1].out),
+    why: 'Лишние строки ломали бы проверку: `print` в модуле не пропустит линтер, `return jobs` вернёт одно значение вместо двух, а цикл без `[1:]` споткнётся о заголовок — `int("id")` упадёт.'
+  }),
+  { k: 'do', goal: 'Запусти программу', t: 'Запусти программу на списке профессий.', ok: ev => isMain()(ev) && out(ev) === 'Профессий: 20\n', ans: MAIN, after: 'Двадцать — столько строк-профессий в файле. Число нигде не вписано: функция его посчитала.', hint: ['Кнопка ↑ вернёт прошлые команды', '`' + MAIN + '`'] },
+  { k: 'do', goal: 'Запусти тест Задания 1', t: 'Запусти тест только для Задания 1: номер задания — после имени файла тестов.', ok: passed(1), ans: TEST(1), hint: ['`python3 testing/test_catalog.py` и номер задания', '`' + TEST(1) + '`'] },
+  { k: 'do', goal: 'Запусти линтер', t: 'Проверь код линтером.', ok: lintClean, ans: LINT, hint: ['`' + LINT + '`'] },
+  quiz('Почему в коде нет числа 20?', ['Тест проверяет и на других файлах', 'Число 20 Python не понимает', 'Так получается короче'], 0, 'Тест подсовывает маленький файл из трёх профессий. А в Бассейне команда потом допишет в банк свои вопросы — и число изменится.'),
+  saveStep('src/catalog.py', 'load_catalog читает список профессий'),
+  pkt('Программа прочитала весь файл. В Бассейне ровно так же заработает `load_bank`: строки, поля, словарь, список.')
+] });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== content/24-p2show.js ===== */
+/* Проект 2, глава «Покажи профессию» (p2show). */
+(function (G) {
+'use strict';
+const PT = G.PT;
+const { BODY, MAIN, TEST, LINT, shown, passed, lintClean, saveStep, puzzle, pkt, say, quiz } = PT.K2;
+
+PT.CH.push({ id: 'p2show', proj: 'p2', title: 'Покажи профессию', sub: 'Поиск в списке, строки для экрана', task: 'b2', cwd: 'repo', steps: [
+  say('Флаг `--show ID` показывает одну профессию так, как её увидит человек: название и пронумерованные инструменты. Печатает готовый `main.py`. Твои — две функции: `find_job` находит профессию по номеру, `job_lines` собирает строки для экрана.'),
+  quiz('Чему равно `"5" == 5`?', ['`True`', '`False`', 'Будет ошибка'], 1, 'Строка и число для Python — разные вещи. `main.py` превращает номер из команды в число, и в профессии `id` тоже число — его сделала `load_catalog`.'),
+  say('Найти в списке и вернуть найденное:\n```\nfor job in jobs:\n    if job["id"] == jid:\n        return job\nreturn None\n```\n`return` сразу заканчивает функцию. `return None` после цикла сработает, только если ничего не нашлось.'),
+  puzzle('find_job', BODY.find_job, {
+    def: 'def find_job(jobs, jid):', goal: 'Собери find_job',
+    t: 'Собери `find_job`: вернуть профессию с номером `jid` или `None`, если такой нет. Две строки лишние. Проверка — запуски `--show 99` и `--show 5`.',
+    extra: ['        if job["id"] == str(jid):', '    return job'],
+    run: [MAIN + ' --show 99', MAIN + ' --show 5'], pass: outs => /Нет профессии с id 99/.test(outs[0].out) && !/Нет профессии/.test(outs[1].out) && outs[1].code === 0,
+    why: 'Профессия 5 нашлась, но пока ничего не напечаталось: `job_lines` ещё пустая. Сравнение со `str(jid)` не нашло бы ничего, а `return job` после цикла вернул бы последнюю профессию вместо `None`.'
+  }),
+  say('`job_lines` возвращает список строк. Сначала строки названия: `name.split("\\n")` разрежет его по настоящим переносам. Потом инструменты, каждый с номером: `1) Excel`. Число склеивают с текстом, только превратив в строку: `str(number) + ") " + tool`.'),
+  puzzle('job_lines', BODY.job_lines, {
+    def: 'def job_lines(job):', goal: 'Собери job_lines',
+    t: 'Собери `job_lines`. Две строки лишние. Проверка — тест Задания 2 и линтер.',
+    extra: ['        result.append(number + ") " + tool)', '        print(str(number) + ") " + tool)'],
+    run: [TEST(2), LINT], pass: outs => /Задание 2: пройдено/.test(outs[0].out) && /Замечаний нет\./.test(outs[1].out),
+    why: '`number + ") "` упало бы с `TypeError`: число со строкой не складываются. А `print` вместо `append` напечатал бы строку, но не положил её в список.'
+  }),
+  { k: 'do', goal: 'Покажи профессию 1', t: 'Покажи профессию с номером 1: флаг `--show` и номер — после пути к списку.', ok: shown('--show 1', 'Аналитик данных\n1) Excel\n2) SQL\n3) Python\n'), ans: MAIN + ' --show 1', hint: ['Возьми прошлый запуск кнопкой ↑ и допиши `--show 1`', '`' + MAIN + ' --show 1`'] },
+  { k: 'do', goal: 'Покажи профессию 12', t: 'Теперь профессию 12 — у неё два ряда в названии и нет инструментов.', ok: shown('--show 12', 'Продюсер подкастов\nищет гостей и темы выпусков\n'), ans: MAIN + ' --show 12', after: 'Две строки названия и ни одной пустой. Так и должно быть.', hint: ['`' + MAIN + ' --show 12`'] },
+  { k: 'do', goal: 'Запусти тест Задания 2', t: 'Запусти тест Задания 2.', ok: passed(2), ans: TEST(2), hint: ['`' + TEST(2) + '`'] },
+  { k: 'do', goal: 'Запусти линтер', t: 'Проверь код линтером.', ok: lintClean, ans: LINT, hint: ['`' + LINT + '`'] },
+  saveStep('src/catalog.py', 'find_job и job_lines показывают профессию'),
+  pkt('Теперь любую профессию можно показать по номеру. В Бассейне так экзамен будет показывать вопросы.')
+] });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== content/25-p2stats.js ===== */
+/* Проект 2, глава «Карта списка» (p2stats). */
+(function (G) {
+'use strict';
+const PT = G.PT;
+const { BODY, MAIN, TEST, LINT, isMain, passed, lintClean, saveStep, puzzle, isPy, out, pyv, pyVar, pkt, say, quiz } = PT.K2;
+
+const STATS = 'Уровень 1: 9\nУровень 2: 8\nУровень 3: 3\nданные: 5\nдизайн: 4\nit: 6\nмедиа: 5\n';
+const ADD = 'counts["it"] = counts.get("it", 0) + 1';
+
+PT.CH.push({ id: 'p2stats', proj: 'p2', title: 'Карта списка', sub: 'Подсчёт через словарь: get', task: 'b3', cwd: 'repo', steps: [
+  say('Флаг `--stats` печатает, сколько профессий на каждом уровне и в каждой сфере. Считать удобно словарём: ключ — уровень или сфера, значение — сколько уже встретилось.'),
+  { k: 'do', goal: 'Запусти Python', t: 'Попробуем подсчёт в интерактивном режиме. Запусти `python3`.', ok: (ev, S) => !!S.py, ans: 'python3', hint: ['`python3` без имени файла'] },
+  { k: 'do', py: 1, goal: 'Заведи пустой словарь', t: 'Набери `counts = {}` — пустой словарь.', ok: (ev, S) => isPy(ev) && !ev.err && (pyVar(S, 'counts') || {}).repr === '{}', ans: 'counts = {}', hint: ['Фигурные скобки без ничего внутри: `counts = {}`'] },
+  { k: 'do', py: 1, goal: 'Посчитай одну встречу', t: '`counts.get("it", 0)` даёт текущее число или `0`, если ключа ещё нет. Прибавь к нему единицу и запиши обратно.', chips: [{ label: 'Вставить строку', text: ADD }], ok: (ev, S) => isPy(ev) && !ev.err && (pyVar(S, 'counts') || {}).repr === "{'it': 1}", ans: ADD, hint: ['Нажми «Вставить строку» и ⏎'] },
+  { k: 'do', py: 1, goal: 'Посчитай ещё раз', t: 'Повтори ту же строку: кнопка ↑ и ⏎.', ok: (ev, S) => isPy(ev) && !ev.err && (pyVar(S, 'counts') || {}).repr === "{'it': 2}", ans: ADD, hint: ['Кнопка ↑ в ряду над клавиатурой вернёт прошлую строку'] },
+  { k: 'do', py: 1, goal: 'Посмотри словарь', t: 'Набери `counts`.', ok: pyv("{'it': 2}"), ans: 'counts', after: 'Две встречи `it`. С `counts["it"] + 1` первая встреча упала бы с `KeyError`: ключа ещё нет.', hint: ['`counts` и ⏎'] },
+  { k: 'do', py: 1, goal: 'Выйди из Python', t: 'Набери `exit()`.', ok: (ev, S) => !S.py, ans: 'exit()', hint: ['`exit()` со скобками или `^D`'] },
+  puzzle('count_levels', BODY.count_levels, {
+    def: 'def count_levels(jobs):', goal: 'Собери count_levels',
+    t: 'Собери `count_levels`: словарь «уровень → сколько профессий». Две строки лишние. Проверка — запуск `--stats`: первые три строки должны стать числами.',
+    extra: ['        counts[level] = counts[level] + 1', '    return level'],
+    run: [MAIN + ' --stats'], pass: outs => outs[0].out.startsWith('Уровень 1: 9\nУровень 2: 8\nУровень 3: 3\n'),
+    why: 'Уровни посчитаны, а сферы пока нули — до них ещё не дошло. `counts[level] + 1` упал бы на первой профессии с `KeyError`.'
+  }),
+  puzzle('count_spheres', BODY.count_spheres, {
+    def: 'def count_spheres(jobs):', goal: 'Собери count_spheres',
+    t: 'Тот же приём для сфер. Одна строка лишняя. Проверка — тест Задания 3 и линтер.',
+    extra: ['        counts[sphere] = counts.get(level, 0) + 1'],
+    run: [TEST(3), LINT], pass: outs => /Задание 3: пройдено/.test(outs[0].out) && /Замечаний нет\./.test(outs[1].out),
+    why: 'С `get(level, 0)` счёт брался бы не у той сферы, и тест показал бы неверные числа.'
+  }),
+  { k: 'do', goal: 'Покажи карту', t: 'Запусти программу с флагом `--stats`.', ok: ev => isMain('--stats')(ev) && out(ev) === STATS, ans: MAIN + ' --stats', hint: ['Флаг — после пути к списку', '`' + MAIN + ' --stats`'] },
+  quiz('Уровни дают 9 + 8 + 3, сферы — 5 + 4 + 6 + 5. Что это за число?', ['20 — все профессии', 'Сумма номеров уровней', 'Число строк вывода'], 0, 'Каждая профессия стоит ровно на одном уровне и в одной сфере. Поэтому обе суммы равны числу профессий из Задания 1 — удобная самопроверка.'),
+  { k: 'do', goal: 'Запусти тест Задания 3', t: 'Запусти тест Задания 3.', ok: passed(3), ans: TEST(3), hint: ['`' + TEST(3) + '`'] },
+  { k: 'do', goal: 'Запусти линтер', t: 'Проверь код линтером.', ok: lintClean, ans: LINT, hint: ['`' + LINT + '`'] },
+  saveStep('src/catalog.py', 'count_levels и count_spheres считают карту'),
+  pkt('Карта показывает, чего мало. В Бассейне экзамену на каждом уровне нужны вопросы — и карта сразу покажет, где их не хватает.')
+] });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== content/26-p2crash.js ===== */
+/* Проект 2, глава «Программа упала» (p2crash). */
+(function (G) {
+'use strict';
+const PT = G.PT;
+const { DIRTY_RUN, LINT, isMain, isLint, file2, ffNano, isSh, sh, L, out, pkt, say, quiz } = PT.K2;
+
+const DEBUG = '        print("ОТЛАДКА:", repr(line))';
+const hasDebug = t => /^ {8}print\("ОТЛАДКА:", ?repr\(line\)\)\s*$/m.test(t || '');
+const addDebug = t => t.replace('    for line in lines[1:]:\n', '    for line in lines[1:]:\n' + DEBUG + '\n');
+
+PT.CH.push({ id: 'p2crash', proj: 'p2', title: 'Программа упала', sub: 'Traceback и отладочная печать', task: 'b4', part: 'разведка', cwd: 'repo', steps: [
+  say('В `datasets/professions_dirty.csv` те же 20 профессий, а между ними — испорченные строки. Так бывает, когда список дописывают руками. Сначала посмотрим, что с ними сделает программа.'),
+  { k: 'do', goal: 'Посмотри испорченный файл', t: 'Выведи `datasets/professions_dirty.csv` с номерами строк.', ok: ev => sh(/^cat -n (\.\/)?datasets\/professions_dirty\.csv$/)(ev), ans: 'cat -n datasets/professions_dirty.csv', after: 'Видишь пустые строки, `два` вместо уровня и лишнюю `;` у блогера? Таких строк шесть.', hint: ['`cat` с флагом, который нумерует строки', '`cat -n datasets/professions_dirty.csv`'] },
+  { k: 'do', goal: 'Запусти на испорченном', t: 'Запусти программу на испорченном файле.', ok: ev => isMain(null, true)(ev) && /ValueError/.test(ev.err || ''), ans: DIRTY_RUN, after: 'Программа упала. **Traceback** — отчёт об ошибке — читают снизу: последняя строка говорит, что случилось. `int()` не смог превратить `\'два\'` в число.', hint: ['Тот же запуск, но файл `datasets/professions_dirty.csv`', '`' + DIRTY_RUN + '`'] },
+  quiz('Где в Traceback видно, в какой строке `catalog.py` всё сломалось?', ['В строке `File ".../catalog.py", line …`', 'В самой последней строке', 'Нигде: искать придётся самой'], 0, 'Строки `File …` идут от точки входа вглубь. Последняя из них — место ошибки: файл, номер строки и сам код со стрелками `^^^`.'),
+  say('Если непонятно, что лежит в переменной, её временно печатают прямо в функции. Слово `ОТЛАДКА` в начале не даёт спутать такую печать с настоящим выводом, а `repr` показывает невидимое: пробелы и пустые строки.\n```\n    for line in lines[1:]:\n        print("ОТЛАДКА:", repr(line))\n```'),
+  { k: 'do', goal: 'Добавь отладочную печать', t: 'Открой `src/catalog.py` в nano. Сразу под строкой `for line in lines[1:]:` добавь строку с отступом в 8 пробелов:\n```\n' + DEBUG + '\n```\nСохрани и выйди.', ok: (ev, S) => isSh(ev) && /^nano /.test(L(ev)) && hasDebug(file2(S, 'src/catalog.py')), ans: 'nano src/catalog.py', nh: 'Найди строку `for line in lines[1:]:`, поставь курсор в её конец, нажми Enter и набери 8 пробелов и `print("ОТЛАДКА:", repr(line))`. Потом `^O`, Enter, `^X`.', nfix: addDebug, ff: ffNano('src/catalog.py', addDebug), hint: ['`nano src/catalog.py`', 'Под `for line in lines[1:]:` — `print("ОТЛАДКА:", repr(line))` с отступом 8 пробелов. В nano есть «Помощь» и «Ответ»'] },
+  { k: 'do', goal: 'Запусти ещё раз', t: 'Снова запусти программу на испорченном файле.', ok: ev => isMain(null, true)(ev) && /ОТЛАДКА:/.test(out(ev)) && /ValueError/.test(ev.err || ''), ans: DIRTY_RUN, near: [[ev => /IndentationError/.test(ev.err || ''), 'Python споткнулся об отступ. Строка с `print` должна стоять под `for line in lines[1:]:` с отступом ровно в 8 пробелов. Открой `nano src/catalog.py` и выровняй.']], after: 'Последняя строка `ОТЛАДКА` перед ошибкой — та, где упало: уровень `два`.', hint: ['Кнопка ↑ вернёт запуск', '`' + DIRTY_RUN + '`'] },
+  { k: 'do', goal: 'Запусти линтер', t: 'Теперь проверь код линтером.', ok: ev => isLint(ev) && /L020/.test(out(ev)), ans: LINT, after: '`L020`: модуль не должен печатать — печатает точка входа. Отладочную печать убирают, когда разобрались.', hint: ['`' + LINT + '`'] },
+  pkt('Упасть на испорченной строке — нормально для первой версии. Главное — ты знаешь, где и почему. Осталось научить программу такие строки пропускать.')
+] });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== content/27-p2filter.js ===== */
+/* Проект 2, глава «Отбраковка» (p2filter). */
+(function (G) {
+'use strict';
+const PT = G.PT;
+const { MAIN, DIRTY_RUN, TEST, LINT, fixLoad, ffNano, isMain, isTest, lintClean, file2, saveStep, isSh, L, out, pkt, say, quiz } = PT.K2;
+
+const STATS = 'Уровень 1: 9\nУровень 2: 8\nУровень 3: 3\nданные: 5\nдизайн: 4\nit: 6\nмедиа: 5\n';
+const edited = t => /continue/.test(t) && /return jobs, skipped/.test(t) && !/ОТЛАДКА/.test(t);
+
+PT.CH.push({ id: 'p2filter', proj: 'p2', title: 'Отбраковка', sub: 'Три правила, continue, счётчик', task: 'b4', part: 'проверки', cwd: 'repo', steps: [
+  say('Строка испорчена, если выполняется хотя бы одно:\n- строка пустая или из одних пробелов;\n- полей не ровно семь;\n- уровень — не число от 1 до 3 (в банке Бассейна — от 1 до 5).\n\nИспорченную строку не кладут в список, а считают пропущенной. `continue` сразу переходит к следующей строке цикла.'),
+  quiz('Почему пустую строку можно не проверять отдельно?', ['`split(";")` даст одно поле, а не семь', 'Python сам пропускает пустые строки', 'В файле нет пустых строк'], 0, '`"".split(";")` — это `[\'\']`, одно поле. Правило «полей не семь» поймает и пустую строку, и строку из пробелов.'),
+  say('В коде правила помещаются в одну проверку, а счётчик заводят до цикла:\n```\n    skipped = 0\n    for line in lines[1:]:\n        fields = line.split(";")\n        if len(fields) != 7 or fields[2] not in ["1", "2", "3"]:\n            skipped = skipped + 1\n            continue\n```\n`not in` — «нет в списке». В конце функция возвращает `jobs, skipped`.'),
+  { k: 'do', goal: 'Добавь отбраковку', t: 'Открой `src/catalog.py` в nano и доработай `load_catalog`: счётчик до цикла, проверка после `fields = …`, в конце `return jobs, skipped`. Строку `ОТЛАДКА` удали.', ok: (ev, S) => isSh(ev) && /^nano /.test(L(ev)) && edited(file2(S, 'src/catalog.py') || ''), ans: 'nano src/catalog.py', nh: 'Четыре правки в `load_catalog`:\n- под `jobs = []` добавь `    skipped = 0`;\n- удали строку с `ОТЛАДКА`;\n- под `        fields = line.split(";")` вставь три строки проверки из карточки выше;\n- последнюю строку замени на `    return jobs, skipped`.\n\nОтступы — пробелами: 4, 8 и 12.', nfix: fixLoad, ff: ffNano('src/catalog.py', fixLoad), hint: ['`nano src/catalog.py`', 'В nano нажми «Помощь»: там все четыре правки. Есть и «Ответ»'] },
+  { k: 'do', goal: 'Запусти на испорченном', t: 'Запусти программу на испорченном файле.', ok: ev => isMain(null, true)(ev) && out(ev) === 'Профессий: 20\nПропущено строк: 6\n', ans: DIRTY_RUN, near: [[ev => /Error/.test(ev.err || ''), 'Программа всё ещё падает. Прочитай последнюю строку Traceback и строку `File …catalog.py` над ней, потом поправь это место в nano.']], after: 'Ни одной ошибки: 20 профессий и 6 пропущенных строк.', hint: ['`' + DIRTY_RUN + '`', 'Если вывод не тот — открой `nano src/catalog.py` и сверь проверку с карточкой'] },
+  { k: 'do', goal: 'Проверь чистый файл', t: 'Запусти программу на чистом `datasets/professions.csv`: там ничего не должно потеряться.', ok: ev => isMain()(ev) && out(ev) === 'Профессий: 20\n', ans: MAIN, after: 'Пропусков нет — и второй строки нет. Её печатают, только когда что-то пропущено.', hint: ['`' + MAIN + '`'] },
+  { k: 'do', goal: 'Сверь карту', t: 'Запусти `--stats` на испорченном файле. Числа должны совпасть с чистым: испорченные строки не считаются.', ok: ev => isMain('--stats', true)(ev) && out(ev) === STATS, ans: DIRTY_RUN + ' --stats', hint: ['`' + DIRTY_RUN + ' --stats`'] },
+  { k: 'do', goal: 'Запусти все тесты', t: 'Запусти тесты всех заданий сразу — без номера.', ok: ev => isTest()(ev) && [1, 2, 3, 4].every(n => new RegExp('Задание ' + n + ': пройдено').test(out(ev))), ans: TEST(), after: 'Задания 1–4 пройдены. Задание 8 — бонус, оно может быть «не начато».', hint: ['`' + TEST() + '`'] },
+  { k: 'do', goal: 'Запусти линтер', t: 'Проверь код линтером.', ok: lintClean, ans: LINT, near: [[ev => /L020/.test(out(ev)), 'Отладочная печать ещё на месте. Открой `nano src/catalog.py` и удали строку с `ОТЛАДКА`.']], hint: ['`' + LINT + '`'] },
+  saveStep('src/catalog.py', 'load_catalog пропускает испорченные строки'),
+  pkt('Одна опечатка в файле больше не роняет всю программу. В Бассейне это важно: команда будет дописывать банк руками.')
+] });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== content/28-p2own.js ===== */
+/* Проект 2, глава «Три свои профессии» (p2own). */
+(function (G) {
+'use strict';
+const PT = G.PT;
+const { file2, ffNano, saveStep, isSh, sh, L, out, lines, pkt, say, quiz } = PT.K2;
+
+const MY = 'datasets/my_professions.csv';
+const HEADER = 'id;сфера;уровень;формат;профессия;инструменты;часов';
+const SPHERES = ['данные', 'дизайн', 'it', 'медиа'], FORMATS = ['удалёнка', 'офис', 'гибрид'];
+const EMPTY = [['дизайн', '3'], ['медиа', '3']];
+const EXAMPLE = ['101;дизайн;3;офис;Арт-директор\\nведёт команду дизайнеров;Figma|Photoshop;40', '102;it;1;удалёнка;Тестировщик мобильных приложений;телефон|Jira;30', '103;данные;2;гибрид;Аналитик спорта;Excel|Python;20'];
+const num = s => /^[1-9]\d*$/.test(s);
+/* The task's rules, in the order a learner is likely to break them. */
+function ownProblems(t) {
+  const ls = lines(t || '').filter(l => l.trim() !== '');
+  if (ls[0] !== HEADER) return 'Первая строка должна быть заголовком: `' + HEADER + '`.';
+  const rows = ls.slice(1).map(l => l.split(';'));
+  if (rows.length !== 3) return 'Профессий должно быть три, а сейчас ' + rows.length + '.';
+  const bad = rows.find(r => r.length !== 7); if (bad) return 'В строке `' + bad.join(';') + '` полей ' + bad.length + ', а нужно 7.';
+  if (!rows.every(r => num(r[0]) && +r[0] >= 101)) return 'Номера — целые числа от 101.';
+  if (new Set(rows.map(r => r[0])).size !== 3) return 'Номера не должны повторяться.';
+  if (!rows.every(r => SPHERES.includes(r[1]))) return 'Сфера — одна из: данные, дизайн, it, медиа.';
+  if (!rows.every(r => ['1', '2', '3'].includes(r[2])) || new Set(rows.map(r => r[2])).size !== 3) return 'Уровни должны быть разными: 1, 2 и 3.';
+  if (!rows.every(r => FORMATS.includes(r[3])) || new Set(rows.map(r => r[3])).size !== 3) return 'Нужно по одной профессии каждого формата: удалёнка, офис, гибрид.';
+  if (!rows.some(r => EMPTY.some(([s, l]) => r[1] === s && r[2] === l))) return 'Хотя бы одна профессия должна закрыть пустую клетку: дизайн 3 или медиа 3.';
+  if (!rows.every(r => num(r[6]))) return 'Часов — целое число больше нуля.';
+  return null;
+}
+const isNano = ev => isSh(ev) && /^nano /.test(L(ev));
+
+PT.CH.push({ id: 'p2own', proj: 'p2', title: 'Три свои профессии', sub: 'Свой маленький список в том же формате', task: 'b5', cwd: 'repo', steps: [
+  say('В Бассейне Задание 5 — три своих вопроса для банка: по одному каждого типа, разных уровней, номера от 101. Хотя бы один — в **пустой клетке**: сочетании темы и уровня, которого в банке ещё нет.\n\nВ тренажёре — три свои профессии в файле `' + MY + '`.'),
+  { k: 'table', t: 'Правила для своих профессий', head: ['Правило', 'Как в Бассейне'], rows: [
+    ['По одной каждого формата: удалёнка, офис, гибрид', 'По одному вопросу каждого типа: один, несколько, короткий'],
+    ['Уровни разные: 1, 2 и 3', 'Все три вопроса — разных уровней'],
+    ['Номера от 101', 'Номера от 101'],
+    ['Одна — в пустой клетке: дизайн 3 или медиа 3', 'Один — в пустой клетке банка']
+  ] },
+  { k: 'do', goal: 'Начни файл с заголовка', t: 'Новый файл начинается с той же строки-заголовка. Возьми её из `datasets/professions.csv` и **перенаправь** — запиши через `>` — в `' + MY + '`.', ok: (ev, S) => file2(S, MY) === HEADER + '\n', ans: 'head -n 1 datasets/professions.csv > ' + MY, hint: ['Первая строка файла — `head -n 1`', '`head -n 1 datasets/professions.csv > ' + MY + '`'] },
+  { k: 'do', goal: 'Допиши три профессии', t: 'Открой `' + MY + '` в nano и допиши под заголовком три строки — по профессии в строке. Сохрани и выйди.', ok: (ev, S) => isNano(ev) && !ownProblems(file2(S, MY)), ans: 'nano ' + MY, near: [[(ev, S) => isNano(ev) && !!ownProblems(file2(S, MY)), (ev, S) => ownProblems(file2(S, MY)) + ' Открой файл в nano ещё раз и поправь.']], nh: 'Строка — семь полей через `;`: `id;сфера;уровень;формат;профессия;инструменты;часов`. Например:\n```\n' + EXAMPLE[0] + '\n```\nИнструменты — через `|`, поле может быть пустым.', nfix: () => HEADER + '\n' + EXAMPLE.join('\n') + '\n', ff: ffNano(MY, () => HEADER + '\n' + EXAMPLE.join('\n') + '\n'), hint: ['`nano ' + MY + '`', 'Правила — в таблице над задачей. В nano есть «Помощь» с примером и «Ответ»'] },
+  { k: 'do', goal: 'Проверь формат', t: 'Проверь список выданной программой `src/partner/check_list.py`.', ok: ev => sh(/^python3 (\.\/)?src\/partner\/check_list\.py (\.\/)?datasets\/my_professions\.csv$/)(ev) && /Список в порядке\. Профессий: 3\./.test(out(ev)), ans: 'python3 src/partner/check_list.py ' + MY, near: [[ev => /Список не в порядке/.test(out(ev)), 'Проверка нашла проблемы — номер строки и что не так написаны выше. Поправь в `nano ' + MY + '` и запусти проверку снова.']], hint: ['`python3`, путь к проверке и путь к своему файлу', '`python3 src/partner/check_list.py ' + MY + '`'] },
+  { k: 'do', goal: 'Прочитай своим кодом', t: 'Запусти свою программу на своём файле.', ok: ev => sh(/^python3 (\.\/)?src\/main\.py (\.\/)?datasets\/my_professions\.csv$/)(ev) && out(ev) === 'Профессий: 3\n', ans: 'python3 src/main.py ' + MY, hint: ['Как обычный запуск, но путь — к `' + MY + '`'] },
+  { k: 'do', goal: 'Покажи свою профессию', t: 'Покажи одну из своих профессий через `--show` и её номер.', ok: ev => sh(/^python3 (\.\/)?src\/main\.py (\.\/)?datasets\/my_professions\.csv --show \d+$/)(ev) && ev.code === 0, ans: 'python3 src/main.py ' + MY + ' --show 101', hint: ['Допиши к прошлому запуску `--show 101`'] },
+  say('В Бассейне у вопросов три типа ответа:\n- `один` — номер верного варианта: `2`;\n- `несколько` — номера всех верных через запятую, без пробелов: `1,3`;\n- `короткий` — все принимаемые формы через `|`: `strip|strip()`.\n\nОтвет должен быть однозначным: другой человек должен прийти к тому же.'),
+  quiz('Вопрос типа «несколько»: верны варианты 1 и 3. Как записать ответ?', ['`1,3`', '`1, 3`', '`1|3`'], 0, 'Номера — через запятую и без пробелов. Знак `|` в банке разделяет варианты и формы короткого ответа, а не номера.'),
+  quiz('Короткий ответ: верны `strip` и `strip()`. Как записать?', ['`strip|strip()`', '`strip,strip()`', '`strip;strip()`'], 0, 'Формы короткого ответа перечисляют через `|`. А `;` в банке запрещена: она разделяет поля.'),
+  saveStep(MY, 'Три свои профессии'),
+  pkt('Свои строки в общем формате — первый вклад в чужую программу. В Бассейне такие вопросы станут частью банка команды.')
+] });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== content/29-p2note.js ===== */
+/* Проект 2, глава «Затруднение → шаг» (p2note). */
+(function (G) {
+'use strict';
+const PT = G.PT;
+const { file2, ffNano, isSh, sh, L, out, lines, pkt, say, quiz } = PT.K2;
+
+const NOTE = '/tmp/note.md';
+const SAMPLE = 'Факт: на чистом списке программа печатает «Профессий: 18», а их 20.\nПервое объяснение: я не умею работать с файлами.\nГипотеза: моя проверка выкидывает две нормальные строки.\nДействие и проверка: напечатаю пропущенные строки через ОТЛАДКА, сверю условие с правилами формата и запущу снова. Должно стать 20.\n';
+
+PT.CH.push({ id: 'p2note', proj: 'p2', title: 'От затруднения к шагу', sub: 'Факт, объяснение, пробел, проверка', task: 'b6', cwd: 'repo', steps: [
+  pkt('Задание 6 — снова не про код, а про тебя. Когда результат не сходится с ожиданием, легко решить «я не умею». Полезнее превратить это в задачу, которую можно проверить.'),
+  say('Заметка в Задании 6 — до 200 слов, из четырёх частей:\n- **Наблюдаемый факт** — что именно не вышло: число, ошибка, расхождение.\n- **Первоначальное объяснение** — что ты подумала сначала, одной фразой.\n- **Пробел или гипотеза** — что именно надо уточнить или проверить.\n- **Действие и проверка** — что сделаешь, как проверишь и что должно получиться.'),
+  { k: 'hard', proj: 'p2', forTask: 'Задания 6' },
+  quiz('Какая фраза — наблюдаемый факт?', ['«Программа печатает `Профессий: 18`, а их 20»', '«Я не умею работать с файлами»', '«Наверное, тесты сломаны»'], 0, 'Факт можно увидеть и проверить: число, ошибка, расхождение. Остальное — объяснения, их ещё предстоит проверить.'),
+  quiz('Какой шаг можно проверить?', ['«Напечатаю пропущенные строки и сверю условие. Должно стать 20»', '«В следующий раз буду внимательнее»', '«Спрошу у кого-нибудь, в чём дело»'], 0, 'У проверяемого шага есть действие и ожидаемый результат: что запустишь и что должно получиться.'),
+  { k: 'code', label: 'Пример заметки', t: SAMPLE },
+  { k: 'do', goal: 'Набросай черновик', t: 'Набросай черновик `' + NOTE + '`: четыре строки — факт, первое объяснение, гипотеза, действие и проверка. Возьми любой свой затык из тренажёра. Папка `/tmp` вне репозитория, в коммит черновик не попадёт.', ok: (ev, S) => isSh(ev) && /^nano /.test(L(ev)) && lines(file2(S, NOTE)).filter(l => l.trim()).length >= 4, ans: 'nano ' + NOTE, nh: 'Четыре строки, каждая начинается со своей части:\n```\nФакт: …\nПервое объяснение: …\nГипотеза: …\nДействие и проверка: …\n```', nfix: () => SAMPLE, ff: ffNano(NOTE, () => SAMPLE), hint: ['`nano ' + NOTE + '`', 'Четыре непустые строки. В nano есть «Помощь» с образцом'] },
+  { k: 'do', goal: 'Посчитай слова', t: 'Лимит — 200 слов. `wc -w` считает слова в файле.', ok: ev => sh(/^wc -w \/tmp\/note\.md$/)(ev) && +(out(ev).trim().split(/\s+/)[0]) > 0 && +(out(ev).trim().split(/\s+/)[0]) <= 200, ans: 'wc -w ' + NOTE, after: 'Влезла в лимит. Короткая заметка с проверкой лучше длинной без неё.', hint: ['`wc -w` и путь к черновику', '`wc -w ' + NOTE + '`'] },
+  say('В Бассейне заметка — о настоящем затыке этого проекта, в файле `src/stress_tolerance_1.md`, потом коммит и пуш. Перечитай её и найди все части: факт, первое объяснение, гипотезу, действие, способ проверки и ожидаемый результат. Если всё шло гладко, возьми маленький вопрос, который пришлось уточнить.'),
+  pkt('Я до сих пор так делаю: «не получается» → «что именно не получается» → «что проверю». Страшное становится скучным, а скучное решается.')
+] });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== content/30-p2predict.js ===== */
+/* Проект 2, глава «Предскажи и проверь» (p2predict). */
+(function (G) {
+'use strict';
+const PT = G.PT;
+const { file2, ffNano, isSh, sh, L, out, pkt, say, quiz } = PT.K2;
+
+const Q1 = 'items = [3, 1, 2]\ntotal = 0\nfor n in items:\n    total = total + n * 2\nprint(total)\n';
+const Q2 = 'answer = input()\nif answer.strip() == "print":\n    print("верно")\nelse:\n    print("неверно")\n';
+const ROW = '201;списки;4;короткий;Что напечатает код?\\nitems = [3, 1, 2]\\ntotal = 0\\nfor n in items:\\n    total = total + n * 2\\nprint(total);;12';
+
+PT.CH.push({ id: 'p2predict', proj: 'p2', title: 'Предскажи и проверь', sub: 'Вопросы «Что напечатает код?»', task: 'b7', cwd: 'repo', steps: [
+  say('Бонус Задания 7 — три трудных вопроса «Что напечатает код?» уровня 4 или 5. Приём такой: сначала предскажи вывод, потом запусти код во временном файле и сравни. Если не совпало — ищи шаг, который понят неверно.\n\nУровень 4 — проследить несколько шагов кода. Уровень 5 — найти пример, на котором код ошибается.'),
+  { k: 'code', label: 'Код 1', t: Q1 },
+  quiz('Что напечатает код 1?', ['`12`', '`6`', '`9`'], 0, 'Цикл трижды прибавляет удвоенное число: 6 + 2 + 4 = 12. Ответ `6` — если забыть про `* 2`.'),
+  { k: 'do', goal: 'Запиши код во временный файл', t: 'Перепиши код 1 в `/tmp/q1.py` — во временную папку, вне репозитория.', ok: (ev, S) => isSh(ev) && /^nano /.test(L(ev)) && /total = total \+ n \* 2/.test(file2(S, '/tmp/q1.py') || ''), ans: 'nano /tmp/q1.py', nh: 'Перепиши код 1 строка в строку. В четвёртой строке отступ — 4 пробела.', nfix: () => Q1, ff: ffNano('/tmp/q1.py', () => Q1), hint: ['`nano /tmp/q1.py`', 'В nano есть «Ответ»: он впишет код за тебя'] },
+  { k: 'do', goal: 'Запусти и сравни', t: 'Запусти `/tmp/q1.py` и сравни с предсказанием.', ok: ev => sh(/^python3 \/tmp\/q1\.py$/)(ev) && out(ev) === '12\n', ans: 'python3 /tmp/q1.py', near: [[ev => /Error/.test(ev.err || ''), 'Код упал — сверь файл с карточкой «Код 1»: `nano /tmp/q1.py`.']], after: 'Предсказание проверено запуском — ответу в банке можно верить.', hint: ['`python3 /tmp/q1.py`'] },
+  { k: 'code', label: 'Код 2. Верные ответы — print и print()', t: Q2 },
+  quiz('На каком ответе код 2 ошибается?', ['`print()`', '`print`', '` print `'], 0, '`print()` — верная форма, но код сравнивает только с `print` и скажет «неверно». Найти такой пример — это и есть уровень 5.'),
+  say('В банке код записывают в одну строку файла: каждый перенос — двумя символами `\\n`. Так код 1 станет вопросом:\n```\n' + ROW + '\n```'),
+  quiz('В коде вопроса есть `x = 1; print(x)`. Что сделать перед записью в банк?', ['Разбить на две строки через `\\n`', 'Оставить как есть', 'Заменить `;` на `,`'], 0, '`;` в банке разделяет поля: лишняя `;` сломает строку. Две команды пишут на двух строках, а перенос записывают как `\\n`.'),
+  pkt('Предсказать, потом запустить — лучший способ найти дыру в своём понимании. Проверено на мне.')
+] });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== content/31-p2matrix.js ===== */
+/* Проект 2, глава «Матрица» (p2matrix). */
+(function (G) {
+'use strict';
+const PT = G.PT;
+const { BODY, MAIN, TEST, LINT, isMain, passed, lintClean, saveStep, puzzle, sh, out, pkt, say, quiz } = PT.K2;
+
+const MATRIX = 'сфера\t1\t2\t3\nданные\t2\t2\t1\nдизайн\t2\t2\t0\nit\t2\t2\t2\nмедиа\t3\t2\t0\n';
+
+PT.CH.push({ id: 'p2matrix', proj: 'p2', title: 'Матрица', sub: 'Словарь словарей', task: 'b8', cwd: 'repo', steps: [
+  say('Флаг `--matrix` печатает таблицу: строки — сферы, столбцы — уровни 1–3, в клетках — сколько профессий. Столбцы разделены табуляцией.\n\nВ словаре значением может быть другой словарь:\n```\ntable = {"дизайн": {1: 0, 2: 0, 3: 0}}\ntable["дизайн"][3] = table["дизайн"][3] + 1\n```'),
+  puzzle('count_matrix', BODY.count_matrix, {
+    def: 'def count_matrix(jobs):', goal: 'Собери count_matrix',
+    t: 'Собери `count_matrix`: сначала для каждой сферы из `SPHERES` — строку нулей, потом прибавь каждую профессию в её клетку. Две строки лишние. Проверка — тест Задания 8 и линтер.',
+    extra: ['        table[sphere][level] = 1', '    table = {1: 0, 2: 0, 3: 0}'],
+    run: [TEST(8), LINT], pass: outs => /Задание 8 \(бонус\): пройдено/.test(outs[0].out) && /Замечаний нет\./.test(outs[1].out),
+    why: 'Строки нулей заводят заранее: тогда в таблице есть и пустые клетки. А `= 1` вместо `+ 1` не считал бы, а только отмечал.'
+  }),
+  { k: 'do', goal: 'Покажи матрицу', t: 'Запусти программу с флагом `--matrix`.', ok: ev => isMain('--matrix')(ev) && out(ev) === MATRIX, ans: MAIN + ' --matrix', hint: ['`' + MAIN + ' --matrix`'] },
+  quiz('Какие клетки в матрице пустые?', ['дизайн 3 и медиа 3', 'it 1 и it 2', 'данные 1 и медиа 1'], 0, 'Ноль в клетке — сочетание сферы и уровня, где профессий нет. Такие клетки и закрывают свои строки из Задания 5.'),
+  { k: 'do', goal: 'Матрица своего списка', t: 'Запусти `--matrix` на своём `datasets/my_professions.csv`. Видно ли, какую пустую клетку закрыла твоя профессия?', ok: ev => sh(/^python3 (\.\/)?src\/main\.py (\.\/)?datasets\/my_professions\.csv --matrix$/)(ev) && ev.code === 0, ans: 'python3 src/main.py datasets/my_professions.csv --matrix', hint: ['Путь к своему файлу и флаг `--matrix`'] },
+  { k: 'do', goal: 'Запусти тест Задания 8', t: 'Запусти тест Задания 8.', ok: passed(8), ans: TEST(8), hint: ['`' + TEST(8) + '`'] },
+  { k: 'do', goal: 'Запусти линтер', t: 'Проверь код линтером.', ok: lintClean, ans: LINT, hint: ['`' + LINT + '`'] },
+  saveStep('src/catalog.py', 'count_matrix строит матрицу'),
+  pkt('Матрица — та же карта, только подробнее. Одна таблица, и сразу видно, где дыры.')
+] });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== content/32-p2final.js ===== */
+/* Проект 2, глава «Чек-поинт» (p2final). */
+(function (G) {
+'use strict';
+const PT = G.PT;
+const { TEST, LINT, isTest, lintClean, sh, pkt, say, quiz } = PT.K2;
+
+PT.FINAL2 = 'Это снова я.\n\nТы научила программу читать целый файл, находить любую строку, считать и не падать на чужих опечатках. Прочитала Traceback снизу вверх, поймала ошибку отладочной печатью и убрала её, когда линтер напомнил. Написала свои строки в общем формате и превратила «не получается» в шаг, который можно проверить.\n\nДальше — работа в команде. Один человек экзамен не соберёт, а вместе — вполне.\n\nДо связи. Ты из 2030.';
+
+PT.CH.push({ id: 'p2final', proj: 'p2', title: 'Чек-поинт', sub: 'Команда, чек-лист, вопросы проверяющего', task: 'bcp', cwd: 'repo', steps: [
+  pkt('Последний рубеж проекта — **чек-поинт**, сдача. Впереди — как собрать команду к следующему проекту, чек-лист и вопросы, которые может задать **проверяющий**.'),
+  say('Следующий проект — командный, и команду собирают заранее на учебной платформе:\n- **лидер** открывает групповой проект, нажимает «Add new Member», находит логины участников и жмёт «Invite»;\n- **участник** открывает «Projects» → «Invitations», находит приглашение лидера и жмёт «Accept».\n\nПринять приглашение нужно до старта проекта. Срок — в пункте «Subscription».'),
+  quiz('Сколько человек может быть в команде?', ['От 2 до 4', 'От 1 до 6', 'Ровно 3'], 0, 'Если на старте в команде меньше двух или больше четырёх человек, проект автоматически провален.'),
+  { k: 'check', t: 'Чек-лист сдачи. Отметь пункты для тренировки — галочки сохранятся.', items: ['Работа лежит в ветке `develop`', '`git status`: всё, что сдаю, закоммичено', '`git log`: готовые части сохранены коммитами', 'Сделан пуш последних изменений', 'GitLab, ветка `develop`: изменения видны на сервере', 'Проект завершён на платформе — пуш сам его не завершает'] },
+  quiz('Почему функции в модуле ничего не печатают?', ['Печатает точка входа, модуль только возвращает', 'Python запрещает `print` внутри функций', 'Так программа работает быстрее'], 0, 'Модуль вызывают тесты и другие программы. Если он печатает сам, его вывод мешает их выводу.'),
+  quiz('Что будет, если убрать проверку испорченных строк?', ['Программа упадёт на испорченном файле', 'Испорченные строки посчитаются верными', 'Ничего не изменится'], 0, '`int("два")` остановит программу с `ValueError` — на таком файле не будет ни одного ответа.'),
+  quiz('Чем тест отличается от линтера?', ['Тест запускает код, линтер только читает', 'Линтер запускает код, тест только читает', 'Ничем: оба ищут опечатки'], 0, 'Тест проверяет, правильно ли считает код. Линтер — аккуратно ли он написан. Нужны оба.'),
+  quiz('Как по ответу теста понять, какая функция работает не так?', ['Причина после тире называет функцию', 'Нужно запустить линтер', 'Никак, только перебором'], 0, 'Например, «find_job(профессии, 99) должна вернуть None» — значит, смотреть в `find_job`, туда, где она возвращает результат.'),
+  say('Финальный забег — четыре задачи. «Подсказка» и «Ответ» на месте, но попробуй без них.'),
+  { k: 'do', goal: 'Проверь ветку и изменения', t: 'Одной командой покажи ветку и изменения, которых нет в коммитах.', ok: sh(/^git status( -s| --short)?$/), ans: 'git status', hint: ['Команда, с которой начинают, когда непонятно, что происходит'] },
+  { k: 'do', goal: 'Прогони все тесты', t: 'Прогони тесты всех заданий. Код завершения должен быть `0`.', ok: ev => isTest()(ev) && ev.code === 0, ans: TEST(), hint: ['Тесты без номера задания', '`' + TEST() + '`'] },
+  { k: 'do', goal: 'Запусти линтер', t: 'Последняя проверка кода.', ok: lintClean, ans: LINT, hint: ['`' + LINT + '`'] },
+  { k: 'do', goal: 'Покажи историю коротко', t: 'Покажи историю коммитов — по строке на коммит.', ok: sh(/^git log --oneline/), ans: 'git log --oneline', hint: ['`git log` с флагом, который сжимает коммит до строки'] },
+  { k: 'final', proj: 'p2' }
 ] });
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -4555,6 +5070,9 @@ PT.CHEAT = [
 'use strict';
 const PT = G.PT;
 const V = PT.vfs;
+/* The practice repository of the world: capsule (project 1) or capsule2 (project 2). */
+const rootOf = S => S.home + '/' + ((S.remoteRepo && S.remoteRepo.name) || 'capsule');
+PT.rootOf = rootOf;
 
 function capIo(base) {
   const cap = { out: '', err: '' };
@@ -4621,12 +5139,12 @@ async function check(st, ev, S) {
       ok = got === exp && (!st.okx || st.okx(ev, S));
       if (!ok && st.diff && (!st.attempt || st.attempt.test(PT.H.L(ev))) && got !== exp) dm = diffMsg(exp, got);
     }
-  } else ok = !!st.ok(ev, S);
+  } else ok = !!(await st.ok(ev, S));
   if (ok) return { ok: true };
   for (const [t, msg] of st.near || []) {
     let hit = false;
     try { hit = t instanceof RegExp ? t.test(PT.H.L(ev)) : !!t(ev, S); } catch (e) { hit = false; }
-    if (hit) return { ok: false, msg };
+    if (hit) return { ok: false, msg: typeof msg === 'function' ? msg(ev, S) : msg };
   }
   if (dm) return { ok: false, msg: dm };
   return { ok: false };
@@ -4634,8 +5152,29 @@ async function check(st, ev, S) {
 function ansOf(st, S) { return typeof st.ans === 'function' ? st.ans(S) : st.ans; }
 
 function solution(st) { return st.given.concat(st.lines).join('\n') + '\n'; }
+/* Code tiles for one function (st.fn): the chosen lines become the function's body, the description stays. */
+function replaceBody(text, fn, body) {
+  const ls = text.split('\n');
+  const d = ls.findIndex(l => l.startsWith('def ' + fn + '('));
+  if (d < 0) return text;
+  let i = d + 1;
+  if (/^\s+"""/.test(ls[i] || '')) { const one = /^\s+""".*"""\s*$/.test(ls[i]); if (!one) { i++; while (i < ls.length && !/"""\s*$/.test(ls[i])) i++; } i++; }
+  let j = i; while (j < ls.length && (ls[j] === '' || /^\s/.test(ls[j]))) j++;
+  while (j > i && ls[j - 1] === '') j--;
+  return ls.slice(0, i).concat(body.join('\n').split('\n'), ls.slice(j)).join('\n');
+}
+async function runParsCmd(st, body, S) {
+  await PT.pyb.load(); /* the check shows program output only, not the loading notes */
+  const C = PT.clone(S); const path = rootOf(C) + '/' + st.file; const n = V.node(C, path);
+  const text = replaceBody(n && n.f ? n.t : '', st.fn, body);
+  V.writeFile(C, path, text); C.cwd = rootOf(C); C.env.PWD = C.cwd;
+  const outs = [];
+  for (const cmd of st.run) { const { io, cap } = capIo(null); const code = await PT.sh.execLine(C, cmd, io); outs.push({ cmd, out: PT.stripAnsi(cap.out), err: PT.stripAnsi(cap.err), code }); }
+  let pass = false; try { pass = !!st.pass(outs); } catch (e) { pass = false; }
+  return { pass, outs, text };
+}
 function runTests(st, program, S) {
-  const root = S ? S.home + '/capsule/' : '/home/pir/capsule/';
+  const root = S ? rootOf(S) + '/' : '/home/pir/capsule/';
   const sol = solution(st);
   return st.tests.map(([inp]) => {
     const stdin = () => (inp === null ? { q: [], eof: true } : { q: [inp], eof: true });
@@ -4650,13 +5189,18 @@ const PAUSE = { check: 1, pick: 1, clone: 1, hard: 1 };
 function enterChapter(S, ch) {
   S.py = null;
   if (ch.id !== 'start') { S.shell = 'bash'; S.nested = false; }
-  const root = S.home + '/capsule';
+  const root = rootOf(S);
   if (ch.cwd === 'home') S.cwd = S.home;
   else if (ch.cwd === 'repo' && V.node(S, root)) S.cwd = root;
   if (ch.pre) ch.pre(S);
 }
 async function ffStep(S, st) {
-  if (st.k === 'parsons') { V.writeFile(S, S.home + '/capsule/' + st.file, solution(st)); return; }
+  if (st.k === 'parsons') {
+    const path = rootOf(S) + '/' + st.file;
+    if (st.fn) { const n = V.node(S, path); V.writeFile(S, path, replaceBody(n && n.f ? n.t : '', st.fn, st.lines)); }
+    else V.writeFile(S, path, solution(st));
+    return;
+  }
   if (st.k !== 'do') return;
   let cmds;
   if (typeof st.ff === 'function') { const r = st.ff(S); if (!Array.isArray(r)) return; cmds = r; }
@@ -4667,12 +5211,18 @@ async function ffStep(S, st) {
 /* Python-only steps leave no trace in the world (files, branches) once their chapter is over,
    so earlier chapters are rebuilt without them and Python is needed only when resuming mid-chapter. */
 const usesPy = st => st.k === 'do' && (!!st.py || [].concat(typeof st.ff === 'function' ? [] : st.ff !== undefined ? st.ff : typeof st.ans === 'string' ? st.ans : []).some(x => /(^|[|] ?)python3( |$)/.test(x)));
-/* chIdx = PT.CH.length means "after the last chapter" (the sandbox): every chapter counts as past,
+/* Each project starts from its own world, as in the Pool every project is a new repository:
+   only the chapters of the chapter's project are replayed.
+   chIdx = PT.CH.length means "after the last chapter of project pid" (the sandbox): every chapter counts as past,
    so the world is built without waiting for Python to load. */
-async function buildWorld(user, chIdx, stepIdx) {
-  const S = PT.freshWorld(user);
+const projOf = ch => ch.proj || 'p1';
+const projById = id => PT.PROJECTS.find(x => x.id === id) || PT.PROJECTS[0];
+async function buildWorld(user, chIdx, stepIdx, pid) {
+  pid = pid || projOf(PT.CH[Math.min(chIdx, PT.CH.length - 1)]);
+  const S = projById(pid).world(user);
   for (let c = 0; c <= Math.min(chIdx, PT.CH.length - 1); c++) {
-    const ch = PT.CH[c]; enterChapter(S, ch);
+    const ch = PT.CH[c]; if (projOf(ch) !== pid) continue;
+    enterChapter(S, ch);
     const past = c < chIdx;
     const end = past ? ch.steps.length : stepIdx;
     for (let i = 0; i < end; i++) { if (past && usesPy(ch.steps[i])) continue; await ffStep(S, ch.steps[i]); }
@@ -4681,7 +5231,7 @@ async function buildWorld(user, chIdx, stepIdx) {
   S.hist = [];
   return S;
 }
-PT.runner = { usesPy, exec, execSh, execPy, check, expected, ansOf, solution, runTests, buildWorld, enterChapter, ffStep, headless, capIo, INTERACTIVE, PAUSE };
+PT.runner = { usesPy, exec, execSh, execPy, check, expected, ansOf, solution, runTests, replaceBody, runParsCmd, projOf, projById, buildWorld, enterChapter, ffStep, headless, capIo, INTERACTIVE, PAUSE };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ===== explain.js ===== */
@@ -5020,7 +5570,6 @@ const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)
 const KEY = 'pool-trainer-v2';
 const ISTEP = { do: 1, quiz: 1, parsons: 1, web: 1 };
 const PAUSE = { check: 1, pick: 1 };
-const TOTAL = CH.reduce((n, c) => n + c.steps.filter(s => ISTEP[s.k]).length, 0);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const inl = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
@@ -5046,8 +5595,14 @@ const blank = () => ({ name: '', done: {}, at: {}, last: null, fails: {}, check:
 function load(d) { try { const v = d || JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && typeof v === 'object') return Object.assign(blank(), v); } catch (e) { /* private mode */ } return blank(); }
 let P = blank();
 function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { /* storage blocked */ } }
-const validKeys = () => Object.keys(P.done).filter(k => { const [c, i] = k.split('.'); const ch = CH.find(x => x.id === c); return ch && ch.steps[+i] && ISTEP[ch.steps[+i].k]; });
-const bytesNow = () => Math.min(4096, Math.round(4096 * validKeys().length / TOTAL));
+/* Every project has its own 4 096 bytes and its own letter. */
+const projOf = R.projOf, projById = R.projById;
+const chsOf = pid => CH.filter(c => projOf(c) === pid);
+const totalOf = pid => chsOf(pid).reduce((n, c) => n + c.steps.filter(s => ISTEP[s.k]).length, 0);
+const validKeys = pid => Object.keys(P.done).filter(k => { const [c, i] = k.split('.'); const ch = CH.find(x => x.id === c); return ch && projOf(ch) === pid && ch.steps[+i] && ISTEP[ch.steps[+i].k]; });
+const curProj = () => G.ch >= 0 ? projOf(CH[G.ch]) : G.sandbox && G.sbProj ? G.sbProj : projOf(CH.find(c => c.id === P.last) || CH[0]);
+const bytesNow = pid => { pid = pid || curProj(); return Math.min(4096, Math.round(4096 * validKeys(pid).length / totalOf(pid))); };
+const LETTERS = { p1: { lab: 'Вторая часть письма', text: () => PT.FINAL }, p2: { lab: 'Письмо после проекта 2', text: () => PT.FINAL2 } };
 function chStat(ch) { let t = 0, d = 0; ch.steps.forEach((s, i) => { if (ISTEP[s.k]) { t++; if (P.done[ch.id + '.' + i]) d++; } }); return { t, d }; }
 
 /* ---------- terminal ---------- */
@@ -5158,7 +5713,10 @@ function typeInto(text) {
   const tick = () => { if (typing !== me) return; i++; inp.value = text.slice(0, i); toEnd(); if (i < text.length) setTimeout(tick, per); else typing = null; };
   tick();
 }
-const venvTag = S => S.env && S.env.VIRTUAL_ENV ? '(' + esc(S.env.VIRTUAL_ENV.split('/').pop()) + ') ' : '';
+/* The active Python environment shows before the prompt, as on campus: (bassein-12-10).
+   On a phone the line is short, so there it is shown the common short way: (venv). */
+const narrow = window.matchMedia ? matchMedia('(max-width: 600px)') : { matches: false };
+const venvTag = S => S.env && S.env.VIRTUAL_ENV ? '(' + (narrow.matches ? 'venv' : esc(S.env.VIRTUAL_ENV.split('/').pop())) + ') ' : '';
 const ps1 = S => { const p = PT.vfs.tilde(S, S.cwd); return venvTag(S) + (S.shell === 'zsh' ? '<span class="pu">' + esc(S.user) + '@campus</span> <span class="pp">' + esc(p === '~' ? '~' : p.split('/').pop()) + '</span> % ' : '<span class="pu">' + esc(S.user) + '@campus</span>:<span class="pp">' + esc(p) + '</span>$ '); };
 /* The input row shows only which program listens: the full prompt with the folder is in the terminal. */
 const shSym = S => '<b>' + (S.shell === 'zsh' ? '%' : '$') + '</b>';
@@ -5371,33 +5929,35 @@ async function renderPassive(st) {
       '<div class="st gl"><b>GitLab</b><small>сервер: видят проверяющие и команда</small><i>готово</i></div></div>');
     case 'table': return add('card', '<div class="lab">' + esc(st.t) + '</div><div class="scroll"><table class="stack"><thead><tr>' + st.head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + st.rows.map(r => '<tr>' + r.map(c => '<td>' + inl(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>');
     case 'clone': {
-      const el = add('card web', '<div class="wbar">gitlab.capsule / pir / capsule</div><div class="wb"><div class="lab">Clone → Clone with SSH</div><div class="wfile">git@gitlab.capsule:pir/capsule.git</div><div class="chips"><button class="chip" data-chip="0"><small>Вставить в терминал</small>git clone git@gitlab.capsule:pir/capsule.git</button></div></div>');
-      bindChips(el, [{ text: 'git clone git@gitlab.capsule:pir/capsule.git' }]); return el;
+      const rn = (G.S && G.S.remoteRepo && G.S.remoteRepo.name) || 'capsule';
+      const el = add('card web', '<div class="wbar">gitlab.capsule / pir / ' + rn + '</div><div class="wb"><div class="lab">Clone → Clone with SSH</div><div class="wfile">git@gitlab.capsule:pir/' + rn + '.git</div><div class="chips"><button class="chip" data-chip="0"><small>Вставить в терминал</small>git clone git@gitlab.capsule:pir/' + rn + '.git</button></div></div>');
+      bindChips(el, [{ text: 'git clone git@gitlab.capsule:pir/' + rn + '.git' }]); return el;
     }
     case 'hard': {
-      const top = Object.entries(P.fails).sort((a, b) => b[1] - a[1])[0];
+      const top = Object.entries(P.fails).filter(([k]) => { const c = CH.find(x => x.id === k.split('.')[0]); return c && (!st.proj || projOf(c) === st.proj); }).sort((a, b) => b[1] - a[1])[0];
       let t = 'В тренажёре ты нигде надолго не застревала. Это тоже результат: подумай, что помогало держать темп. В Бассейне будет труднее — и это нормально.';
       if (top && top[1] >= 2) {
         const [cid, ix] = top[0].split('.'); const c = CH.find(x => x.id === cid); const s = c && c.steps[+ix];
-        if (s) t = 'Самая упрямая задача в тренажёре — «' + (s.goal || 'вопрос') + '» в главе «' + c.title + '» (попыток и подсказок: ' + top[1] + '). Вспомни, что ты тогда чувствовала и что помогло двинуться дальше. Это и есть материал для Задания 7.';
+        if (s) t = 'Самая упрямая задача в тренажёре — «' + (s.goal || 'вопрос') + '» в главе «' + c.title + '» (попыток и подсказок: ' + top[1] + '). Вспомни, что ты тогда чувствовала и что помогло двинуться дальше. Это и есть материал для ' + (st.forTask || 'Задания 7') + '.';
       }
       return add('card pkt', '<div class="lab">Пакет из 2030 · принят в ' + time() + '</div><p>' + esc(t) + '</p>');
     }
-    case 'final': return renderFinal();
+    case 'final': return renderFinal(st);
   }
   return null;
 }
-function renderFinal() {
-  const b = bytesNow();
-  if (b >= 4096) return add('card pkt', '<div class="lab">Обратный канал · сегмент 2 из 2 · 4 096 из 4 096 байт · контрольная сумма сошлась</div><p class="letter">' + esc(PT.FINAL) + '</p>');
-  const miss = CH.filter(c => { const s = chStat(c); return s.d < s.t; }).map(c => '«' + c.title + '»').join(', ');
-  return add('card pkt', '<div class="lab">Обратный канал · сегмент 2 из 2 · ' + fmt(b) + ' из 4 096 байт</div><p>Вторая часть письма откроется на 4 096 байтах. Осталось ' + fmt(4096 - b) + ' ' + plural(4096 - b, 'байт', 'байта', 'байт') + '. Пропущенные задачи — в главах: ' + esc(miss) + '. На карте у них неполный круг.</p>');
+function renderFinal(st) {
+  const pid = (st && st.proj) || 'p1'; const b = bytesNow(pid); const LT = LETTERS[pid];
+  if (b >= 4096) return add('card pkt', '<div class="lab">' + LT.lab + ' · все 4 096 байт собраны</div><p class="letter">' + esc(LT.text()) + '</p>');
+  const miss = chsOf(pid).filter(c => { const s = chStat(c); return s.d < s.t; }).map(c => '«' + c.title + '»').join(', ');
+  return add('card pkt', '<div class="lab">' + LT.lab + ' · ' + fmt(b) + ' из 4 096 байт</div><p>' + LT.lab + ' откроется на 4 096 байтах. Осталось ' + fmt(4096 - b) + ' ' + plural(4096 - b, 'байт', 'байта', 'байт') + '. Пропущенные задачи — в главах: ' + esc(miss) + '. На карте у них неполный круг.</p>');
 }
 function head(ci, from) {
   const ch = CH[ci]; const S = G.S;
   let where = '';
-  if (S) where = ch.id === 'start' ? 'Начинаешь в домашней папке, оболочка zsh.' : 'Начинаешь в папке `' + PT.vfs.tilde(S, S.cwd) + '`' + (S.git && (S.cwd + '/').startsWith(S.home + '/capsule/') ? ', ветка `' + S.git.HEAD + '`' : '') + '.';
-  return add('card head', '<div class="lab">День ' + PT.DAY.n + ' · глава ' + (ci + 1) + ' из ' + CH.length + '</div>' + taskTag(ch) + '<h1>' + esc(ch.title) + '</h1>' + md(ch.sub + '. ' + where) + (from ? '<p>Продолжаем с того места, где ты остановилась.</p>' : ''));
+  if (S) where = ch.id === 'start' ? 'Начинаешь в домашней папке, оболочка zsh.' : 'Начинаешь в папке `' + PT.vfs.tilde(S, S.cwd) + '`' + (S.git && (S.cwd + '/').startsWith(PT.rootOf(S) + '/') ? ', ветка `' + S.git.HEAD + '`' : '') + '.';
+  const pc = chsOf(projOf(ch));
+  return add('card head', '<div class="lab">' + esc(projById(projOf(ch)).n) + ' · глава ' + (pc.indexOf(ch) + 1) + ' из ' + pc.length + '</div>' + taskTag(ch) + '<h1>' + esc(ch.title) + '</h1>' + md(ch.sub + '. ' + where) + (from ? '<p>Продолжаем с того места, где ты остановилась.</p>' : ''));
 }
 /* Chapters are grouped by the day's tasks (README «День 01»); several chapters can belong to one task. */
 const taskOf = ch => PT.TASKS[ch.task];
@@ -5409,8 +5969,8 @@ function hideGoal() { $('#goal').hidden = true; }
 function updateTop() {
   const b = bytesNow(); $('#bar').style.width = (b / 4096 * 100) + '%';
   const t = $('#tt');
-  if (G.sandbox) t.innerHTML = '<b>Песочница</b><small>' + fmt(b) + ' из 4 096 байт</small>';
-  else if (G.ch >= 0) t.innerHTML = '<b>' + esc(CH[G.ch].title) + '</b><small>' + esc(taskOf(CH[G.ch]).n) + ' · ' + fmt(b) + ' из 4 096 байт</small>';
+  if (G.sandbox) t.innerHTML = '<b>Песочница</b><small>' + fmt(b) + ' из 4 096 байт</small>';
+  else if (G.ch >= 0) t.innerHTML = '<b>' + esc(CH[G.ch].title) + '</b><small>' + esc(taskOf(CH[G.ch]).n) + ' · ' + fmt(b) + ' из 4 096 байт</small>';
   $('#brst').hidden = G.sandbox || G.ch < 0;
 }
 function key() { return CH[G.ch].id + '.' + G.i; }
@@ -5474,9 +6034,10 @@ async function onEvent(ev) {
 function chapterDone() {
   G.active = null; hideGoal(); focusPane('read');
   const last = G.ch === CH.length - 1; const b = bytesNow();
-  const cur = taskOf(CH[G.ch]), next = last ? null : taskOf(CH[G.ch + 1]);
-  const taskEnd = cur !== next && cur !== PT.TASKS.cp ? '<p>' + esc(cur.n) + ' «' + esc(cur.title) + '» в тренажёре пройдено.' + (next ? ' Дальше — ' + esc(next.n) + ' «' + esc(next.title) + '».' : '') + '</p>' : '';
-  const el = add('card', '<div class="lab">Глава пройдена</div>' + taskEnd + '<p>В буфере ' + fmt(b) + ' из 4 096 байт.' + (last ? ' Это была последняя глава.' : '') + '</p><div class="row">' + (last ? '' : '<button class="btn main" id="cnext">Следующая глава: ' + esc(CH[G.ch + 1].title) + '</button>') + '<button class="btn" id="cmap">Карта</button></div>');
+  const nch = last ? null : CH[G.ch + 1]; const projEnd = !nch || projOf(nch) !== projOf(CH[G.ch]);
+  const cur = taskOf(CH[G.ch]), next = projEnd ? null : taskOf(nch);
+  const taskEnd = cur !== next && !/cp$/.test(CH[G.ch].task) ? '<p>' + esc(cur.n) + ' «' + esc(cur.title) + '» в тренажёре пройдено.' + (next ? ' Дальше — ' + esc(next.n) + ' «' + esc(next.title) + '».' : '') + '</p>' : '';
+  const el = add('card', '<div class="lab">Глава пройдена</div>' + taskEnd + '<p>Собрано ' + fmt(b) + ' из 4 096 байт' + (PT.PROJECTS.length > 1 ? ' проекта' : '') + '.' + (last ? ' Это была последняя глава.' : projEnd ? ' Это была последняя глава проекта.' : '') + '</p><div class="row">' + (last ? '' : '<button class="btn main" id="cnext">' + (projEnd ? esc(projById(projOf(nch)).n) + ': ' : 'Следующая глава: ') + esc(nch.title) + '</button>') + '<button class="btn" id="cmap">Карта</button></div>');
   if (!last) el.querySelector('#cnext').onclick = () => openChapter(G.ch + 1, 0);
   el.querySelector('#cmap').onclick = openMap;
   return el;
@@ -5519,11 +6080,11 @@ function renderParsons(st) {
   const rnd = seeded(key()); const pool = st.lines.map((t, i) => ({ t, i })).concat(st.extra.map((t, j) => ({ t, i: -1 - j })));
   for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
   const chosen = [];
-  const el = add('card task pars', '<div class="lab">Сборка программы · ' + esc(st.file) + '</div>' + md(st.t) + '<div class="prog"></div><div class="lab">Строки — нажимай по порядку</div><div class="pool"></div><div class="row"><button class="btn main" data-a="run">Запустить тесты</button><button class="btn" data-a="reset">Сбросить</button></div><div class="res"></div>');
+  const el = add('card task pars', '<div class="lab">' + (st.fn ? 'Сборка функции · ' + esc(st.file) : 'Сборка программы · ' + esc(st.file)) + '</div>' + md(st.t) + '<div class="prog"></div><div class="lab">Строки — нажимай по порядку</div><div class="pool"></div><div class="row"><button class="btn main" data-a="run">' + (st.fn ? 'Проверить' : 'Запустить тесты') + '</button><button class="btn" data-a="reset">Сбросить</button></div><div class="res"></div>');
   const progEl = el.querySelector('.prog'), poolEl = el.querySelector('.pool'), resEl = el.querySelector('.res');
   let done = false;
   const draw = () => {
-    progEl.innerHTML = st.given.map(t => '<button class="pl given" disabled>' + esc(t) + '</button>').join('') + chosen.map((p, k) => '<button class="pl" data-c="' + k + '" aria-label="Убрать строку">' + esc(p.t) + '</button>').join('') + (chosen.length ? '' : '<div class="empty">Здесь соберётся программа. Нажимай строки ниже по порядку. Нажмёшь строку здесь — она вернётся вниз.</div>');
+    progEl.innerHTML = st.given.map(t => '<button class="pl given" disabled>' + esc(t) + '</button>').join('') + chosen.map((p, k) => '<button class="pl" data-c="' + k + '" aria-label="Убрать строку">' + esc(p.t) + '</button>').join('') + (chosen.length ? '' : '<div class="empty">Здесь соберётся ' + (st.fn ? 'тело функции' : 'программа') + '. Нажимай строки ниже по порядку. Нажмёшь строку здесь — она вернётся вниз.</div>');
     poolEl.innerHTML = pool.filter(p => !chosen.includes(p)).map(p => '<button class="pl" data-p="' + pool.indexOf(p) + '">' + esc(p.t) + '</button>').join('') || '<div class="empty">Все строки в программе.</div>';
   };
   el.addEventListener('click', e => {
@@ -5534,7 +6095,20 @@ function renderParsons(st) {
     else if (a && a.dataset.a === 'reset') { chosen.length = 0; resEl.innerHTML = ''; draw(); }
     else if (a && a.dataset.a === 'run') run();
   });
+  const runCmd = async () => {
+    const btn = el.querySelector('[data-a="run"]'); btn.disabled = true; resEl.innerHTML = '<div class="lab">Запускаю проверку…</div>';
+    if (!PT.pyb.ready()) resEl.insertAdjacentHTML('beforeend', '<p>Загружаю настоящий Python — в первый раз до 20 секунд.</p>');
+    const gen = G.gen; let r;
+    try { r = await R.runParsCmd(st, chosen.map(p => p.t), G.S); } finally { btn.disabled = false; }
+    if (gen !== G.gen || done) return;
+    resEl.innerHTML = '<div class="lab">Проверка: ' + (r.pass ? 'пройдена' : 'не пройдена') + '</div>' + r.outs.map(o => '<pre class="code">$ ' + esc(o.cmd) + '\n' + esc((o.out + o.err).replace(/\n$/, '') || '(пусто)') + '</pre>').join('') + (r.pass ? '' : '<div class="nope">Прочитай ответ тестов и линтера выше: первая причина — после тире. Поправь порядок или замени строку.</div>');
+    if (!r.pass) { bump(); return; }
+    done = true; PT.vfs.writeFile(G.S, PT.rootOf(G.S) + '/' + st.file, r.text);
+    resEl.insertAdjacentHTML('beforeend', '<div class="why">' + md('Функция записана в `' + st.file + '`. ' + (st.why || '')) + '</div>');
+    G.parsHint = G.parsAns = null; complete(null);
+  };
   const run = () => {
+    if (st.fn) { if (!chosen.length) { resEl.innerHTML = '<div class="nope">Сначала собери функцию из строк.</div>'; return; } runCmd(); return; }
     if (!chosen.length) { resEl.innerHTML = '<div class="nope">Сначала собери программу из строк.</div>'; return; }
     const prog = st.given.concat(chosen.map(p => p.t)).join('\n') + '\n';
     const res = R.runTests(st, prog, G.S);
@@ -5549,8 +6123,8 @@ function renderParsons(st) {
     resEl.insertAdjacentHTML('beforeend', '<div class="why">' + md('Все тесты прошли. Программа записана в `' + st.file + '`. ' + (st.why || '')) + '</div>');
     G.parsHint = G.parsAns = null; complete(null);
   };
-  G.parsHint = () => { const next = st.lines[chosen.length]; const ok = chosen.every((p, k) => p.t === st.lines[k]); if (!ok) { coach('Порядок где-то сбился. Убери строки после ошибки или нажми «Сбросить».'); return; } if (next === undefined) { coach('Все нужные строки на месте — запускай тесты.'); return; } const p = pool.find(x => x.t === next && !chosen.includes(x)); chosen.push(p); draw(); bump(); coach('Подсказка поставила следующую строку: <code>' + esc(next.trim()) + '</code>'); };
-  G.parsAns = () => { chosen.length = 0; for (const t of st.lines) chosen.push(pool.find(x => x.t === t && !chosen.includes(x))); draw(); bump(); coach('Программа собрана. Прочитай её сверху вниз и нажми «Запустить тесты».'); };
+  G.parsHint = () => { const next = st.lines[chosen.length]; const ok = chosen.every((p, k) => p.t === st.lines[k]); if (!ok) { coach('Порядок где-то сбился. Убери строки после ошибки или нажми «Сбросить».'); return; } if (next === undefined) { coach(st.fn ? 'Все нужные строки на месте — жми «Проверить».' : 'Все нужные строки на месте — запускай тесты.'); return; } const p = pool.find(x => x.t === next && !chosen.includes(x)); chosen.push(p); draw(); bump(); coach('Подсказка поставила следующую строку: <code>' + esc(next.trim()) + '</code>'); };
+  G.parsAns = () => { chosen.length = 0; for (const t of st.lines) chosen.push(pool.find(x => x.t === t && !chosen.includes(x))); draw(); bump(); coach(st.fn ? 'Функция собрана. Прочитай её сверху вниз и нажми «Проверить».' : 'Программа собрана. Прочитай её сверху вниз и нажми «Запустить тесты».'); };
   draw(); return el;
 }
 function renderWeb(st) {
@@ -5613,13 +6187,14 @@ async function openChapter(ci, from) {
 }
 async function openSandbox() {
   G.gen++; const gen = G.gen; resolvePend(PT.CANCEL); closeAll(); closeNano();
+  const pid = projOf(CH.find(c => c.id === P.last) || CH[0]); G.sbProj = pid;
   G.sandbox = true; G.ch = -1; G.active = null; hideGoal(); scr.innerHTML = ''; scr.appendChild(tomore); watchTask(null); term.reset(); G.quiet = {}; G.ahead = false; focusPane('term'); setHash('sandbox');
   const prep = add('card', '<p>Готовлю песочницу…</p>');
-  G.S = await R.buildWorld(P.name, CH.length, 0);
+  G.S = await R.buildWorld(P.name, CH.length, 0, pid);
   if (gen !== G.gen) return;
   prep.remove();
-  G.S.cwd = G.S.home + '/capsule'; G.pyHist = []; updateTop(); PT.pyb.prefetch();
-  add('card head', '<div class="lab">Без заданий и проверок</div><h1>Песочница</h1>' + md('Здесь всё так, как после последней главы: капсула склонирована, ветка `develop`, скрипт и программы на месте. Пробуй что угодно — сломать можно, а «Песочница» на карте всё вернёт.\n\nИдеи:\n- собери из кубиков свою статистику по профессиям\n- напиши в nano свою программу-проверку и прогони её через `<` и `diff`\n- `python3` — и поэкспериментируй со строками\n- `man grep`, `man cut` — почитай справку'));
+  G.S.cwd = PT.rootOf(G.S); G.S.env.PWD = G.S.cwd; G.pyHist = []; updateTop(); PT.pyb.prefetch();
+  add('card head', '<div class="lab">Без заданий и проверок</div><h1>Песочница</h1>' + md(pid === 'p2' ? 'Здесь всё так, как после последней главы проекта 2: капсула-2 склонирована, ветка `develop`, `src/catalog.py` готов. Пробуй что угодно — сломать можно, а «Песочница» на карте всё вернёт.\n\nИдеи:\n- добавь в `datasets/my_professions.csv` ещё профессий и посмотри `--matrix`\n- испорти строку в копии списка и проверь, что программа её пропустит\n- поменяй функцию в `src/catalog.py` и посмотри, что скажут тесты и линтер' : 'Здесь всё так, как после последней главы: капсула склонирована, ветка `develop`, скрипт и программы на месте. Пробуй что угодно — сломать можно, а «Песочница» на карте всё вернёт.\n\nИдеи:\n- собери из кубиков свою статистику по профессиям\n- напиши в nano свою программу-проверку и прогони её через `<` и `diff`\n- `python3` — и поэкспериментируй со строками\n- `man grep`, `man cut` — почитай справку'));
   loop(gen); toBottom();
 }
 
@@ -5680,28 +6255,31 @@ function openNano(o) {
 
 /* ---------- overlays ---------- */
 function openMap() {
-  const b = bytesNow(); $('#mbytes').innerHTML = fmt(b) + '<small>из 4 096 байт</small>';
+  const cur0 = G.sandbox ? null : G.ch >= 0 ? CH[G.ch] : null;
+  const mp = projOf(cur0 || CH.find(c => c.id === P.last) || CH[0]);
+  const b = bytesNow(mp); $('#mbytes').innerHTML = fmt(b) + '<small>из 4 096 байт · ' + esc(projById(mp).n) + '</small>';
   const cells = []; const full = b / 16;
   for (let i = 0; i < 256; i++) { const f = Math.max(0, Math.min(1, full - i)); cells.push('<div class="cell' + (f >= 1 ? ' on' : f > 0 ? ' half' : '') + '"' + (f > 0 && f < 1 ? ' style="--p:' + Math.round(f * 100) + '%"' : '') + '></div>'); }
   $('#mbuf').innerHTML = cells.join('');
   const cur = G.sandbox ? null : G.ch >= 0 ? CH[G.ch] : null;
   const lastCh = cur || CH.find(c => c.id === P.last) || CH[0];
   const at = P.at[lastCh.id] || 0;
-  $('#mcont').innerHTML = '<b>' + (cur ? 'Продолжить' : 'Открыть') + ': ' + esc(lastCh.title) + '</b><small>' + esc(taskOf(lastCh).n) + ' · глава ' + (CH.indexOf(lastCh) + 1) + (at ? ' · с места, где ты остановилась' : '') + '</small>';
+  $('#mcont').innerHTML = '<b>' + (cur ? 'Продолжить' : 'Открыть') + ': ' + esc(lastCh.title) + '</b><small>' + esc(projById(projOf(lastCh)).n) + ' · ' + esc(taskOf(lastCh).n) + ' · глава ' + (chsOf(projOf(lastCh)).indexOf(lastCh) + 1) + (at ? ' · с места, где ты остановилась' : '') + '</small>';
   $('#mcont').onclick = () => { if (cur && !G.sandbox) { $('#map').hidden = true; setHash(cur.id); } else openChapter(CH.indexOf(lastCh)); };
-  $('#mday').innerHTML = 'День ' + PT.DAY.n + ' · «' + esc(PT.DAY.title) + '»<small>Главы идут в порядке заданий первого дня. Большое задание разбито на несколько глав.</small>';
+  $('#mday').innerHTML = 'Проекты и задания<small>Главы идут в порядке заданий Бассейна. Большое задание разбито на несколько глав. У каждого проекта свои 4 096 байт и своё письмо.</small>';
   $('#mlist').innerHTML = CH.map((c, i) => {
     const s = chStat(c); const p = s.t ? Math.round(s.d / s.t * 100) : 0; const started = (P.at[c.id] || 0) > 0 || s.d > 0;
     let group = '';
+    if (!i || projOf(CH[i - 1]) !== projOf(c)) { const pj = projById(projOf(c)); group += '<li class="ph"><b>' + esc(pj.n) + '</b> «' + esc(pj.title) + '»<small>' + fmt(bytesNow(pj.id)) + ' из 4 096 байт</small></li>'; }
     if (!i || CH[i - 1].task !== c.task) {
       const mates = CH.filter(x => x.task === c.task); const gs = mates.map(chStat); const gd = gs.reduce((n, x) => n + x.d, 0), gt = gs.reduce((n, x) => n + x.t, 0);
-      group = '<li class="tg"><b>' + esc(taskOf(c).n) + '</b> ' + esc(taskOf(c).title) + '<small>' + mates.length + ' ' + plural(mates.length, 'глава', 'главы', 'глав') + ' · ' + gd + ' из ' + gt + '</small></li>';
+      group += '<li class="tg"><b>' + esc(taskOf(c).n) + '</b> ' + esc(taskOf(c).title) + '<small>' + mates.length + ' ' + plural(mates.length, 'глава', 'главы', 'глав') + ' · ' + gd + ' из ' + gt + '</small></li>';
     }
-    return group + '<li class="chr"><div class="ring' + (s.d === s.t ? ' full' : '') + '" style="--p:' + p + '%"><span>' + (s.d === s.t ? '✓' : i + 1) + '</span></div><button class="go" data-c="' + i + '"><b>' + esc(c.title) + '</b><small>' + esc(c.sub) + '</small><em>' + (c.part ? esc(c.part) + ' · ' : '') + s.d + ' из ' + s.t + '</em></button>' + (started ? '<button class="again" data-r="' + i + '">с начала</button>' : '<span></span>') + '</li>';
+    return group + '<li class="chr"><div class="ring' + (s.d === s.t ? ' full' : '') + '" style="--p:' + p + '%"><span>' + (s.d === s.t ? '✓' : chsOf(projOf(c)).indexOf(c) + 1) + '</span></div><button class="go" data-c="' + i + '"><b>' + esc(c.title) + '</b><small>' + esc(c.sub) + '</small><em>' + (c.part ? esc(c.part) + ' · ' : '') + s.d + ' из ' + s.t + '</em></button>' + (started ? '<button class="again" data-r="' + i + '">с начала</button>' : '<span></span>') + '</li>';
   }).join('');
   $('#mlist').querySelectorAll('[data-c]').forEach(x => { x.onclick = () => openChapter(+x.dataset.c); });
   $('#mlist').querySelectorAll('[data-r]').forEach(x => { x.onclick = () => openChapter(+x.dataset.r, 0); });
-  $('#mletter').hidden = b < 4096;
+  $('#mletter').hidden = bytesNow('p1') < 4096; $('#mletter2').hidden = bytesNow('p2') < 4096;
   $('#mtr').textContent = 'Пояснения на русском: ' + (P.tr === false ? 'выкл' : 'вкл');
   $('#map').hidden = false; $('#map').scrollTop = 0;
 }
@@ -5715,12 +6293,13 @@ $('#bmap').onclick = openMap; $('#mclose').onclick = () => { $('#map').hidden = 
 $('#bcheat').onclick = openCheat; $('#mcheat').onclick = openCheat; $('#cclose').onclick = () => { $('#cheat').hidden = true; };
 $('#msand').onclick = openSandbox;
 $('#mtr').onclick = () => { P.tr = P.tr === false; save(); $('#mtr').textContent = 'Пояснения на русском: ' + (P.tr === false ? 'выкл' : 'вкл'); };
-$('#mletter').onclick = () => { $('#map').hidden = true; add('card head', '<h1>Вторая часть письма</h1>'); renderFinal(); toBottom(); };
+$('#mletter').onclick = () => { $('#map').hidden = true; add('card head', '<h1>' + LETTERS.p1.lab + '</h1>'); renderFinal({ proj: 'p1' }); toBottom(); };
+$('#mletter2').onclick = () => { $('#map').hidden = true; add('card head', '<h1>' + LETTERS.p2.lab + '</h1>'); renderFinal({ proj: 'p2' }); toBottom(); };
 $('#brst').onclick = async () => { if (G.ch < 0) return; if (await ask('Начать главу «' + CH[G.ch].title + '» заново? Байты за пройденные шаги останутся.', 'Начать заново')) openChapter(G.ch, 0); };
 $('#mreset').onclick = async () => { if (await ask('Стереть весь прогресс и байты на этом устройстве? Вернуть их будет нельзя.', 'Стереть')) { const name = P.name; P = blank(); P.name = name; save(); openChapter(0, 0); } };
 function openIntro() {
   const d = new Date(); const t = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-  $('#ipk').textContent = 'ОБРАТНЫЙ КАНАЛ · ВХОДЯЩИЙ ПАКЕТ\nотправлено 2030\nпринято сегодня ' + t + '\nадресат ты\nсегмент 2 из 2 · 0 из 4 096 байт';
+  $('#ipk').textContent = 'ВХОДЯЩИЙ ПАКЕТ · ПИСЬМО ИЗ 2030\nпринято сегодня ' + t + '\nадресат: ты';
   $('#intro').hidden = false;
   const li = $('#login'); const prev = () => { $('#lprev').textContent = (li.value || 'pir') + '@campus'; };
   li.oninput = () => { li.value = li.value.toLowerCase().replace(/[^a-z0-9_-]/g, ''); prev(); }; prev();
