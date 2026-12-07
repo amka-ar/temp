@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задания Бассейна: как работать по README</title>
+<style>
+  :root { --ink:#1b1424; --dim:#5d536b; --line:#ddd5e8; --mint:#0f8a5f; --coral:#d4552f; --bg:#fff; --soft:#f5f1fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:560px; margin:0 auto; padding:18px 16px 24px; }
+  h1 { font-size:22px; line-height:1.2; margin:0 0 4px; }
+  .sub { color:var(--dim); margin:0 0 14px; }
+  ol.loop { list-style:none; margin:0; padding:0; counter-reset:s; }
+  ol.loop li { counter-increment:s; position:relative; padding:9px 10px 9px 46px; border:1px solid var(--line); border-radius:12px; margin-bottom:7px; }
+  ol.loop li::before { content:counter(s); position:absolute; left:10px; top:9px; width:26px; height:26px; border-radius:50%; background:var(--mint); color:#fff; font-weight:700; text-align:center; line-height:26px; }
+  ol.loop b { display:block; }
+  .again { text-align:center; color:var(--mint); font-weight:600; margin:2px 0 14px; }
+  h2 { font-size:16px; margin:14px 0 6px; }
+  ul { margin:0; padding-left:20px; }
+  ul li { margin-bottom:4px; }
+  .stuck { background:var(--soft); border-radius:12px; padding:10px 12px; }
+  .stuck h2 { margin-top:0; }
+  .traps h2 { color:var(--coral); }
+  code { font:14px/1.3 ui-monospace,Menlo,Consolas,monospace; background:var(--soft); border-radius:4px; padding:1px 4px; font-variant-ligatures:none; }
+  .stuck code { background:#fff; }
+  .hacks h2 { color:var(--mint); }
+  kbd { font:600 13px/1.3 ui-monospace,Menlo,Consolas,monospace; border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:0 5px; background:#fff; white-space:nowrap; }
+  @media print {
+    @page { size:A4; margin:12mm; }
+    body { font-size:13px; }
+    kbd { font-size:12px; }
+    main { max-width:none; padding:0; }
+    h1 { font-size:18px; }
+    ol.loop li { padding:6px 8px 6px 38px; margin-bottom:5px; break-inside:avoid; }
+    ol.loop li::before { width:22px; height:22px; line-height:22px; top:6px; left:8px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .stuck { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    code { font-size:11.5px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Задания Бассейна: как работать по README</h1>
+  <p class="sub">Открой README проекта в GitLab и читай только текущее задание. Дальше — по кругу, маленькими шагами.</p>
+
+  <ol class="loop">
+    <li><b>Найди финиш</b>В конце задания строка «Проверка»: какую команду запустить и что она должна показать. Это и есть «готово».</li>
+    <li><b>Возьми один шаг</b>Один пункт списка или одну строку таблицы — не всё задание сразу.</li>
+    <li><b>Подсмотри приём</b>Открой справочник из «Материалы» или «Где найти приём». Нашла похожий пример — перепиши и поменяй имена.</li>
+    <li><b>Проверь сразу</b>Запусти команду из «Проверки» или пример из таблицы. Ошибку читай снизу вверх: последняя строка — что случилось.</li>
+    <li><b>Сохрани</b><code>git add</code>, <code>git commit -m "…"</code>, <code>git push</code>. Это точка сохранения, как в игре.</li>
+  </ol>
+  <p class="again">↻ и снова к шагу 2</p>
+
+  <div class="stuck">
+    <h2>Застряла</h2>
+    <ul>
+      <li>15 минут без движения — открой <code>materials/stuck_rus.md</code>: там, какой справочник открыть.</li>
+      <li>Перерыв на 5 минут — тоже рабочий шаг.</li>
+    </ul>
+  </div>
+
+  <div class="traps">
+    <h2>Частые ловушки</h2>
+    <ul>
+      <li>В README команды выделены серым фоном. Набирай только выделенное: «введи <code>bash</code>:» значит набрать <code>bash</code>, без двоеточия.</li>
+      <li>Смотри на приглашение — строку перед курсором. В <code>имя@компьютер:~/папка$</code> между <code>:</code> и <code>$</code> стоит папка, где ты сейчас. Просто <code>~</code> — домашняя папка, а не проект.</li>
+      <li>Команды запуска из задания (<code>python3 src/…</code>, <code>bash src/…</code>) — из корня репозитория, папки с README: пути в них считаются от неё.</li>
+      <li>Git работает в любой папке внутри репозитория. Ответ <code>not a git repository</code> значит, что ты вне его.</li>
+      <li><code>develop</code> — не папка, а ветка: другая версия файлов в той же папке. В неё не заходят через <code>cd</code>, на неё переключаются: <code>git checkout develop</code>.</li>
+      <li>Вместо <code>$</code> стоит <code>&gt;&gt;&gt;</code> — ты внутри Python, команды терминала там не работают. Выход — <code>exit()</code> или <kbd>Ctrl+D</kbd>.</li>
+      <li><code>git log</code> или <code>man</code> заняли весь экран и не закрываются — нажми <kbd>q</kbd>.</li>
+    </ul>
+  </div>
+
+  <div class="hacks">
+    <h2>Лайфхаки терминала</h2>
+    <ul>
+      <li><kbd>Tab</kbd> — набери первые буквы файла или папки и нажми Tab: терминал допишет имя сам, без опечаток. Не дописал — нажми Tab дважды, покажет варианты.</li>
+      <li><kbd>↑</kbd> — прошлая команда. Поправь в ней одно место и нажми Enter, не набирай заново.</li>
+      <li><kbd>Ctrl+C</kbd> — остановить зависшую программу или стереть набранную строку.</li>
+      <li><kbd>Ctrl+Shift+V</kbd> — вставить, <kbd>Ctrl+Shift+C</kbd> — скопировать. Обычный Ctrl+V в терминале не вставляет.</li>
+      <li>Потерялась — <code>pwd</code> покажет папку, где ты, а <code>ls</code> — что в ней.</li>
+    </ul>
+  </div>
+</main>
+</body>
+</html>
