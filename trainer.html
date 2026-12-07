@@ -5711,10 +5711,16 @@ const term = {
   reset() { typer.gen++; typer.q = Promise.resolve(); live.hide(); tout.innerHTML = ''; },
   idle() { return typer.q; }
 };
-/* "Ответ" and command chips type the command into the field letter by letter; ⏎ during that sends the whole command. */
+/* "Ответ" and command chips type the command into the field letter by letter; ⏎ during that sends the whole command.
+   On a touch screen the field is focused only if it already was: a hidden keyboard stays hidden, ⏎ sends anyway. */
 let typing = null;
+const touch = window.matchMedia ? matchMedia('(pointer:coarse)') : { matches: false };
+/* A tap moves focus to the button before its click runs, so remember the field's focus at the moment of the press. */
+let fieldAtPress = false;
+document.addEventListener('pointerdown', () => { fieldAtPress = document.activeElement === inp; }, true);
 function typeInto(text) {
-  const me = typing = { text }; inp.value = ''; inp.focus();
+  const keep = fieldAtPress || document.activeElement === inp || !touch.matches;
+  const me = typing = { text }; inp.value = ''; if (keep) inp.focus();
   if (reduce) { inp.value = text; typing = null; toEnd(); return; }
   const per = Math.max(12, Math.min(40, 700 / text.length)); let i = 0;
   const tick = () => { if (typing !== me) return; i++; inp.value = text.slice(0, i); toEnd(); if (i < text.length) setTimeout(tick, per); else typing = null; };
@@ -5749,7 +5755,7 @@ function insert(t) {
   const a = inp.selectionStart ?? inp.value.length, b = inp.selectionEnd ?? inp.value.length;
   inp.setRangeText(t, a, b, 'end'); inp.dispatchEvent(new Event('input'));
 }
-const toEnd = () => { const n = inp.value.length; try { inp.setSelectionRange(n, n); } catch (e) { /* ok */ } live.draw(); };
+const toEnd = () => { const n = inp.value.length; if (document.activeElement === inp) { try { inp.setSelectionRange(n, n); } catch (e) { /* ok */ } } live.draw(); };
 function hist(d) {
   const H = G.mode === 'py' ? G.pyHist : G.mode === 'sh' ? (G.S ? G.S.hist : []) : [];
   if (!H.length) return;
