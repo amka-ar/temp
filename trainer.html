@@ -344,7 +344,7 @@ pre,code,kbd,input,textarea,.chip,.pl,.packet,#ps,#keys button,.cg dt,.wfile,.wb
   <div class="day" id="mday"></div>
   <ol class="chs" id="mlist"></ol>
   <details class="about" id="mabout"><summary>Что такое Бассейн, пир и письмо из 2030?</summary></details>
-  <div class="more"><button class="btn" id="msand">Песочница</button><button class="btn" id="mcheat">Шпаргалка</button><button class="btn" id="mletter" hidden>Вторая часть письма</button><button class="btn" id="mletter2" hidden>Письмо после проекта 2</button><button class="btn" id="mletter3" hidden>Письмо после проекта 3</button><button class="btn" id="mtr">Пояснения на русском: вкл</button><button class="btn" id="mreset">Сбросить прогресс</button></div>
+  <div class="more"><button class="btn" id="msand">Песочница</button><button class="btn" id="mcheat">Шпаргалка</button><button class="btn" id="mletter" hidden>Вторая часть письма</button><button class="btn" id="mletter2" hidden>Письмо после дня 2</button><button class="btn" id="mletter3" hidden>Письмо после дней 3–4</button><button class="btn" id="mtr">Пояснения на русском: вкл</button><button class="btn" id="mreset">Сбросить прогресс</button></div>
   <p class="fine">Неофициальный тренажёр по заданиям Бассейна. Адреса и файлы здесь учебные — в Бассейне они будут другими. Bash в терминале — <a href="https://github.com/vercel-labs/just-bash">just-bash</a> (Apache-2.0), Python — настоящий CPython 3.12 через <a href="https://pyodide.org">Pyodide</a> (MPL-2.0), он загружается при первом запуске.</p>
 </div></section>
 
@@ -369,7 +369,7 @@ pre,code,kbd,input,textarea,.chip,.pl,.packet,#ps,#keys button,.cg dt,.wfile,.wb
   <p><b>Почему «Бассейн»?</b> «Школа 21» устроена по образцу французской школы 42, где такой интенсив называется piscine — «бассейн»: тебя бросают в воду, и плавать ты учишься сама. Плавать по-настоящему не придётся.</p>
   <p><b>Пир</b> (от англ. peer — «равный») — так называют участников. Пиры учат друг друга и проверяют работы друг друга.</p>
   <p><b>Письмо из 2030 года</b> — история из описания заданий Бассейна: тебе пишет ты сама из будущего. Тренажёр её продолжает: первая часть письма лежит на рабочем столе (файл <code>letter.txt</code>), а по ходу приходят «пакеты из 2030». За каждую решённую задачу — очки, они называются байтами. Соберёшь все 4&nbsp;096 — откроется вторая, последняя часть письма.</p>
-  <p><b>Капсула</b> — учебный проект тренажёра (папка <code>capsule</code>). Файлы, команды и тексты на экране — как в заданиях Бассейна: банк вопросов <code>datasets/bank.csv</code>, проверка <code>check_bank.py</code>, твои <code>explore.sh</code> и <code>answer.py</code>. Свои у тренажёра только вопросы банка, поэтому числа в выводе отличаются от примеров в заданиях. Во втором проекте — папка <code>capsule2</code> и <code>bank.py</code>, в третьем — <code>capsule3</code>, командный экзамен.</p>
+  <p><b>Капсула</b> — учебный проект тренажёра (папка <code>capsule</code>). Файлы, команды и тексты на экране — как в заданиях Бассейна: банк вопросов <code>datasets/bank.csv</code>, проверка <code>check_bank.py</code>, твои <code>explore.sh</code> и <code>answer.py</code>. Свои у тренажёра только вопросы банка, поэтому числа в выводе отличаются от примеров в заданиях. Во второй день — папка <code>capsule2</code> и <code>bank.py</code>, в дни 3–4 — <code>capsule3</code>, командный экзамен.</p>
 </template>
 
 <div id="dlg" hidden><div class="in"><p id="dtext"></p><div class="row"><button class="btn main" id="dyes">Да</button><button class="btn" id="dno">Отмена</button></div></div></div>
@@ -4335,8 +4335,9 @@ const demo = (cmds, note) => ({ k: 'demo', cmds: [].concat(cmds), note });
 
 /* ---------- day and tasks (README «День 01. Один ответ») ---------- */
 PT.DAY = { n: '01', title: 'Один ответ' };
-/* Projects of the Pool, one repository each. A chapter belongs to project p1 unless it says proj. */
-PT.PROJECTS = [{ id: 'p1', n: 'Проект 1', title: 'Один ответ', world: user => PT.freshWorld(user) }];
+/* Projects of the Pool, one repository each, named by their days as the Pool's READMEs do («День 01», «Дни 03–04»).
+   n is the label, of the same in the genitive for running text. A chapter belongs to project p1 unless it says proj. */
+PT.PROJECTS = [{ id: 'p1', n: 'День 1', of: 'дня 1', title: 'Один ответ', world: user => PT.freshWorld(user) }];
 PT.TASKS = {
   t1: { n: 'Задание 1', title: 'Старт' },
   t2: { n: 'Задание 2', title: 'Почини банк' },
@@ -4473,7 +4474,7 @@ const { L, isSh, sh, echoCode, CHECK, runCheck, BANK_FIXED, csvState, writeRepo,
 
 const BAD = '[3, 1, 2]; print(items[-1])', GOOD = '[3, 1, 2]\\nprint(items[-1])';
 
-PT.CH.push({ id: 'csv', title: 'Сломанная строка', sub: 'CSV, лишняя `;`, правка в nano', task: 't2', cwd: 'repo', steps: [
+PT.CH.push({ id: 'csv', title: 'Сломанная строка', sub: 'CSV, лишняя ;, правка в nano', task: 't2', cwd: 'repo', steps: [
   say('**CSV** — таблица в виде простого текста: одна строка — одна запись. Значения в строке (**поля**) разделены знаком `;`. Первая строка — **заголовок** с названиями полей. Пустых строк в таком файле не бывает.\n\nТак записан банк вопросов `datasets/bank.csv`: одна строка — один вопрос, полей ровно семь. Как устроен банк, описано в справочнике `materials/bank_format_rus.md`.'),
   demo(['head -n 3 datasets/bank.csv']),
   { k: 'fields', n: 2, t: 'Строка 2 по полям. Полей 7, а `;` между ними — 6. Первое поле стоит в начале строки, последнее — в конце, остальные — между двумя `;`.' },
@@ -4852,7 +4853,7 @@ PT.freshWorld2 = function (user) {
   S.gitIdent = { name: user, email: user + '@campus' };
   return S;
 };
-PT.PROJECTS.push({ id: 'p2', n: 'Проект 2', title: 'Ошибки в тесте и ошибки теста', world: user => PT.freshWorld2(user) });
+PT.PROJECTS.push({ id: 'p2', n: 'День 2', of: 'дня 2', title: 'Ошибки в тесте и ошибки теста', world: user => PT.freshWorld2(user) });
 
 /* ---------- tasks (README «День 02. Ошибки в тесте и ошибки теста») ---------- */
 Object.assign(PT.TASKS, {
@@ -4935,7 +4936,7 @@ const { ROOT2, CLONE2, MAIN, TEST, LINT, isMain, isTest, lintClean, sh, out, pkt
 
 PT.CH.push({ id: 'p2start', proj: 'p2', title: 'Новый репозиторий', sub: 'Клон, ветка develop, программа из двух файлов', task: 'b0', cwd: 'home', steps: [
   pkt('Привет, это снова я, ты из 2030. Новый проект — новый репозиторий. Сегодня твоя программа научится читать весь банк вопросов: считать вопросы, показывать любой и пропускать испорченные строки. Ошибки будут и в коде, и в тестах. По ним и видно, что чинить.'),
-  say('В Бассейне каждый проект — новый **репозиторий**, папка проекта под присмотром Git. Его клонируют из GitLab, а работают в ветке `develop`.\n\nПрограмма будет читать банк вопросов `datasets/bank.csv` — тот же банк, что в первом проекте, только уже без сломанной строки.'),
+  say('В Бассейне каждый проект — новый **репозиторий**, папка проекта под присмотром Git. Его клонируют из GitLab, а работают в ветке `develop`.\n\nПрограмма будет читать банк вопросов `datasets/bank.csv` — тот же банк, что в первый день, только уже без сломанной строки.'),
   { k: 'clone' },
   { k: 'do', goal: 'Склонируй капсулу-2', t: 'Скачай репозиторий себе: `git clone` и адрес из GitLab. Нажми «Вставить в терминал» на карточке GitLab и ⏎.', ok: (ev, S) => !!(S.git && S.git.root === ROOT2(S)), ans: CLONE2, hint: ['`git clone` и адрес репозитория', '`' + CLONE2 + '`'] },
   { k: 'do', goal: 'Зайди в репозиторий', t: 'Перейди в папку `capsule2` — это **корень репозитория**, все команды проекта запускают отсюда.', ok: (ev, S) => S.cwd === ROOT2(S), ans: 'cd capsule2', hint: ['`cd` и имя папки', '`cd capsule2`'] },
@@ -5352,7 +5353,7 @@ PT.freshWorld3 = function (user) {
   S.gitIdent = { name: user, email: user + '@campus' };
   return S;
 };
-PT.PROJECTS.push({ id: 'p3', n: 'Проект 3', title: 'Экзамен', world: user => PT.freshWorld3(user) });
+PT.PROJECTS.push({ id: 'p3', n: 'Дни 3–4', of: 'дней 3–4', title: 'Экзамен', world: user => PT.freshWorld3(user) });
 
 /* ---------- tasks (README «День 03–04. Экзамен») ---------- */
 Object.assign(PT.TASKS, {
@@ -6462,7 +6463,7 @@ const totalOf = pid => chsOf(pid).reduce((n, c) => n + c.steps.filter(s => ISTEP
 const validKeys = pid => Object.keys(P.done).filter(k => { const [c, i] = k.split('.'); const ch = CH.find(x => x.id === c); return ch && projOf(ch) === pid && ch.steps[+i] && ISTEP[ch.steps[+i].k]; });
 const curProj = () => G.ch >= 0 ? projOf(CH[G.ch]) : G.sandbox && G.sbProj ? G.sbProj : projOf(CH.find(c => c.id === P.last) || CH[0]);
 const bytesNow = pid => { pid = pid || curProj(); return Math.min(4096, Math.round(4096 * validKeys(pid).length / totalOf(pid))); };
-const LETTERS = { p1: { lab: 'Вторая часть письма', text: () => PT.FINAL }, p2: { lab: 'Письмо после проекта 2', text: () => PT.FINAL2 }, p3: { lab: 'Письмо после проекта 3', text: () => PT.FINAL3 } };
+const LETTERS = { p1: { lab: 'Вторая часть письма', text: () => PT.FINAL }, p2: { lab: 'Письмо после дня 2', text: () => PT.FINAL2 }, p3: { lab: 'Письмо после дней 3–4', text: () => PT.FINAL3 } };
 function chStat(ch) { let t = 0, d = 0; ch.steps.forEach((s, i) => { if (ISTEP[s.k]) { t++; if (P.done[ch.id + '.' + i]) d++; } }); return { t, d }; }
 
 /* ---------- terminal ---------- */
@@ -6906,7 +6907,7 @@ function chapterDone() {
   const nch = last ? null : CH[G.ch + 1]; const projEnd = !nch || projOf(nch) !== projOf(CH[G.ch]);
   const cur = taskOf(CH[G.ch]), next = projEnd ? null : taskOf(nch);
   const taskEnd = cur !== next && !/cp$/.test(CH[G.ch].task) ? '<p>' + esc(cur.n) + ' «' + esc(cur.title) + '» в тренажёре пройдено.' + (next ? ' Дальше — ' + esc(next.n) + ' «' + esc(next.title) + '».' : '') + '</p>' : '';
-  const el = add('card', '<div class="lab">Глава пройдена</div>' + taskEnd + '<p>Собрано ' + fmt(b) + ' из 4 096 байт' + (PT.PROJECTS.length > 1 ? ' проекта' : '') + '.' + (last ? ' Это была последняя глава.' : projEnd ? ' Это была последняя глава проекта.' : '') + '</p><div class="row">' + (last ? '' : '<button class="btn main" id="cnext">' + (projEnd ? esc(projById(projOf(nch)).n) + ': ' : 'Следующая глава: ') + esc(nch.title) + '</button>') + '<button class="btn" id="cmap">Карта</button></div>');
+  const el = add('card', '<div class="lab">Глава пройдена</div>' + taskEnd + '<p>Собрано ' + fmt(b) + ' из 4 096 байт' + (PT.PROJECTS.length > 1 ? ' ' + projById(projOf(CH[G.ch])).of : '') + '.' + (last ? ' Это была последняя глава.' : projEnd ? ' Это была последняя глава ' + projById(projOf(CH[G.ch])).of + '.' : '') + '</p><div class="row">' + (last ? '' : '<button class="btn main" id="cnext">' + (projEnd ? esc(projById(projOf(nch)).n) + ': ' : 'Следующая глава: ') + esc(nch.title) + '</button>') + '<button class="btn" id="cmap">Карта</button></div>');
   if (!last) el.querySelector('#cnext').onclick = () => openChapter(G.ch + 1, 0);
   el.querySelector('#cmap').onclick = openMap;
   return el;
@@ -7063,7 +7064,7 @@ async function openSandbox() {
   if (gen !== G.gen) return;
   prep.remove();
   G.S.cwd = PT.rootOf(G.S); G.S.env.PWD = G.S.cwd; G.pyHist = []; updateTop(); PT.pyb.prefetch();
-  add('card head', '<div class="lab">Без заданий и проверок</div><h1>Песочница</h1>' + md(pid === 'p3' ? 'Здесь всё так, как после последней главы проекта 3: капсула-3 склонирована, ветка `develop`, экзамен собран и проходит тесты. Пробуй что угодно — сломать можно, а «Песочница» на карте всё вернёт.\n\nИдеи:\n- пройди свой экзамен `bash run_exam.sh` и посмотри `results.csv`\n- допиши вопрос в `datasets/team.csv` и проверь его `check_bank.py` и матрицей\n- попробуй своё правило для `--own` и сравни с лесенкой на одном файле ответов' : pid === 'p2' ? 'Здесь всё так, как после последней главы проекта 2: капсула-2 склонирована, ветка `develop`, `src/bank.py` готов. Пробуй что угодно — сломать можно, а «Песочница» на карте всё вернёт.\n\nИдеи:\n- добавь в `datasets/my_questions.csv` ещё вопросов и посмотри `--matrix`\n- испорти строку в копии банка и проверь, что программа её пропустит\n- поменяй функцию в `src/bank.py` и посмотри, что скажут тесты и линтер' : 'Здесь всё так, как после последней главы: капсула склонирована, ветка `develop`, скрипт и программы на месте. Пробуй что угодно — сломать можно, а «Песочница» на карте всё вернёт.\n\nИдеи:\n- посчитай по банку что-нибудь своё: например, вопросы типа `короткий` через `grep -c`\n- напиши в nano свою программу-проверку и прогони её через `<` и `diff`\n- `python3` — и поэкспериментируй со строками\n- `man grep`, `man cut` — почитай справку'));
+  add('card head', '<div class="lab">Без заданий и проверок</div><h1>Песочница</h1>' + md(pid === 'p3' ? 'Здесь всё так, как после последней главы дней 3–4: капсула-3 склонирована, ветка `develop`, экзамен собран и проходит тесты. Пробуй что угодно — сломать можно, а «Песочница» на карте всё вернёт.\n\nИдеи:\n- пройди свой экзамен `bash run_exam.sh` и посмотри `results.csv`\n- допиши вопрос в `datasets/team.csv` и проверь его `check_bank.py` и матрицей\n- попробуй своё правило для `--own` и сравни с лесенкой на одном файле ответов' : pid === 'p2' ? 'Здесь всё так, как после последней главы дня 2: капсула-2 склонирована, ветка `develop`, `src/bank.py` готов. Пробуй что угодно — сломать можно, а «Песочница» на карте всё вернёт.\n\nИдеи:\n- добавь в `datasets/my_questions.csv` ещё вопросов и посмотри `--matrix`\n- испорти строку в копии банка и проверь, что программа её пропустит\n- поменяй функцию в `src/bank.py` и посмотри, что скажут тесты и линтер' : 'Здесь всё так, как после последней главы: капсула склонирована, ветка `develop`, скрипт и программы на месте. Пробуй что угодно — сломать можно, а «Песочница» на карте всё вернёт.\n\nИдеи:\n- посчитай по банку что-нибудь своё: например, вопросы типа `короткий` через `grep -c`\n- напиши в nano свою программу-проверку и прогони её через `<` и `diff`\n- `python3` — и поэкспериментируй со строками\n- `man grep`, `man cut` — почитай справку'));
   loop(gen); toBottom();
 }
 
@@ -7142,7 +7143,7 @@ function openMap() {
   const at = P.at[lastCh.id] || 0;
   $('#mcont').innerHTML = '<b>' + (cur ? 'Продолжить' : 'Открыть') + ': ' + esc(lastCh.title) + '</b><small>' + esc(projById(projOf(lastCh)).n) + ' · ' + esc(taskOf(lastCh).n) + ' · глава ' + (chsOf(projOf(lastCh)).indexOf(lastCh) + 1) + (at ? ' · с места, где ты остановилась' : '') + '</small>';
   $('#mcont').onclick = () => { if (cur && !G.sandbox) { $('#map').hidden = true; setHash(cur.id); } else openChapter(CH.indexOf(lastCh)); };
-  $('#mday').innerHTML = 'Проекты и задания<small>Главы идут в порядке заданий Бассейна. Большое задание разбито на несколько глав. У каждого проекта свои 4 096 байт и своё письмо.</small>';
+  $('#mday').innerHTML = 'Дни и задания<small>Главы идут в порядке заданий Бассейна. Большое задание разбито на несколько глав. У каждого дня свои 4 096 байт и своё письмо.</small>';
   $('#mlist').innerHTML = CH.map((c, i) => {
     const s = chStat(c); const p = s.t ? Math.round(s.d / s.t * 100) : 0; const started = (P.at[c.id] || 0) > 0 || s.d > 0;
     let group = '';
