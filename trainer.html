@@ -7070,8 +7070,10 @@ async function openSandbox() {
 }
 
 /* ---------- nano ---------- */
-let nanoDone = null;
-function closeNano() { if (nanoDone) { const f = nanoDone; nanoDone = null; f({ saved: false, cancelled: true }); } $('#nano').hidden = true; }
+let nanoDone = null, nanoKeys = null;
+/* nano's keys are caught for the whole page while it is open: a prompt that hides takes the focus with it */
+document.addEventListener('keydown', e => { if (nanoKeys && !$('#nano').hidden && !e.defaultPrevented) nanoKeys(e); });
+function closeNano() { nanoKeys = null; if (nanoDone) { const f = nanoDone; nanoDone = null; f({ saved: false, cancelled: true }); } $('#nano').hidden = true; }
 function openNano(o) {
   return new Promise(res => {
     nanoDone = res;
@@ -7097,27 +7099,34 @@ function openNano(o) {
       if (err) { status('[ Error writing ' + o.path + ': ' + err + ' ]', 'не сохранилось'); return false; }
       saved = ta.value; wrote = true; mod(); const k = PT.splitLines(t).lines.length; status('[ Wrote ' + k + ' line' + (k === 1 ? '' : 's') + ' ]', 'сохранено'); return true;
     };
-    const finish = () => { panels(null); ov.hidden = true; nanoDone = null; res({ saved: wrote }); setTimeout(() => { if (!matchMedia('(pointer:coarse)').matches) inp.focus(); }, 30); };
-    const exit = () => { if (ta.value !== saved) panels('#nask'); else finish(); };
+    const finish = () => { panels(null); ov.hidden = true; nanoDone = null; nanoKeys = null; res({ saved: wrote }); setTimeout(() => { if (!matchMedia('(pointer:coarse)').matches) inp.focus(); }, 30); };
+    /* after a prompt closes the cursor goes back to the text, as in nano; on touch screens the keyboard stays hidden */
+    const back = () => setTimeout(() => { if (!ov.hidden && !matchMedia('(pointer:coarse)').matches) ta.focus({ preventScroll: true }); }, 30);
+    const exit = () => { if (ta.value === saved) { finish(); return; } panels('#nask'); setTimeout(() => $('#ny').focus(), 20); };
     /* the buttons do what the keys do, in one tap */
     $('#nsx').onclick = () => { if (saveNow()) finish(); };
-    $('#nsave').onclick = () => { panels(null); saveNow(); };
+    $('#nsave').onclick = () => { panels(null); saveNow(); back(); };
     $('#nexit').onclick = exit;
     $('#ny').onclick = () => { if (saveNow()) finish(); };
     $('#nn').onclick = finish;
-    $('#nc').onclick = () => { panels(null); status(''); };
+    $('#nc').onclick = () => { panels(null); status(''); back(); };
     /* the keys work as in the real nano: Ctrl+O asks for the file name, Enter writes */
     let after = null;
     const write = then => { after = then || null; panels('#nwrite'); $('#nfn').value = o.path; setTimeout(() => $('#nok').focus(), 20); };
-    $('#nok').onclick = () => { panels(null); if (saveNow() && after) { const f = after; after = null; f(); } };
-    $('#nno').onclick = () => { panels(null); after = null; status('[ Cancelled ]', 'отменено'); };
+    $('#nok').onclick = () => { panels(null); if (saveNow() && after) { const f = after; after = null; f(); } back(); };
+    $('#nno').onclick = () => { panels(null); after = null; status('[ Cancelled ]', 'отменено'); back(); };
     const find = () => { panels('#nfind'); setTimeout(() => $('#nfq').focus(), 20); };
-    const doFind = () => { const q = $('#nfq').value; panels(null); if (!q) return; let k = ta.value.indexOf(q, ta.selectionEnd); if (k < 0) k = ta.value.indexOf(q); if (k < 0) { status('[ "' + q + '" not found ]', 'не найдено'); return; } ta.focus(); ta.setSelectionRange(k, k + q.length); const lh = parseFloat(getComputedStyle(ta).lineHeight) || 21; ta.scrollTop = Math.max(0, (ta.value.slice(0, k).split('\n').length - 3) * lh); pos(); status(''); };
-    $('#nfok').onclick = doFind; $('#nfno').onclick = () => { panels(null); status('[ Cancelled ]', 'отменено'); };
-    $('#nfq').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); doFind(); } };
-    ta.onkeydown = e => { if (e.ctrlKey && /^[oO]$/.test(e.key)) { e.preventDefault(); write(null); } else if (e.ctrlKey && /^[xX]$/.test(e.key)) { e.preventDefault(); exit(); } else if (e.ctrlKey && /^[wW]$/.test(e.key)) { e.preventDefault(); find(); } };
-    ov.onkeydown = e => { if ($('#nask').hidden || e.target === ta) return; const k = e.key.toLowerCase(); if (k === 'y') { e.preventDefault(); $('#ny').click(); } else if (k === 'n') { e.preventDefault(); $('#nn').click(); } else if (k === 'escape' || (e.ctrlKey && k === 'c')) { e.preventDefault(); $('#nc').click(); } };
-    $('#nfn').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('#nok').click(); } };
+    const doFind = () => { const q = $('#nfq').value; panels(null); if (!q) { back(); return; } let k = ta.value.indexOf(q, ta.selectionEnd); if (k < 0) k = ta.value.indexOf(q); if (k < 0) { status('[ "' + q + '" not found ]', 'не найдено'); back(); return; } ta.focus(); ta.setSelectionRange(k, k + q.length); const lh = parseFloat(getComputedStyle(ta).lineHeight) || 21; ta.scrollTop = Math.max(0, (ta.value.slice(0, k).split('\n').length - 3) * lh); pos(); status(''); };
+    $('#nfok').onclick = doFind; $('#nfno').onclick = () => { panels(null); status('[ Cancelled ]', 'отменено'); back(); };
+    /* Ctrl+X with changes asks «Save modified buffer?»: Y leads to the file name, Enter writes and exits, as in nano */
+    nanoKeys = e => {
+      const k = e.key.toLowerCase(), cancel = k === 'escape' || (e.ctrlKey && k === 'c');
+      if (!$('#nwrite').hidden) { if (k === 'enter') { e.preventDefault(); $('#nok').click(); } else if (cancel) { e.preventDefault(); $('#nno').click(); } return; }
+      if (!$('#nfind').hidden) { if (k === 'enter') { e.preventDefault(); doFind(); } else if (cancel) { e.preventDefault(); $('#nfno').click(); } return; }
+      if (!$('#nask').hidden) { if (k === 'y') { e.preventDefault(); panels(null); write(finish); } else if (k === 'n') { e.preventDefault(); $('#nn').click(); } else if (cancel) { e.preventDefault(); $('#nc').click(); } return; }
+      if (!e.ctrlKey) return;
+      if (k === 'o') { e.preventDefault(); write(null); } else if (k === 'x') { e.preventDefault(); exit(); } else if (k === 'w') { e.preventDefault(); find(); }
+    };
     $('#nhelp').onclick = () => {
       const st = G.active; const h = $('#nhint');
       if (!h.hidden) { h.hidden = true; return; }
