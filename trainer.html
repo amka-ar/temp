@@ -160,7 +160,7 @@ td:first-child{font-family:var(--mono);font-size:13px;color:#fff}
 body.kb #stage[data-focus=term] #feed{flex-basis:22%}
 body.kb #goal{padding:3px 8px 3px 12px}body.kb #gtext{-webkit-line-clamp:1}body.kb .gb{min-height:34px}
 body.kb #keys{padding:4px 8px}body.kb #keys button{height:34px}
-body.kb #row{padding:4px 8px 6px 12px}body.kb #cmd,body.kb #go{height:40px}
+body.kb #row{padding:4px 8px 6px 12px}body.kb #cmd,body.kb #go{height:40px}body.kb #cmd{padding-top:9px;padding-bottom:9px}
 body.kb #tbar{display:none}
 /* terminal cursor: blinks while waiting, stays lit while letters are typed or printed */
 .live .cur,.tcur{background:var(--mint);color:var(--screen);border-radius:1px}
@@ -183,7 +183,8 @@ body.kb #tbar{display:none}
 #ps{flex:none;font:14px var(--mono);color:var(--blue);max-width:44%;overflow:hidden;white-space:nowrap;direction:rtl;text-overflow:ellipsis}
 #ps b{color:var(--mint);font-weight:400}
 #ps span{direction:ltr;unicode-bidi:isolate}
-#cmd{flex:1;font:16px var(--mono);background:var(--deep);color:#fff;border:1px solid var(--line);border-radius:10px;height:44px;padding:0 10px;caret-color:var(--mint)}
+#cmd{flex:1;font:16px/20px var(--mono);background:var(--deep);color:#fff;border:1px solid var(--line);border-radius:10px;height:44px;padding:11px 10px;caret-color:var(--mint);resize:none;overflow-x:auto;overflow-y:hidden;white-space:pre;scrollbar-width:none}
+#cmd::-webkit-scrollbar{display:none}
 #cmd::placeholder{color:#7d7290}
 #go{flex:none;width:48px;height:44px;border-radius:12px;border:0;background:var(--coral);color:#1a0f12;font-size:20px;font-weight:700}
 .ov{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:20;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
@@ -206,6 +207,7 @@ body.kb #tbar{display:none}
 .day{font:600 17px/1.25 var(--disp);margin:6px 0 10px}.day small{display:block;font:400 14px/1.4 var(--sans);color:var(--dim);margin-top:4px}
 .ph{list-style:none;padding:18px 4px 4px;margin-top:6px;border-top:1px solid var(--line);font:600 17px/1.25 var(--disp)}.ph:first-child{border-top:0;margin-top:0;padding-top:4px}.ph b{color:var(--mint)}.ph small{display:block;font:400 13px/1.4 var(--sans);color:var(--dim);margin-top:2px}
 .card img.chart{display:block;width:100%;height:auto;margin:8px 0;border-radius:8px;background:#fff}
+.card iframe.page{display:block;width:100%;height:440px;margin:8px 0;border:0;border-radius:8px;background:#fff}
 .card.task .re{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--dim)}.card.task .re b{color:var(--ink);font-weight:600}
 .head .mat{margin-top:10px;font-size:14px;line-height:1.45;color:var(--dim)}.head .mat b{color:var(--ink);font-weight:600}.head .mat ul{margin:4px 0 0;padding-left:18px}.head .mat code{font-size:12.5px}
 .tg{padding:14px 4px 2px;color:var(--coral);font-size:15px;line-height:1.3}.tg b{font-weight:700}.tg small{display:block;color:var(--dim);font-size:12.5px}
@@ -314,7 +316,7 @@ pre,code,kbd,input,textarea,.chip,.pl,.packet,#ps,#keys button,.cg dt,.wfile,.wb
   <div id="dock">
     <div id="goal" hidden><span id="gtext" role="button" tabindex="0" title="Показать задачу в уроке"></span><button class="gb" id="bh">Подсказка</button><button class="gb" id="ba">Ответ</button></div>
     <div id="keys" role="toolbar" aria-label="Клавиши терминала"></div>
-    <form id="row" autocomplete="off"><label id="ps" for="cmd"></label><input id="cmd" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Команда"><button id="go" aria-label="Выполнить">⏎</button></form>
+    <form id="row" autocomplete="off"><label id="ps" for="cmd"></label><textarea id="cmd" rows="1" wrap="off" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Команда"></textarea><button id="go" aria-label="Выполнить">⏎</button></form>
   </div>
   </section>
   </div>
@@ -346,7 +348,7 @@ pre,code,kbd,input,textarea,.chip,.pl,.packet,#ps,#keys button,.cg dt,.wfile,.wb
   <div class="day" id="mday"></div>
   <ol class="chs" id="mlist"></ol>
   <details class="about" id="mabout"><summary>Что такое Бассейн, пир и письмо из 2030?</summary></details>
-  <div class="more"><button class="btn" id="msand">Песочница</button><button class="btn" id="mcheat">Шпаргалка</button><button class="btn" id="mletter" hidden>Вторая часть письма</button><button class="btn" id="mletter2" hidden>Письмо после дня 2</button><button class="btn" id="mletter3" hidden>Письмо после дней 3–4</button><button class="btn" id="mletter6" hidden>Письмо после дня 6</button><button class="btn" id="mtr">Пояснения на русском: вкл</button><button class="btn" id="mreset">Сбросить прогресс</button></div>
+  <div class="more"><button class="btn" id="msand">Песочница</button><button class="btn" id="mcheat">Шпаргалка</button><button class="btn" id="mletter" hidden>Вторая часть письма</button><button class="btn" id="mletter2" hidden>Письмо после дня 2</button><button class="btn" id="mletter3" hidden>Письмо после дней 3–4</button><button class="btn" id="mletter6" hidden>Письмо после дня 6</button><button class="btn" id="mletter7" hidden>Письмо после дня 7</button><button class="btn" id="mtr">Пояснения на русском: вкл</button><button class="btn" id="mreset">Сбросить прогресс</button></div>
   <p class="fine">Неофициальный тренажёр по заданиям Бассейна. Адреса и файлы здесь учебные — в Бассейне они будут другими. Bash в терминале — <a href="https://github.com/vercel-labs/just-bash">just-bash</a> (Apache-2.0), Python — настоящий CPython 3.12 через <a href="https://pyodide.org">Pyodide</a> (MPL-2.0), он загружается при первом запуске.</p>
 </div></section>
 
@@ -4728,6 +4730,503 @@ G.PT.W6 = {
 };
 })(typeof window !== 'undefined' ? window : globalThis);
 
+/* ===== gen7.js ===== */
+/* Day 7 data: the trainer's own activity export of a chess site, July 1 – September 28, 2026.
+   The Pool's day 7 ships a generated export too; ours is another one with the same kinds of events, so the
+   method is the same and the Pool's numbers are not handed out:
+     - weekends busier than weekdays; the first and the last week and September are not complete;
+     - a wave of newcomers on 14–19 August (a streamed tournament) and a small one on 18–20 September:
+       the record MAU, while stickiness and retention of the wave drop;
+     - an outage on 9 September: everybody, old users and newcomers, is less active that day;
+     - newcomers of the wave are weaker (lose more first games) and less motivated, so «lost every first game»
+       looks worse than it is unless one compares inside one period;
+     - lessons and puzzles on the first day go with coming back, partly because motivated people find them.
+   PT.gen7() returns the three CSV texts; it is deterministic (the same text on every call and every machine).
+   tools/day7_data.js writes them to world7/data/ for the reference answers. */
+(function (G) {
+'use strict';
+const PT = G.PT = G.PT || {};
+let cached = null;
+
+function rng(seed) { /* mulberry32 */
+  let a = seed >>> 0;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const DAY = 86400000;
+const iso = ms => new Date(ms).toISOString().slice(0, 10);
+const START = Date.UTC(2026, 6, 1), END = Date.UTC(2026, 8, 28);   /* July 1 … September 28, both included */
+const OUTAGE = Date.UTC(2026, 8, 9);
+const WAVE = { '2026-08-14': 430, '2026-08-15': 500, '2026-08-16': 360, '2026-08-17': 200, '2026-08-18': 110, '2026-08-19': 60,
+  '2026-09-18': 120, '2026-09-19': 140, '2026-09-20': 90 };
+
+PT.gen7 = function () {
+  if (cached) return cached;
+  const R = rng(20260701);
+  const gauss = () => { let u = 0, v = 0; while (u === 0) u = R(); while (v === 0) v = R(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  const pick = ws => { let x = R() * ws.reduce((a, b) => a + b, 0); for (let i = 0; i < ws.length; i++) { x -= ws[i]; if (x < 0) return i; } return ws.length - 1; };
+  const binom = (n, p) => { let k = 0; for (let i = 0; i < n; i++) if (R() < p) k++; return k; };
+  const weekend = ms => { const d = new Date(ms).getUTCDay(); return d === 0 || d === 6; };
+  const dayFactor = ms => (weekend(ms) ? 1.22 : 1) * (ms === OUTAGE ? 0.32 : 1);
+  const users = [], rows = [];
+  let id = 100000;
+  /* users who signed up before the period: a steady base with their own habits */
+  const OLD = 2100;
+  const firstOld = Date.UTC(2026, 0, 1), spanOld = (START - firstOld) / DAY;
+  const old = [];
+  for (let i = 0; i < OLD; i++) old.push(firstOld + Math.floor(R() * spanOld) * DAY);
+  old.sort((a, b) => a - b);
+  for (const signup of old) {
+    const uid = ++id; users.push([uid, iso(signup)]);
+    const habit = Math.max(0.01, Math.min(0.75, 0.2 + 0.16 * gauss()));
+    for (let d = START; d <= END; d += DAY) {
+      if (R() < habit * dayFactor(d)) {
+        const games = 1 + pick([30, 30, 20, 10, 6, 4]);
+        rows.push([uid, iso(d), games, binom(games, 0.5), R() < 0.35 ? 1 + Math.floor(R() * 10) : 0, R() < 0.03 ? 1 : 0]);
+      }
+    }
+  }
+  /* newcomers: about 45 a day, more at weekends, plus the waves */
+  for (let d = START; d <= END; d += DAY) {
+    const base = Math.max(0, Math.round((weekend(d) ? 52 : 42) + 5 * gauss()));
+    const extra = WAVE[iso(d)] || 0;
+    const n = base + extra;
+    for (let k = 0; k < n; k++) {
+      const wave = k >= base;
+      const uid = ++id; users.push([uid, iso(d)]);
+      const games0 = wave ? 1 + pick([45, 35, 15, 5]) : 1 + pick([18, 26, 22, 16, 10, 8]);
+      const wins0 = binom(games0, wave ? 0.33 : 0.47);
+      const puzzles0 = R() < (wave ? 0.09 : 0.2) ? 1 + Math.floor(R() * 8) : 0;
+      const lessons0 = R() < (wave ? 0.04 : 0.09) ? 1 + Math.floor(R() * 3) : 0;
+      rows.push([uid, iso(d), games0, wins0, puzzles0, lessons0]);
+      /* a newcomer stays for a while and then leaves for good: the stay is shorter after losing every first game
+         and in the wave, longer after a lesson or a puzzle; while staying, he comes on some of the days */
+      const motivation = Math.max(0.2, (wave ? 0.6 : 1) + 0.25 * gauss());
+      const learned = puzzles0 + lessons0 > 0;
+      const regular = R() < (wave ? 0.04 : 0.13) * (wins0 === 0 ? 0.6 : 1) * (learned ? 1.5 : 1);
+      const stay = 7 * motivation * (wave ? 0.5 : 1) * (wins0 === 0 ? 0.55 : 1) * (learned ? 1.45 : 1);
+      const leaves = regular ? Infinity : -Math.log(1 - R()) * stay;
+      const visit = regular ? 0.3 : (wave ? 0.33 : 0.42) * (wins0 === 0 ? 0.85 : 1);
+      for (let n2 = 1; n2 <= leaves && d + n2 * DAY <= END; n2++) {
+        const day = d + n2 * DAY;
+        if (R() < Math.min(0.95, visit * dayFactor(day))) {
+          const games = 1 + pick([35, 30, 18, 10, 7]);
+          rows.push([uid, iso(day), games, binom(games, 0.47), R() < 0.3 ? 1 + Math.floor(R() * 6) : 0, R() < 0.06 ? 1 : 0]);
+        }
+      }
+    }
+  }
+  rows.sort((a, b) => (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : a[0] - b[0]));
+  /* the cohort report: people of each signup day active on day 0 … 30; empty where the day is past the export */
+  const signupOf = new Map(users.map(([u, s]) => [u, s]));
+  const coh = new Map();
+  for (const [uid, date] of rows) {
+    const s = signupOf.get(uid); if (s < '2026-07-01') continue;
+    const n = Math.round((Date.parse(date) - Date.parse(s)) / DAY); if (n > 30) continue;
+    if (!coh.has(s)) coh.set(s, new Array(31).fill(0));
+    coh.get(s)[n]++;
+  }
+  const cohortRows = [];
+  for (let d = START; d <= END; d += DAY) {
+    const c = coh.get(iso(d)) || new Array(31).fill(0);
+    cohortRows.push([iso(d)].concat(c.map((v, n) => (d + n * DAY <= END ? v : ''))));
+  }
+  const csv = (head, list) => head.join(',') + '\n' + list.map(r => r.join(',')).join('\n') + '\n';
+  cached = {
+    users: csv(['user_id', 'signup_date'], users),
+    activity: csv(['user_id', 'date', 'games', 'wins', 'puzzles', 'lessons'], rows),
+    cohorts: csv(['cohort'].concat(Array.from({ length: 31 }, (_, n) => 'd' + n)), cohortRows)
+  };
+  return cached;
+};
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== world7-files.js ===== */
+/* Generated by tools/gen-world2.js. Edit the files in world2/ and world3/, not this one. */
+(function (G) {
+'use strict';
+G.PT = G.PT || {};
+G.PT.W7 = {
+ "tree": {
+  "README.md": "# Капсула-7\n\nСедьмой тренировочный репозиторий из 2030 года. Сегодня ты UX/UI-дизайнер или продакт-менеджер:\nшахматный сайт Lichess, новички регистрируются, играют несколько партий и пропадают.\nДанные тренажёра сгенерированы и не являются статистикой Lichess. Принципы и механики сайта — настоящие.\n\nЗапуск из корня репозитория:\n\n    python3 src/db.py                         проверить, что база собирается\n    python3 src/run_sql.py src/ex01.md        запросы из .md-файла: задания 1–5\n    python3 src/run_sql.py -e \"SELECT ...\"    один запрос, не записывая его в файл\n    python3 src/chart.py \"SELECT ...\" имя     график по запросу: src/charts/имя.html\n\nФайлы:\n\n- data/users.csv — пользователи и даты регистрации\n- data/activity.csv — активность по дням за 1 июля — 28 сентября 2026: партии, победы, задачи, уроки\n- data/cohort_report.csv — когортный отчёт по новичкам, без пояснений\n- src/db.py — собирает базу SQLite из data/ и твоего src/rice.csv; описание таблиц — в начале файла\n- src/run_sql.py — выполняет запросы из твоих .md-файлов\n- src/chart.py — рисует график по одному запросу: страницу, которая открывается в браузере\n- src/ex01.md … src/ex05.md, src/ex07.md, src/rice.csv — заготовки заданий\n- materials/wireframes/ — шаблоны каркасов «было / стало» для задания 5\n\nНе меняй data/, src/db.py, src/run_sql.py и src/chart.py: по ним проверяющий пересчитывает твои числа.\n",
+  "materials/wireframes/h1_posle_partii.html": "<!DOCTYPE html>\n<html lang=\"ru\">\n<head>\n<meta charset=\"utf-8\">\n<title>Экран после партии</title>\n<style>\n  body { font-family: sans-serif; margin: 12px; color: #222; }\n  .cols { display: flex; gap: 16px; flex-wrap: wrap; }\n  .col { flex: 1 1 260px; border: 1px solid #999; padding: 8px; }\n  .col h2 { font-size: 15px; margin: 0 0 8px; }\n  .box { background: #ddd; border: 1px solid #aaa; padding: 8px; margin: 6px 0; font-size: 13px; }\n  .row { display: flex; gap: 6px; } .row .box { flex: 1; text-align: center; }\n  .new { outline: 3px dashed #1a7f37; background: #e6f4ea; }\n  .gone { opacity: .35; text-decoration: line-through; }\n  .note { font-size: 13px; }\n</style>\n</head>\n<body>\n<!--\n  Каркас «было / стало». Слева — «Было»: набросок экрана сейчас. Сверь его с сайтом или скриншотом и поправь.\n  Справа — «Стало»: пока копия «Было». Меняй её:\n    - новый элемент — блок с class=\"box new\";\n    - убранный элемент — допиши к классу gone: class=\"box gone\";\n    - пометки объясняй списком под каркасом.\n  Только серые блоки и подписи: без цвета и красоты.\n-->\n<h1 style=\"font-size:17px\">Экран после партии</h1>\n<div class=\"cols\">\n  <div class=\"col\">\n    <h2>Было</h2>\n    <div class=\"box\">Доска: финальная позиция</div>\n    <div class=\"box\">Итог: «Чёрные выиграли. Время вышло» или «Мат»</div>\n    <div class=\"row\"><div class=\"box\">Реванш</div><div class=\"box\">Новый соперник</div></div>\n    <div class=\"box\">Кнопка «Анализ партии» — сбоку, мелко</div>\n    <div class=\"box\">Чат с соперником</div>\n  </div>\n  <div class=\"col\">\n    <h2>Стало</h2>\n    <div class=\"box\">Доска: финальная позиция</div>\n    <div class=\"box\">Итог: «Чёрные выиграли. Время вышло» или «Мат»</div>\n    <div class=\"row\"><div class=\"box\">Реванш</div><div class=\"box\">Новый соперник</div></div>\n    <div class=\"box\">Кнопка «Анализ партии» — сбоку, мелко</div>\n    <div class=\"box\">Чат с соперником</div>\n  </div>\n</div>\n<h2 style=\"font-size:15px\">Пометки</h2>\n<ol class=\"note\">\n  <li>…</li>\n</ol>\n</body>\n</html>\n",
+  "materials/wireframes/h2_bystraya_igra.html": "<!DOCTYPE html>\n<html lang=\"ru\">\n<head>\n<meta charset=\"utf-8\">\n<title>Быстрая игра на главной</title>\n<style>\n  body { font-family: sans-serif; margin: 12px; color: #222; }\n  .cols { display: flex; gap: 16px; flex-wrap: wrap; }\n  .col { flex: 1 1 260px; border: 1px solid #999; padding: 8px; }\n  .col h2 { font-size: 15px; margin: 0 0 8px; }\n  .box { background: #ddd; border: 1px solid #aaa; padding: 8px; margin: 6px 0; font-size: 13px; }\n  .row { display: flex; gap: 6px; } .row .box { flex: 1; text-align: center; }\n  .new { outline: 3px dashed #1a7f37; background: #e6f4ea; }\n  .gone { opacity: .35; text-decoration: line-through; }\n  .note { font-size: 13px; }\n</style>\n</head>\n<body>\n<!--\n  Каркас «было / стало». Слева — «Было»: набросок экрана сейчас. Сверь его с сайтом или скриншотом и поправь.\n  Справа — «Стало»: пока копия «Было». Меняй её:\n    - новый элемент — блок с class=\"box new\";\n    - убранный элемент — допиши к классу gone: class=\"box gone\";\n    - пометки объясняй списком под каркасом.\n  Только серые блоки и подписи: без цвета и красоты.\n-->\n<h1 style=\"font-size:17px\">Быстрая игра на главной</h1>\n<div class=\"cols\">\n  <div class=\"col\">\n    <h2>Было</h2>\n    <div class=\"box\">Шапка: Играть · Задачи · Обучение · Смотреть · Сообщество</div>\n    <div class=\"row\"><div class=\"box\">1+0</div><div class=\"box\">2+1</div><div class=\"box\">3+0</div><div class=\"box\">3+2</div><div class=\"box\">5+0</div><div class=\"box\">5+3</div></div>\n    <div class=\"row\"><div class=\"box\">10+0</div><div class=\"box\">10+5</div><div class=\"box\">15+10</div><div class=\"box\">30+0</div><div class=\"box\">30+20</div><div class=\"box\">Своя</div></div>\n    <div class=\"box\">Создать игру · Играть с другом · Играть с компьютером</div>\n  </div>\n  <div class=\"col\">\n    <h2>Стало</h2>\n    <div class=\"box\">Шапка: Играть · Задачи · Обучение · Смотреть · Сообщество</div>\n    <div class=\"row\"><div class=\"box\">1+0</div><div class=\"box\">2+1</div><div class=\"box\">3+0</div><div class=\"box\">3+2</div><div class=\"box\">5+0</div><div class=\"box\">5+3</div></div>\n    <div class=\"row\"><div class=\"box\">10+0</div><div class=\"box\">10+5</div><div class=\"box\">15+10</div><div class=\"box\">30+0</div><div class=\"box\">30+20</div><div class=\"box\">Своя</div></div>\n    <div class=\"box\">Создать игру · Играть с другом · Играть с компьютером</div>\n  </div>\n</div>\n<h2 style=\"font-size:15px\">Пометки</h2>\n<ol class=\"note\">\n  <li>…</li>\n</ol>\n</body>\n</html>\n",
+  "materials/wireframes/h3_obuchenie.html": "<!DOCTYPE html>\n<html lang=\"ru\">\n<head>\n<meta charset=\"utf-8\">\n<title>Главная и вход в обучение</title>\n<style>\n  body { font-family: sans-serif; margin: 12px; color: #222; }\n  .cols { display: flex; gap: 16px; flex-wrap: wrap; }\n  .col { flex: 1 1 260px; border: 1px solid #999; padding: 8px; }\n  .col h2 { font-size: 15px; margin: 0 0 8px; }\n  .box { background: #ddd; border: 1px solid #aaa; padding: 8px; margin: 6px 0; font-size: 13px; }\n  .row { display: flex; gap: 6px; } .row .box { flex: 1; text-align: center; }\n  .new { outline: 3px dashed #1a7f37; background: #e6f4ea; }\n  .gone { opacity: .35; text-decoration: line-through; }\n  .note { font-size: 13px; }\n</style>\n</head>\n<body>\n<!--\n  Каркас «было / стало». Слева — «Было»: набросок экрана сейчас. Сверь его с сайтом или скриншотом и поправь.\n  Справа — «Стало»: пока копия «Было». Меняй её:\n    - новый элемент — блок с class=\"box new\";\n    - убранный элемент — допиши к классу gone: class=\"box gone\";\n    - пометки объясняй списком под каркасом.\n  Только серые блоки и подписи: без цвета и красоты.\n-->\n<h1 style=\"font-size:17px\">Главная и вход в обучение</h1>\n<div class=\"cols\">\n  <div class=\"col\">\n    <h2>Было</h2>\n    <div class=\"box\">Шапка: Играть · Задачи · Обучение · Смотреть · Сообщество</div>\n    <div class=\"box\">Быстрая игра: сетка контролей времени</div>\n    <div class=\"box\">Задача дня — справа внизу</div>\n    <div class=\"box\">Обучение: только пункт меню в шапке</div>\n  </div>\n  <div class=\"col\">\n    <h2>Стало</h2>\n    <div class=\"box\">Шапка: Играть · Задачи · Обучение · Смотреть · Сообщество</div>\n    <div class=\"box\">Быстрая игра: сетка контролей времени</div>\n    <div class=\"box\">Задача дня — справа внизу</div>\n    <div class=\"box\">Обучение: только пункт меню в шапке</div>\n  </div>\n</div>\n<h2 style=\"font-size:15px\">Пометки</h2>\n<ol class=\"note\">\n  <li>…</li>\n</ol>\n</body>\n</html>\n",
+  "materials/wireframes/h4_reiting.html": "<!DOCTYPE html>\n<html lang=\"ru\">\n<head>\n<meta charset=\"utf-8\">\n<title>Поиск соперника и рейтинг новичка</title>\n<style>\n  body { font-family: sans-serif; margin: 12px; color: #222; }\n  .cols { display: flex; gap: 16px; flex-wrap: wrap; }\n  .col { flex: 1 1 260px; border: 1px solid #999; padding: 8px; }\n  .col h2 { font-size: 15px; margin: 0 0 8px; }\n  .box { background: #ddd; border: 1px solid #aaa; padding: 8px; margin: 6px 0; font-size: 13px; }\n  .row { display: flex; gap: 6px; } .row .box { flex: 1; text-align: center; }\n  .new { outline: 3px dashed #1a7f37; background: #e6f4ea; }\n  .gone { opacity: .35; text-decoration: line-through; }\n  .note { font-size: 13px; }\n</style>\n</head>\n<body>\n<!--\n  Каркас «было / стало». Слева — «Было»: набросок экрана сейчас. Сверь его с сайтом или скриншотом и поправь.\n  Справа — «Стало»: пока копия «Было». Меняй её:\n    - новый элемент — блок с class=\"box new\";\n    - убранный элемент — допиши к классу gone: class=\"box gone\";\n    - пометки объясняй списком под каркасом.\n  Только серые блоки и подписи: без цвета и красоты.\n-->\n<h1 style=\"font-size:17px\">Поиск соперника и рейтинг новичка</h1>\n<div class=\"cols\">\n  <div class=\"col\">\n    <h2>Было</h2>\n    <div class=\"box\">Ожидание: «Ищем соперника…»</div>\n    <div class=\"box\">Рейтинг новичка: 1500?</div>\n    <div class=\"box\">Соперник: рейтинг примерно как твой</div>\n    <div class=\"box\">Отмена поиска</div>\n  </div>\n  <div class=\"col\">\n    <h2>Стало</h2>\n    <div class=\"box\">Ожидание: «Ищем соперника…»</div>\n    <div class=\"box\">Рейтинг новичка: 1500?</div>\n    <div class=\"box\">Соперник: рейтинг примерно как твой</div>\n    <div class=\"box\">Отмена поиска</div>\n  </div>\n</div>\n<h2 style=\"font-size:15px\">Пометки</h2>\n<ol class=\"note\">\n  <li>…</li>\n</ol>\n</body>\n</html>\n",
+  "materials/wireframes/svoya.html": "<!DOCTYPE html>\n<html lang=\"ru\">\n<head>\n<meta charset=\"utf-8\">\n<title>Свой экран</title>\n<style>\n  body { font-family: sans-serif; margin: 12px; color: #222; }\n  .cols { display: flex; gap: 16px; flex-wrap: wrap; }\n  .col { flex: 1 1 260px; border: 1px solid #999; padding: 8px; }\n  .col h2 { font-size: 15px; margin: 0 0 8px; }\n  .box { background: #ddd; border: 1px solid #aaa; padding: 8px; margin: 6px 0; font-size: 13px; }\n  .row { display: flex; gap: 6px; } .row .box { flex: 1; text-align: center; }\n  .new { outline: 3px dashed #1a7f37; background: #e6f4ea; }\n  .gone { opacity: .35; text-decoration: line-through; }\n  .note { font-size: 13px; }\n</style>\n</head>\n<body>\n<!--\n  Каркас «было / стало». Слева — «Было»: набросок экрана сейчас. Сверь его с сайтом или скриншотом и поправь.\n  Справа — «Стало»: пока копия «Было». Меняй её:\n    - новый элемент — блок с class=\"box new\";\n    - убранный элемент — допиши к классу gone: class=\"box gone\";\n    - пометки объясняй списком под каркасом.\n  Только серые блоки и подписи: без цвета и красоты.\n-->\n<h1 style=\"font-size:17px\">Свой экран</h1>\n<div class=\"cols\">\n  <div class=\"col\">\n    <h2>Было</h2>\n    <div class=\"box\">Блок экрана</div>\n  </div>\n  <div class=\"col\">\n    <h2>Стало</h2>\n    <div class=\"box\">Блок экрана</div>\n  </div>\n</div>\n<h2 style=\"font-size:15px\">Пометки</h2>\n<ol class=\"note\">\n  <li>…</li>\n</ol>\n</body>\n</html>\n",
+  "src/chart.py": "\"\"\"График по одному SQL-запросу — чтобы увидеть числа глазами. НЕ МЕНЯЙ этот файл.\n\nЗапуск из корня репозитория:\n\n    python3 src/chart.py \"SELECT date, COUNT(DISTINCT user_id) AS dau FROM act GROUP BY date\" dau\n\nРезультат — файл src/charts/dau.html. Открой его в браузере:\n    xdg-open src/charts/dau.html     (Linux)\n    open src/charts/dau.html         (macOS)\nили перетащи файл в окно браузера.\n\nКак устроен запрос:\n  - первая колонка — подписи по горизонтали (дата, неделя, номер дня);\n  - каждая следующая колонка — отдельная линия. Имя линии — имя колонки (AS dau);\n  - строки рисуются в том порядке, в каком их вернул запрос, — если нужен порядок, добавь ORDER BY.\nНаведи мышь на точку — увидишь подпись и значение.\n\"\"\"\n\nimport html\nimport sys\nfrom pathlib import Path\n\nfrom db import connect\n\nCOLORS = [\"#1f6feb\", \"#d1242f\", \"#1a7f37\", \"#9a6700\", \"#8250df\", \"#57606a\"]\nW, H = 960, 380\nLEFT, RIGHT, TOP, BOTTOM = 60, 20, 20, 70\n\n\ndef svg(labels, series):\n    peak = max((v for _, values in series for v in values if v is not None), default=0) or 1\n    n = len(labels)\n    step = (W - LEFT - RIGHT) / max(n - 1, 1)\n    x = lambda i: LEFT + i * step\n    y = lambda v: TOP + (H - TOP - BOTTOM) * (1 - v / peak)\n    out = ['<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 %d %d\" font-family=\"sans-serif\" font-size=\"11\">' % (W, H),\n           '<rect width=\"%d\" height=\"%d\" fill=\"#fff\"/>' % (W, H)]\n    for k in range(5):\n        v = peak * k / 4\n        out.append('<line x1=\"%d\" x2=\"%d\" y1=\"%.1f\" y2=\"%.1f\" stroke=\"#eaeef2\"/>' % (LEFT, W - RIGHT, y(v), y(v)))\n        out.append('<text x=\"%d\" y=\"%.1f\" text-anchor=\"end\" fill=\"#57606a\">%s</text>' % (LEFT - 6, y(v) + 4, \"%g\" % round(v, 2)))\n    every = max(1, n // 15)\n    for i, label in enumerate(labels):\n        if i % every == 0:\n            out.append('<text transform=\"translate(%.1f %d) rotate(-45)\" text-anchor=\"end\" fill=\"#57606a\">%s</text>'\n                       % (x(i), H - BOTTOM + 14, html.escape(str(label))))\n    for k, (name, values) in enumerate(series):\n        color = COLORS[k % len(COLORS)]\n        points = \" \".join(\"%.1f,%.1f\" % (x(i), y(v)) for i, v in enumerate(values) if v is not None)\n        out.append('<polyline fill=\"none\" stroke=\"%s\" stroke-width=\"2\" points=\"%s\"/>' % (color, points))\n        for i, v in enumerate(values):\n            if v is not None:\n                out.append('<circle cx=\"%.1f\" cy=\"%.1f\" r=\"2.5\" fill=\"%s\"><title>%s: %s</title></circle>'\n                           % (x(i), y(v), color, html.escape(str(labels[i])), v))\n        out.append('<text x=\"%d\" y=\"%d\" fill=\"%s\">%s</text>' % (LEFT + 10 + 140 * k, TOP + 12, color, html.escape(name)))\n    out.append(\"</svg>\")\n    return \"\\n\".join(out)\n\n\ndef main(argv):\n    if len(argv) != 3:\n        print(__doc__)\n        return 1\n    query, name = argv[1], argv[2]\n    con = connect()\n    cur = con.execute(query)\n    names = [d[0] for d in cur.description]\n    rows = cur.fetchall()\n    if not rows or len(names) < 2:\n        print(\"Запрос должен вернуть строки и хотя бы две колонки: подпись и число.\")\n        return 1\n    labels = [r[0] for r in rows]\n    series = [(names[k], [r[k] for r in rows]) for k in range(1, len(names))]\n    page = ('<!DOCTYPE html>\\n<html lang=\"ru\"><meta charset=\"utf-8\"><title>%s</title>\\n'\n            '<body style=\"margin:16px;font-family:sans-serif\"><h3>%s</h3>\\n%s\\n<p style=\"color:#57606a\">%s</p></body></html>\\n'\n            % (html.escape(name), html.escape(name), svg(labels, series), html.escape(query)))\n    folder = Path(\"src/charts\")\n    folder.mkdir(parents=True, exist_ok=True)\n    path = folder / (name + \".html\")\n    path.write_text(page, encoding=\"utf-8\")\n    print(\"Готово: %s — открой в браузере\" % path)\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main(sys.argv))\n",
+  "src/db.py": "\"\"\"База для заданий. НЕ МЕНЯЙ этот файл: проверяющий пересчитывает твои числа на такой же базе.\n\nЧто лежит в базе после connect():\n\n  users      — все пользователи: user_id, signup_date (дата регистрации)\n\n  activity   — активность по дням: user_id, date, games, wins, puzzles, lessons\n               Одна строка — один пользователь в один день, когда он заходил на сайт.\n               games — сыграно партий, wins — из них выиграно,\n               puzzles — решено задач, lessons — пройдено уроков.\n               Нет пользователя в activity в какой-то день — значит, в этот день он не заходил.\n\n  act        — то же, что activity, плюс готовые поля:\n               signup_date  — дата регистрации пользователя,\n               signup_month — месяц регистрации (ГГГГ-ММ),\n               day_n        — какой это день с регистрации: 0 — день регистрации, 1 — следующий, …\n               week         — понедельник недели, к которой относится день (ГГГГ-ММ-ДД),\n               month        — месяц этого дня (ГГГГ-ММ)\n\n  newcomers  — новички: по строке на каждого, кто зарегистрировался с 1 июля 2026.\n               user_id, signup_date, signup_month (ГГГГ-ММ),\n               games0, wins0, puzzles0, lessons0 — что он делал в день регистрации (день 0);\n               back_d1    — 1, если заходил на следующий день после регистрации, иначе 0;\n               back_d7    — 1, если заходил ровно на 7-й день;\n               back_w1    — 1, если заходил хотя бы раз в дни с 1-го по 7-й;\n               days_30    — в сколько дней из дней с 1-го по 30-й он заходил;\n               full_week  — 1, если все дни с 1-го по 7-й есть в выгрузке;\n               full_month — 1, если все дни с 1-го по 30-й есть в выгрузке.\n               У новичков последних дней выгрузки неделя или месяц ещё не прошли — их back_w1\n               и days_30 неполные. Чтобы их не учитывать, добавляй в WHERE full_week = 1 или full_month = 1.\n\n  cohorts    — когортный отчёт из data/cohort_report.csv:\n               cohort — дата регистрации; d0, d1, …, d30 — сколько из зарегистрировавшихся\n               в этот день заходили на сайт в день 0, 1, …, 30. Пустая ячейка в CSV —\n               этот день ещё не наступил, в базе там NULL.\n\n  rice       — твоя таблица из src/rice.csv (задание 4):\n               id, name, reach, impact, confidence, effort, principles, comment.\n               В шаблоне уже есть строки H1, H2, H3, H4 без оценок — пока их не заполнишь,\n               в числовых колонках NULL. Дробные числа — через точку: 0.5 (запятая в CSV делит колонки).\n\nКак подключиться из своего скрипта (скрипт в src/, запуск из корня репозитория):\n\n    from db import connect\n    con = connect()\n    print(con.execute(\"SELECT COUNT(*) FROM users\").fetchone())\n\"\"\"\n\nimport csv\nimport sqlite3\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nDATA = HERE.parent / \"data\"\n\nPREPARE = \"\"\"\nCREATE INDEX activity_user ON activity(user_id, date);\n\nCREATE TABLE act AS\nSELECT a.*, u.signup_date, substr(u.signup_date, 1, 7) AS signup_month,\n       CAST(julianday(a.date) - julianday(u.signup_date) AS INTEGER) AS day_n,\n       date(a.date, '-6 days', 'weekday 1') AS week,\n       substr(a.date, 1, 7) AS month\nFROM activity a JOIN users u ON u.user_id = a.user_id\nORDER BY a.date, a.user_id;\n\nCREATE TABLE newcomers AS\nSELECT u.user_id, u.signup_date, substr(u.signup_date, 1, 7) AS signup_month,\n       a.games AS games0, a.wins AS wins0, a.puzzles AS puzzles0, a.lessons AS lessons0,\n       EXISTS (SELECT 1 FROM activity b WHERE b.user_id = u.user_id\n               AND b.date = date(u.signup_date, '+1 day')) AS back_d1,\n       EXISTS (SELECT 1 FROM activity b WHERE b.user_id = u.user_id\n               AND b.date = date(u.signup_date, '+7 days')) AS back_d7,\n       EXISTS (SELECT 1 FROM activity b WHERE b.user_id = u.user_id\n               AND b.date BETWEEN date(u.signup_date, '+1 day') AND date(u.signup_date, '+7 days')) AS back_w1,\n       (SELECT COUNT(*) FROM activity b WHERE b.user_id = u.user_id\n               AND b.date BETWEEN date(u.signup_date, '+1 day') AND date(u.signup_date, '+30 days')) AS days_30,\n       date(u.signup_date, '+7 days') <= (SELECT MAX(date) FROM activity) AS full_week,\n       date(u.signup_date, '+30 days') <= (SELECT MAX(date) FROM activity) AS full_month\nFROM users u\nJOIN activity a ON a.user_id = u.user_id AND a.date = u.signup_date\nWHERE u.signup_date >= (SELECT MIN(date) FROM activity)\nORDER BY u.user_id;\n\"\"\"\n\nRICE_COLUMNS = [\"id\", \"name\", \"reach\", \"impact\", \"confidence\", \"effort\", \"principles\", \"comment\"]\nRICE_NUMBERS = {\"reach\", \"impact\", \"confidence\", \"effort\"}\n\n\ndef read_csv(path):\n    \"\"\"Читает CSV: разделитель — запятая или точка с запятой (так иногда сохраняет Calc).\"\"\"\n    with open(path, encoding=\"utf-8-sig\", newline=\"\") as f:\n        text = f.read()\n    first = text.splitlines()[0] if text else \"\"\n    delimiter = \";\" if first.count(\";\") > first.count(\",\") else \",\"\n    rows = list(csv.reader(text.splitlines(), delimiter=delimiter))\n    return [row for row in rows if any(cell.strip() for cell in row)]\n\n\ndef load_table(con, table, path, columns):\n    \"\"\"Грузит CSV в таблицу. columns — список (имя, тип); пустая ячейка становится NULL.\n    Строки вставляет сам SQLite, числа из текста он делает по типу колонки (INTEGER).\"\"\"\n    con.execute(\"CREATE TABLE %s (%s)\" % (table, \", \".join(\"%s %s\" % c for c in columns)))\n    with open(path, encoding=\"utf-8-sig\", newline=\"\") as f:\n        rows = csv.reader(f)\n        next(rows)\n        con.executemany(\"INSERT INTO %s VALUES (%s)\" % (table, \", \".join(\"?\" * len(columns))), rows)\n    con.execute(\"UPDATE %s SET %s\" % (table, \", \".join(\"%s = NULLIF(%s, '')\" % (c[0], c[0]) for c in columns)))\n\n\ndef load_rice(con):\n    \"\"\"Грузит src/rice.csv: числовые колонки — числами, текст — как есть.\"\"\"\n    con.execute(\"CREATE TABLE rice (%s)\" % \", \".join(RICE_COLUMNS))\n    path = HERE / \"rice.csv\"\n    if not path.exists():\n        return\n    rows = read_csv(path)\n    if not rows:\n        return\n    header = [h.strip().lower() for h in rows[0]]\n    if header[:len(RICE_COLUMNS)] != RICE_COLUMNS:\n        print(\"[!] rice.csv: первая строка должна быть «%s» — таблица rice пустая\\n\" % \",\".join(RICE_COLUMNS))\n        return\n    for line_no, row in enumerate(rows[1:], start=2):\n        if len(row) > len(RICE_COLUMNS):\n            print(\"[!] rice.csv, строка %d: колонок больше, чем в первой строке — строка пропущена. \"\n                  \"Скорее всего, дробное число записано через запятую: пиши 0.5, \"\n                  \"а текст с запятой бери в двойные кавычки\" % line_no)\n            continue\n        row = (row + [\"\"] * len(RICE_COLUMNS))[:len(RICE_COLUMNS)]\n        values = []\n        for name, value in zip(RICE_COLUMNS, row):\n            value = value.strip()\n            if value == \"\":\n                values.append(None)\n            elif name in RICE_NUMBERS:\n                try:\n                    values.append(float(value.replace(\",\", \".\").replace(\"%\", \"\").replace(\" \", \"\").replace(\" \", \"\")))\n                except ValueError:\n                    print(\"[!] rice.csv, строка %d: в колонке %s не число: «%s»\" % (line_no, name, value))\n                    values.append(None)\n            else:\n                values.append(value)\n        con.execute(\"INSERT INTO rice VALUES (%s)\" % \", \".join(\"?\" * len(RICE_COLUMNS)), values)\n\n\ndef connect(path=\":memory:\"):\n    \"\"\"Соединение с базой, где уже лежат все таблицы из описания выше.\"\"\"\n    con = sqlite3.connect(path)\n    load_table(con, \"users\", DATA / \"users.csv\", [(\"user_id\", \"INTEGER PRIMARY KEY\"), (\"signup_date\", \"TEXT\")])\n    load_table(con, \"activity\", DATA / \"activity.csv\",\n               [(\"user_id\", \"INTEGER\"), (\"date\", \"TEXT\"), (\"games\", \"INTEGER\"),\n                (\"wins\", \"INTEGER\"), (\"puzzles\", \"INTEGER\"), (\"lessons\", \"INTEGER\")])\n    load_table(con, \"cohorts\", DATA / \"cohort_report.csv\", [(\"cohort\", \"TEXT\")] + [(\"d%d\" % k, \"INTEGER\") for k in range(31)])\n    con.executescript(PREPARE)\n    load_rice(con)\n    con.commit()\n    return con\n\n\nif __name__ == \"__main__\":\n    con = connect()\n    for table in (\"users\", \"activity\", \"act\", \"newcomers\", \"cohorts\", \"rice\"):\n        n = con.execute(\"SELECT COUNT(*) FROM \" + table).fetchone()[0]\n        print(\"%s: %d строк\" % (table, n))\n",
+  "src/ex01.md": "# Задание 1. Рекорд или проблема\n\nПод каждым пунктом — строка «**Ответ:**» (числа и ответ на контрольный вопрос) и запрос в блоке ```sql. Проверка: `python3 src/run_sql.py src/ex01.md`.\n\n### 1. Период и пользователи\n\nКонтрольный вопрос: почему пользователей больше, чем зарегистрировалось за период, и кого из них ты будешь считать новичком?\n\n**Ответ:**\n\n```sql\n\n```\n\n### 2. DAU по дням\n\nКонтрольный вопрос: что повторяется каждую неделю? Какие из выписанных дней — это повторение, а какие — событие, и как ты их отличил?\n\n**Ответ:**\n\n```sql\n\n```\n\n### 3. WAU по неделям\n\nКонтрольный вопрос: все ли недели в выгрузке полные? Каким запросом ты это проверил и что будет, если сравнить неполную неделю с полной?\n\n**Ответ:**\n\n```sql\n\n```\n\n### 4. MAU по месяцам\n\nКонтрольный вопрос: все ли месяцы полные? Почему MAU месяца не равен сумме DAU за этот месяц?\n\n**Ответ:**\n\n```sql\n\n```\n\n### 5. Средний DAU и липкость\n\nКонтрольный вопрос: как менялась липкость, пока рос MAU, и что это говорит о тех, кто пришёл?\n\n**Ответ:**\n\n```sql\n\n```\n\n### 6. Новички месяца в MAU\n\nКонтрольный вопрос: чья липкость изменилась, а чья осталась прежней?\n\n**Ответ:**\n\n```sql\n\n```\n\n### 7. Кто остался\n\nКонтрольный вопрос: если бы новички августа удерживались так же, как новички июля, сколько из них заходило бы в сентябре? Сколько людей мы недосчитались?\n\n**Ответ:**\n\n```sql\n\n```\n\n## Вывод\n\nЕсть ли проблема? Одно число, которое это показывает. Почему рекордный MAU её не опровергает.\n",
+  "src/ex02.md": "# Задание 2. Когортный отчёт\n\nПроверка: `python3 src/run_sql.py src/ex02.md`. Адрес ячейки записывай так: когорта `2026-07-15`, столбец `d7`.\n\n### 1. Что бросается в глаза\n\nНе меньше четырёх находок в абсолютных числах.\n\nКонтрольный вопрос: что в твоих находках видно прямо в отчёте, а что — твоя догадка о причине?\n\n| № | Где: когорта и столбец | Что видно | Как это можно объяснить | Как проверить |\n|---|---|---|---|---|\n| 1 | | | | |\n| 2 | | | | |\n| 3 | | | | |\n| 4 | | | | |\n\n### 2. Удержание в процентах\n\nКонтрольный вопрос: какая когорта лучшая в штуках и какая — в процентах? Почему картина поменялась?\n\n**Ответ:**\n\n```sql\n\n```\n\n### 3. Периоды\n\n| Период | Когорт | Новичков | Удержание дня 1 | Удержание дня 7 | Удержание дня 30 |\n|---|---|---|---|---|---|\n| | | | | | |\n\nКонтрольный вопрос: почему границы проходят именно там? Удержание периода можно посчитать от сумм или как среднее процентов когорт — какой способ ты выбрал и насколько отличаются числа? По скольким когортам посчитано удержание дня 7 и дня 30?\n\n**Ответ:**\n\n```sql\n\n```\n\n### 4. Самая странная находка\n\nКакая календарная дата за ней стоит? Подтверди другим источником — запросом не к таблице `cohorts`.\n\nКонтрольный вопрос: это случилось только с новичками или со всеми? Какие числа удержания из-за этого нельзя брать как есть?\n\n**Ответ:**\n\n```sql\n\n```\n\n## Вывод\n\nКакие новички уходят и когда? Отличаются ли они от остальных новичков? С числами.\n",
+  "src/ex03.md": "# Задание 3. Почему уходят\n\nПроверка: `python3 src/run_sql.py src/ex03.md`.\n\n## Путь новичка\n\nКак проходил: живой сайт (без аккаунта или с аккаунтом), скриншоты из `materials/screens/` или описание механик из `materials/lichess_rus.md`. Шаги, записанные по описанию, пометь в таблице.\n\nКонтрольный вопрос: на каком шаге новичку проще всего уйти и что ему в этот момент предлагает сайт?\n\n| Шаг | Что видит новичок | Что может сделать | Где может уйти |\n|---|---|---|---|\n| 1. | | | |\n| 2. | | | |\n| 3. | | | |\n| 4. | | | |\n| 5. | | | |\n| 6. | | | |\n\n## Сигналы\n\nКонтрольный вопрос: какой сигнал самый громкий, а какой — самый надёжный? Есть ли среди сигналов такой, который опасно брать в работу, и почему?\n\n| Сигнал | К какой гипотезе — или «не про удержание» | Верю или нет — и почему |\n|---|---|---|\n| | | |\n\n## Гипотезы\n\nКонтрольный вопрос: какой результат запроса опроверг бы гипотезу? Для гипотезы с самым сильным вердиктом — какое другое объяснение даёт тот же результат?\n\n### H1. После поражения — тупик\n\nШаг пути:\n\nЕсли гипотеза верна, в данных будет видно:\n\nВердикт:\n\n**Ответ:**\n\n```sql\n\n```\n\n### H2. Быстрая игра слишком быстрая\n\nШаг пути:\n\nЕсли гипотеза верна, в данных будет видно:\n\nВердикт:\n\n**Ответ:**\n\n```sql\n\n```\n\n### H3. Обучение спрятано\n\nШаг пути:\n\nЕсли гипотеза верна, в данных будет видно:\n\nВердикт:\n\n**Ответ:**\n\n```sql\n\n```\n\n### H4. Первый рейтинг слишком высокий\n\nШаг пути:\n\nЕсли гипотеза верна, в данных будет видно:\n\nВердикт:\n\n**Ответ:**\n\n```sql\n\n```\n\n### H5. Своя гипотеза: название (если есть)\n\nШаг пути:\n\nЕсли гипотеза верна, в данных будет видно:\n\nВердикт:\n\n**Ответ:**\n\n```sql\n\n```\n\n### Проверка на честность\n\nГипотеза, которая выглядит сильнее всех, — проверка внутри одного периода из задания 2.\n\nКонтрольный вопрос: эффект остался, изменился или пропал? Почему это важно?\n\n**Ответ:**\n\n```sql\n\n```\n\n## Вывод\n\nКакие гипотезы идут в задание 4 и с каким вердиктом.\n",
+  "src/ex04.md": "# Задание 4. Что делать первым\n\nПроверка: `python3 src/run_sql.py src/ex04.md`. Таблица оценок — в `src/rice.csv`.\n\n### 1. За какой месяц считаем охват\n\nКакой месяц берёшь и почему:\n\nКонтрольный вопрос: почему именно этот месяц и как изменится охват, если взять другой? Кого ты считаешь затронутым: всех, кто увидит изменение, или только тех, у кого есть проблема?\n\n**Ответ:**\n\n```sql\n\n```\n\n### 2. Охват H1\n\n**Ответ:**\n\n```sql\n\n```\n\n### 3. Охват H2\n\n**Ответ:**\n\n```sql\n\n```\n\n### 4. Охват H3\n\n**Ответ:**\n\n```sql\n\n```\n\n### 5. Охват H4\n\n**Ответ:**\n\n```sql\n\n```\n\n### 6. Охват H5 (если есть)\n\n**Ответ:**\n\n```sql\n\n```\n\n### 7. Таблица RICE\n\nКонтрольный вопрос к таблице: как вердикт из задания 3 превратился в уверенность? На чём держится оценка влияния — на числах или на ощущении?\n\nКонтрольный вопрос к оценке: совпал ли лидер с тем, кого ты ждал до подсчёта? Если нет — что тебя удивило?\n\n**Ответ:**\n\n```sql\nSELECT id, name, reach, impact, confidence, effort, principles,\n       ROUND(reach * impact * confidence / 100.0 / effort) AS rice\nFROM rice\nORDER BY rice DESC;\n```\n\n### 8. Из чего сложились трудозатраты\n\nКонтрольный вопрос: укладывается ли каждое решение в лимиты квартала? Что станет с оценкой, если решить ту же гипотезу дешевле или дороже?\n\n| id | Решение, которое оценивал | Роли и человеко-дни | Итого |\n|---|---|---|---|\n| H1 | | | |\n| H2 | | | |\n| H3 | | | |\n| H4 | | | |\n| H5 | | | |\n\n### 9. Насколько устойчив лидер\n\nКакое одно число в таблице достаточно поменять, чтобы лидер сменился, и на сколько?\n\nКонтрольный вопрос: насколько ты уверен в этом числе и чем его можно проверить?\n\n## Выбор\n\nКакую гипотезу берёшь в задание 5 и почему.\n",
+  "src/ex05.md": "# Задание 5. Решение\n\nГипотеза: \n\nКаркас: `src/wireframe.html`, шаблон: \n\nПроверка: `python3 src/run_sql.py src/ex05.md`, каркас — в браузере.\n\n## 1. Что меняем\n\nОдно изменение и экран. Что означает каждая пометка каркаса.\n\n## 2. Для кого\n\nКто увидит изменение, как сайт это определит, сколько человек в месяц.\n\n## 3. Чем платим\n\n| Роль | Человеко-дни | Ставка | Сумма |\n|---|---|---|---|\n| | | | |\n\nИтого: \n\nЛимиты — деньги, дни разработки, срок: \n\nЧто ещё забирает решение: \n\n## 4. Что измерим\n\nГлавная метрика — определение через поля таблицы `newcomers`:\n\n### Метрика сейчас\n\n**Ответ:**\n\n```sql\n\n```\n\nЦель, срок и с кем сравниваем:\n\nОграничитель — что не должно ухудшиться:\n\n### Ограничитель сейчас\n\n**Ответ:**\n\n```sql\n\n```\n\n## 5. Что докажет, что мы ошиблись\n\nУсловие с числом и сроком. Что делаем, если оно выполнилось.\n\n## 6. Принципы Lichess\n\nКакой принцип решение задевает сильнее всего и почему не нарушает. Как от изменения отказаться.\n\n## 7. Что может пойти не так\n\nОдин главный риск и что с ним делаем.\n",
+  "src/ex07.md": "# Задание 7. Бонус: прототип\n\nКак открыть: \n\nЭкран Lichess, с которым сравниваю: `src/prototype/lichess.png`, источник: \n\nСкриншот прототипа: `src/prototype/prototype.png`\n\n## Как собирал\n\nИнструмент и два-три главных запроса к ИИ — дословно.\n\n## Что ИИ сделал не так\n\n1. \n2. \n3. \n\n## Чем лучше экрана Lichess\n\nКаждый пункт виден на экране прототипа и связан с гипотезой или метрикой из Задания 5.\n\n1. \n2. \n3. \n\n## Что оставил как у Lichess — и почему\n",
+  "src/rice.csv": "id,name,reach,impact,confidence,effort,principles,comment\nH1,После поражения — тупик,,,,,,\nH2,Быстрая игра слишком быстрая,,,,,,\nH3,Обучение спрятано,,,,,,\nH4,Первый рейтинг врёт,,,,,,\n",
+  "src/run_sql.py": "\"\"\"Прогон SQL-запросов из твоих .md-файлов — для тебя и для проверяющего.\n\nНЕ МЕНЯЙ этот файл.\n\nЗапуск из корня репозитория:\n\n    python3 src/run_sql.py src/ex01.md\n        # все блоки ```sql из файла, по порядку, с результатами\n\n    python3 src/run_sql.py src/ex01.md \"Липкость\"\n        # только блоки под заголовком, где есть этот текст\n\n    python3 src/run_sql.py -e \"SELECT COUNT(*) FROM newcomers\"\n        # один свой запрос, без файла\n\n    python3 src/run_sql.py src/ex03.md src/ex04.md\n        # несколько файлов: все, кроме последнего, выполняются молча (создают VIEW),\n        # результаты печатаются только для последнего\n\nКак это работает:\n  - база собирается скриптом src/db.py из файлов в data/ и твоего src/rice.csv;\n  - блоки ```sql выполняются сверху вниз в ОДНОЙ базе: представление (VIEW) или таблица,\n    созданные в раннем блоке или файле, видны во всех следующих;\n  - рядом с результатом печатаются заголовок вопроса и твоя строка «**Ответ:**»,\n    чтобы сразу было видно, совпадает ли число.\n\"\"\"\n\nimport sqlite3\nimport sys\n\nfrom db import connect\n\nMAX_ROWS = 30\nLINE = \"=\" * 70\nTHIN = \"-\" * 70\n\n\ndef is_blank(sql):\n    \"\"\"True, если в тексте только пустые строки и комментарии --.\"\"\"\n    return all(not line.strip() or line.strip().startswith(\"--\") for line in sql.splitlines())\n\n\ndef split_statements(sql):\n    \"\"\"Делит блок на запросы по ';' — точка с запятой внутри кавычек запрос не режет.\"\"\"\n    statements, buf = [], \"\"\n    for ch in sql:\n        buf += ch\n        if ch == \";\" and sqlite3.complete_statement(buf):\n            if not is_blank(buf):\n                statements.append(buf.strip())\n            buf = \"\"\n    if not is_blank(buf):\n        statements.append(buf.strip())\n    return statements\n\n\ndef run_statement(con, stmt):\n    try:\n        cur = con.execute(stmt)\n    except sqlite3.Error as error:\n        print(\"    ОШИБКА: %s\" % error)\n        return\n    if cur.description is None:\n        print(\"    ok\")\n        return\n    rows = cur.fetchall()\n    for row in rows[:MAX_ROWS]:\n        print(\"   \", row)\n    if len(rows) > MAX_ROWS:\n        print(\"    … ещё %d строк\" % (len(rows) - MAX_ROWS))\n    if not rows:\n        print(\"    (пусто)\")\n\n\ndef sql_blocks(path):\n    \"\"\"Список (заголовок, строка «Ответ», текст sql) в порядке файла.\"\"\"\n    heading, answer = \"\", \"\"\n    inside, buf, found = False, [], []\n    with open(path, encoding=\"utf-8\") as f:\n        for line in f:\n            text = line.strip()\n            if inside:\n                if text.startswith(\"```\"):\n                    found.append((heading, answer, \"\".join(buf)))\n                    inside, buf = False, []\n                else:\n                    buf.append(line)\n            elif text.lower().startswith(\"```sql\"):\n                inside = True\n            elif text.startswith(\"#\"):\n                heading, answer = text.lstrip(\"#\").strip(), \"\"\n            elif text.startswith(\"**Ответ:**\"):\n                answer = text\n    if inside:\n        print(\"[!] %s: блок ```sql не закрыт — выполняю его до конца файла\\n\" % heading)\n        found.append((heading, answer, \"\".join(buf)))\n    return found\n\n\ndef run_silently(con, heading, sql):\n    for stmt in split_statements(sql):\n        try:\n            con.execute(stmt).fetchall()\n        except sqlite3.Error as error:\n            print(\"[!] %s: %s\" % (heading, error))\n\n\ndef run_loud(con, blocks, only):\n    \"\"\"Выполняет блоки и печатает результаты — только под подходящими заголовками, если задан фильтр.\"\"\"\n    shown = None\n    for heading, answer, sql in blocks:\n        if is_blank(sql):\n            if only and only in heading.lower():\n                print(\"%s: блок ```sql пустой\" % heading)\n            continue\n        if only and only not in heading.lower():\n            run_silently(con, heading, sql)  # не показываем, но выполняем: блок может создавать VIEW\n            continue\n        if heading != shown:\n            print(LINE)\n            print(heading)\n            if answer:\n                print(answer)\n            shown = heading\n        for stmt in split_statements(sql):\n            print(THIN)\n            print(\"   \", stmt.replace(\"\\n\", \"\\n    \"))\n            print(\"  →\")\n            run_statement(con, stmt)\n\n\ndef main(argv):\n    args = argv[1:]\n    query = None\n    if \"-e\" in args:\n        k = args.index(\"-e\")\n        if k + 1 >= len(args):\n            print(__doc__)\n            return 1\n        query = args[k + 1]\n        args = args[:k] + args[k + 2:]\n    files = [a for a in args if a.lower().endswith(\".md\")]\n    rest = [a for a in args if not a.lower().endswith(\".md\")]\n    if len(rest) > 1 or (query is None and not files):\n        print(__doc__)\n        return 1\n    only = rest[0].lower() if rest else None\n\n    con = connect()\n\n    if query is not None:\n        for path in files:\n            for heading, _, sql in sql_blocks(path):\n                run_silently(con, heading, sql)\n        for stmt in split_statements(query):\n            run_statement(con, stmt)\n        return 0\n\n    for path in files[:-1]:\n        for heading, _, sql in sql_blocks(path):\n            run_silently(con, heading, sql)\n    blocks = sql_blocks(files[-1])\n    if not blocks:\n        print(\"В файле нет блоков ```sql\")\n        return 1\n    if all(is_blank(sql) for _, _, sql in blocks):\n        print(\"Все блоки ```sql пока пустые — впиши запросы.\")\n        return 0\n    if only and not any(only in h.lower() for h, _, _ in blocks):\n        print(\"Нет заголовка, в котором есть «%s»\" % rest[0])\n        return 1\n    run_loud(con, blocks, only)\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main(sys.argv))\n"
+ },
+ "solution": {
+  "src/ex01.md": "# Задание 1. Рекорд или проблема\n\nПод каждым пунктом — строка «**Ответ:**» (числа и ответ на контрольный вопрос) и запрос в блоке ```sql. Проверка: `python3 src/run_sql.py src/ex01.md`.\n\n### 1. Период и пользователи\n\nКонтрольный вопрос: почему пользователей больше, чем зарегистрировалось за период, и кого из них ты будешь считать новичком?\n\n**Ответ:** Выгрузка — с 1 июля по 28 сентября 2026, 90 дней. Пользователей 8115, а зарегистрировались за период 6015: остальные 2100 пришли раньше, с 1 января, и в период просто заходили. Новичок — тот, кто зарегистрировался с 1 июля: его первый день есть в выгрузке.\n\n```sql\nSELECT MIN(date), MAX(date), COUNT(DISTINCT date) FROM activity;\nSELECT COUNT(*), MIN(signup_date), MAX(signup_date) FROM users;\nSELECT COUNT(*) FROM users WHERE signup_date >= '2026-07-01';\n```\n\n### 2. DAU по дням\n\nКонтрольный вопрос: что повторяется каждую неделю? Какие из выписанных дней — это повторение, а какие — событие, и как ты их отличил?\n\n**Ответ:** Больше всего — 15 августа (1406), 16 августа (1333) и 14 августа (1116), меньше всего — 9 сентября (243). Каждую неделю повторяется подъём в субботу и воскресенье. Все три верхних дня — событие: график в эти дни выше любых выходных, и рядом подряд идут пятница, суббота и воскресенье. 9 сентября — среда, тоже событие: в соседние среды заходят около 720 человек.\n\n```sql\nSELECT date, COUNT(DISTINCT user_id) AS dau FROM act GROUP BY date ORDER BY dau DESC LIMIT 3;\nSELECT date, COUNT(DISTINCT user_id) AS dau FROM act GROUP BY date ORDER BY dau LIMIT 1;\n```\n\n### 3. WAU по неделям\n\nКонтрольный вопрос: все ли недели в выгрузке полные? Каким запросом ты это проверил и что будет, если сравнить неполную неделю с полной?\n\n**Ответ:** WAU от 1491 до 3494. Неполные недели — первая (29 июня, в выгрузке 5 дней) и последняя (28 сентября, 1 день): это видно по COUNT(DISTINCT date). Неполная неделя всегда меньше: сравнивать её с полной — значит увидеть падение, которого не было.\n\n```sql\nSELECT week, COUNT(DISTINCT user_id), COUNT(DISTINCT date) FROM act GROUP BY week;\n```\n\n### 4. MAU по месяцам\n\nКонтрольный вопрос: все ли месяцы полные? Почему MAU месяца не равен сумме DAU за этот месяц?\n\n**Ответ:** MAU: июль 3174, август 5335 (рекорд), сентябрь 4055. Сентябрь неполный: 28 дней из 30. MAU не равен сумме DAU (в июле 18758): человек, который заходил 10 дней, в сумме DAU посчитан 10 раз, а в MAU — один.\n\n```sql\nSELECT month, COUNT(DISTINCT user_id), COUNT(DISTINCT date), COUNT(*) FROM act GROUP BY month;\n```\n\n### 5. Средний DAU и липкость\n\nКонтрольный вопрос: как менялась липкость, пока рос MAU, и что это говорит о тех, кто пришёл?\n\n**Ответ:** Средний DAU 605, 802 и 787, липкость 0,191, 0,150 и 0,194. MAU вырос в августе, а липкость упала: пришло много людей, которые заглянули один-два раза.\n\n```sql\nSELECT month, ROUND(COUNT(*) * 1.0 / COUNT(DISTINCT date), 1), COUNT(DISTINCT user_id), ROUND(COUNT(*) * 1.0 / COUNT(DISTINCT date) / COUNT(DISTINCT user_id), 3) FROM act GROUP BY month;\n```\n\n### 6. Новички месяца в MAU\n\nКонтрольный вопрос: чья липкость изменилась, а чья осталась прежней?\n\n**Ответ:** Новички месяца: 1347, 3077 и 1591 человек, липкость 0,109, 0,080 и 0,102. Остальные: 1827, 2258 и 2464, липкость 0,251, 0,246 и 0,254. У остальных липкость не изменилась, упала у новичков августа.\n\n```sql\nSELECT month, signup_month = month, COUNT(DISTINCT user_id), ROUND(COUNT(*) * 1.0 / COUNT(DISTINCT date) / COUNT(DISTINCT user_id), 3) FROM act GROUP BY month, signup_month = month;\n```\n\n### 7. Кто остался\n\nКонтрольный вопрос: если бы новички августа удерживались так же, как новички июля, сколько из них заходило бы в сентябре? Сколько людей мы недосчитались?\n\n**Ответ:** Из 1347 новичков июля в августе заходили 396 (29%). Из 3077 новичков августа в сентябре — 465 (15%). Если бы августовские удерживались как июльские, в сентябре их было бы около 905: недосчитались примерно 440 человек.\n\n```sql\nSELECT signup_month, COUNT(*) FROM newcomers GROUP BY signup_month;\nSELECT signup_month, month, COUNT(DISTINCT user_id) FROM act WHERE signup_month >= '2026-07' GROUP BY signup_month, month;\n```\n\n## Вывод\n\nПроблема есть: из новичков августа в сентябре заходили 15%, из новичков июля в августе — 29%. Рекордный MAU августа сделала волна новичков, которые зашли и не вернулись: их липкость 0,080 против 0,246 у остальных.\n",
+  "src/ex02.md": "# Задание 2. Когортный отчёт\n\nПроверка: `python3 src/run_sql.py src/ex02.md`. Адрес ячейки записывай так: когорта `2026-07-15`, столбец `d7`.\n\n### 1. Что бросается в глаза\n\nНе меньше четырёх находок в абсолютных числах.\n\nКонтрольный вопрос: что в твоих находках видно прямо в отчёте, а что — твоя догадка о причине?\n\n| № | Где: когорта и столбец | Что видно | Как это можно объяснить | Как проверить |\n|---|---|---|---|---|\n| 1 | когорты 2026-08-14 — 2026-08-19, столбец d0 | от 105 до 556 человек вместо обычных 40–50 | волна регистраций: реклама или турнир | регистрации по дням в users |\n| 2 | диагональ 2026-09-08 d1, 2026-09-07 d2, 2026-09-06 d3 … | ячейки на одну календарную дату провалены | 9 сентября не работал сайт | DAU 9 сентября у всех, не только у новичков |\n| 3 | когорты с 2026-08-30 до конца, правые столбцы | пустые ячейки, внизу их больше | выгрузка кончилась 28 сентября, эти дни не наступили | MAX(date) в activity |\n| 4 | когорты волны, столбцы d1–d30 | в штуках сверху, а в процентах удержание 3–5% на 7-й день | новички волны слабее и меньше заинтересованы | удержание в процентах, доля побед в первый день |\n\n### 2. Удержание в процентах\n\nКонтрольный вопрос: какая когорта лучшая в штуках и какая — в процентах? Почему картина поменялась?\n\n**Ответ:** Лучшая когорта в штуках — 2026-08-15: на 7-й день 27 человек из 556. В процентах — 2026-08-08: 33,3% (15 из 45). Когорты волны 14–19 августа в штуках сверху, а в процентах внизу: 3–5% на 7-й день. Большая когорта удерживает больше людей, но меньшую долю.\n\n```sql\nSELECT cohort, d0, ROUND(d1 * 100.0 / d0, 1), ROUND(d7 * 100.0 / d0, 1), ROUND(d30 * 100.0 / d0, 1) FROM cohorts;\nSELECT cohort, d0, d7 FROM cohorts ORDER BY d7 DESC LIMIT 3;\nSELECT cohort, d0, ROUND(d7 * 100.0 / d0, 1) FROM cohorts WHERE d7 IS NOT NULL ORDER BY d7 * 1.0 / d0 DESC LIMIT 3;\n```\n\n### 3. Периоды\n\n| Период | Когорт | Новичков | Удержание дня 1 | Удержание дня 7 | Удержание дня 30 |\n|---|---|---|---|---|---|\n| | | | | | |\n\nКонтрольный вопрос: почему границы проходят именно там? Удержание периода можно посчитать от сумм или как среднее процентов когорт — какой способ ты выбрал и насколько отличаются числа? По скольким когортам посчитано удержание дня 7 и дня 30?\n\n**Ответ:** До волны (1 июля — 13 августа): 44 когорты, 1942 новичка, удержание дня 1 — 35,6%, дня 7 — 17,8%, дня 30 — 4,6%. Волна (14–19 августа): 6 когорт, 1934 новичка, 21,1%, 4,9% и 1,6%. После волны (20 августа — 28 сентября): 40 когорт, 2139 новичков, день 1 — 34,1% по 39 когортам, день 7 — 13,8% по 33, день 30 — 3,9% по 10. Границы — по размеру когорт в столбце d0. Считаю от сумм: каждый новичок весит одинаково; среднее процентов на день 7 даёт 17,6%, 5,5% и 15,4%.\n\n```sql\nSELECT MIN(cohort), MAX(cohort), COUNT(*), SUM(d0) FROM cohorts GROUP BY cohort >= '2026-08-14', cohort >= '2026-08-20';\nSELECT MIN(cohort), COUNT(*), ROUND(SUM(d1) * 100.0 / SUM(d0), 1) FROM cohorts WHERE d1 IS NOT NULL GROUP BY cohort >= '2026-08-14', cohort >= '2026-08-20';\nSELECT MIN(cohort), COUNT(*), ROUND(SUM(d7) * 100.0 / SUM(d0), 1), ROUND(AVG(d7 * 100.0 / d0), 1) FROM cohorts WHERE d7 IS NOT NULL GROUP BY cohort >= '2026-08-14', cohort >= '2026-08-20';\nSELECT MIN(cohort), COUNT(*), ROUND(SUM(d30) * 100.0 / SUM(d0), 1) FROM cohorts WHERE d30 IS NOT NULL GROUP BY cohort >= '2026-08-14', cohort >= '2026-08-20';\n```\n\n### 4. Самая странная находка\n\nКакая календарная дата за ней стоит? Подтверди другим источником — запросом не к таблице `cohorts`.\n\nКонтрольный вопрос: это случилось только с новичками или со всеми? Какие числа удержания из-за этого нельзя брать как есть?\n\n**Ответ:** 9 сентября: в соседние будни заходят 720–740 человек, 9-го — 243. Старые пользователи (зарегистрированы до июля) — 125 вместо 450. Значит, это случилось со всеми: сбой сайта. Ячейки, которые выпадают на 9 сентября (2026-09-08 d1, 2026-09-07 d2, 2026-09-06 d3 и дальше по диагонали), нельзя брать как есть.\n\n```sql\nSELECT date, COUNT(*) FROM activity WHERE date BETWEEN '2026-09-06' AND '2026-09-12' GROUP BY date;\nSELECT date, COUNT(*) FROM act WHERE signup_date < '2026-07-01' AND date BETWEEN '2026-09-06' AND '2026-09-12' GROUP BY date;\n```\n\n## Вывод\n\nСильнее всего уходят новички волны 14–19 августа: на следующий день вернулся 21% против 35% до волны, на 7-й день — 5% против 18%. Уходят в первые дни: к 7-му дню удержание обычных когорт падает вдвое. Новички волны отличаются: проигравших все партии в первый день среди них больше.\n",
+  "src/ex03.md": "# Задание 3. Почему уходят\n\nПроверка: `python3 src/run_sql.py src/ex03.md`.\n\n## Путь новичка\n\nКак проходил: живой сайт (без аккаунта или с аккаунтом), скриншоты из `materials/screens/` или описание механик из `materials/lichess_rus.md`. Шаги, записанные по описанию, пометь в таблице.\n\nКонтрольный вопрос: на каком шаге новичку проще всего уйти и что ему в этот момент предлагает сайт?\n\n| Шаг | Что видит новичок | Что может сделать | Где может уйти |\n|---|---|---|---|\n| 1. | главная: сетка контролей времени, шапка с разделами | выбрать плитку, «Играть с компьютером» | не понимает, что значат 3+0 и 10+5 |\n| 2. | поиск соперника, рейтинг 1500? | ждать, отменить | соперник находится быстро — уйти негде |\n| 3. | первая партия: часы идут | ходить, сдаться | проиграл по времени и не понял почему |\n| 4. | экран после партии: «Реванш», «Новый соперник», мелкий «Анализ» | играть дальше | проиграл — и ничего не объясняют |\n| 5. | вторая и третья партии с теми же кнопками | играть дальше | третье поражение подряд — закрывает вкладку |\n| 6. | обучение — только пункт меню в шапке | найти уроки и задачи | до уроков не доходит |\n\n## Сигналы\n\nКонтрольный вопрос: какой сигнал самый громкий, а какой — самый надёжный? Есть ли среди сигналов такой, который опасно брать в работу, и почему?\n\n| Сигнал | К какой гипотезе — или «не про удержание» | Верю или нет — и почему |\n|---|---|---|\n| Письма «проиграл всё и ушёл» | H1 | верю: в данных это видно |\n| Опрос ушедших: «нет времени» | не про удержание | не верю как причине: ответили единицы |\n| Идея «серия дней и уведомления» | не про удержание новичков | опасно: тёмный паттерн, против принципов |\n\n## Гипотезы\n\nКонтрольный вопрос: какой результат запроса опроверг бы гипотезу? Для гипотезы с самым сильным вердиктом — какое другое объяснение даёт тот же результат?\n\n### H1. После поражения — тупик\n\nШаг пути: экран после партии (шаг 4)\n\nЕсли гипотеза верна, в данных будет видно: кто проиграл все партии в первый день, возвращаются заметно реже остальных\n\nВердикт: подтверждается\n\n**Ответ:** Проиграли все партии в первый день 1835 новичков: вернулись за неделю 38,4%. Остальные 3877 — 67,3%.\n\n```sql\nSELECT wins0 = 0, COUNT(*), ROUND(AVG(back_w1) * 100, 1) FROM newcomers WHERE full_week = 1 GROUP BY wins0 = 0;\n```\n\n### H2. Быстрая игра слишком быстрая\n\nШаг пути: главная, выбор контроля времени (шаг 1) и первая партия (шаг 3)\n\nЕсли гипотеза верна, в данных будет видно: проигравшие по времени в первый день возвращаются реже\n\nВердикт: не проверить этими данными: нет контроля времени и причины поражения\n\n**Ответ:** Чем больше партий в первый день, тем чаще возвращаются: 44,1% после одной партии, 79,2% после пяти. Но контроля времени и причины поражения в данных нет.\n\n```sql\nSELECT games0, COUNT(*), ROUND(AVG(back_w1) * 100, 1) FROM newcomers WHERE full_week = 1 GROUP BY games0;\n```\n\n### H3. Обучение спрятано\n\nШаг пути: обучение в шапке (шаг 6)\n\nЕсли гипотеза верна, в данных будет видно: уроки и задачи в первый день находят немногие, а нашедшие возвращаются чаще\n\nВердикт: не опровергнута, но есть другое объяснение: находят те, кто и так заинтересован\n\n**Ответ:** В первый день уроки открыли 7,4% новичков, задачи — 16,1%. Кто нашёл хоть что-то (1256), вернулись 70,1%, кто нет (4456) — 54,6%.\n\n```sql\nSELECT ROUND(AVG(lessons0 > 0) * 100, 1), ROUND(AVG(puzzles0 > 0) * 100, 1) FROM newcomers;\nSELECT lessons0 + puzzles0 > 0, COUNT(*), ROUND(AVG(back_w1) * 100, 1) FROM newcomers WHERE full_week = 1 GROUP BY lessons0 + puzzles0 > 0;\n```\n\n### H4. Первый рейтинг слишком высокий\n\nШаг пути: поиск соперника (шаг 2)\n\nЕсли гипотеза верна, в данных будет видно: новички в первый день выигрывают намного реже половины\n\nВердикт: не проверить этими данными: нет рейтинга соперников\n\n**Ответ:** Доля побед в первый день: июль 45,8%, август 41,8%, сентябрь 44,6%. Новички проигрывают чуть чаще, чем выигрывают, но рейтинга соперников в данных нет.\n\n```sql\nSELECT signup_month, ROUND(SUM(wins0) * 100.0 / SUM(games0), 1), COUNT(*) FROM newcomers GROUP BY signup_month;\n```\n\n### H5. Своя гипотеза: название (если есть)\n\nШаг пути:\n\nЕсли гипотеза верна, в данных будет видно:\n\nВердикт:\n\n**Ответ:**\n\n```sql\n\n```\n\n### Проверка на честность\n\nГипотеза, которая выглядит сильнее всех, — проверка внутри одного периода из задания 2.\n\nКонтрольный вопрос: эффект остался, изменился или пропал? Почему это важно?\n\n**Ответ:** Беру H1 и период до волны (когорты до 13 августа): проиграли всё — вернулись 60,8%, остальные — 76,7%. Эффект остался, но стал меньше: 16 п. п. вместо 29. Часть разницы давала волна: её новички и проигрывают чаще, и возвращаются реже. Без этой проверки влияние H1 было бы завышено почти вдвое.\n\n```sql\nSELECT wins0 = 0, COUNT(*), ROUND(AVG(back_w1) * 100, 1) FROM newcomers WHERE full_week = 1 AND signup_date < '2026-08-14' GROUP BY wins0 = 0;\n```\n\n## Вывод\n\nВ задание 4 идут: H1 — подтверждается (внутри периода разница 16 п. п.); H3 — не опровергнута, но есть другое объяснение: учиться находят те, кто и так заинтересован; H2 и H4 — не проверить этими данными. Опровергнутых нет.\n",
+  "src/ex04.md": "# Задание 4. Что делать первым\n\nПроверка: `python3 src/run_sql.py src/ex04.md`. Таблица оценок — в `src/rice.csv`.\n\n### 1. За какой месяц считаем охват\n\nКакой месяц берёшь и почему: июль — полный и без волны.\n\nКонтрольный вопрос: почему именно этот месяц и как изменится охват, если взять другой? Кого ты считаешь затронутым: всех, кто увидит изменение, или только тех, у кого есть проблема?\n\n**Ответ:** Беру июль: месяц полный и без волны. Август раздут волной (3077 новичков, проигравших всё — 36,5%), в сентябре 28 дней и маленькая волна. С августом охват любой гипотезы вырос бы больше чем вдвое. Затронутым считаю того, кто увидит изменение.\n\n```sql\nSELECT signup_month, COUNT(*), ROUND(AVG(wins0 = 0) * 100, 1), ROUND(AVG(lessons0 + puzzles0 = 0) * 100, 1) FROM newcomers GROUP BY signup_month;\n```\n\n### 2. Охват H1\n\n**Ответ:** 1134: новички июля, которые проиграли в первый день хотя бы одну партию, — они увидят экран после поражения.\n\n```sql\nSELECT COUNT(*) FROM newcomers WHERE signup_month = '2026-07' AND games0 > wins0;\n```\n\n### 3. Охват H2\n\n**Ответ:** 1347: все новички июля — быструю игру видит каждый.\n\n```sql\nSELECT COUNT(*) FROM newcomers WHERE signup_month = '2026-07';\n```\n\n### 4. Охват H3\n\n**Ответ:** 936: новички июля, которые в первый день не открыли ни урока, ни задачи.\n\n```sql\nSELECT COUNT(*) FROM newcomers WHERE signup_month = '2026-07' AND lessons0 + puzzles0 = 0;\n```\n\n### 5. Охват H4\n\n**Ответ:** 1347: все новички июля — рейтинг 1500 получает каждый.\n\n```sql\nSELECT COUNT(*) FROM newcomers WHERE signup_month = '2026-07';\n```\n\n### 6. Охват H5 (если есть)\n\n**Ответ:**\n\n```sql\n\n```\n\n### 7. Таблица RICE\n\nКонтрольный вопрос к таблице: как вердикт из задания 3 превратился в уверенность? На чём держится оценка влияния — на числах или на ощущении?\n\nКонтрольный вопрос к оценке: совпал ли лидер с тем, кого ты ждал до подсчёта? Если нет — что тебя удивило?\n\n**Ответ:** Лидер — H1 (82), дальше H2 (45), H3 (34), H4 (23). Уверенность — из вердикта задания 3: 80, где данные поддерживают, но есть другое объяснение, 50 — где проверить нечем. Влияние — по разнице возвратов внутри периода до волны. Ждала в лидерах H3: удивило, что после проверки на честность от его разницы почти ничего не осталось.\n\n```sql\nSELECT id, name, reach, impact, confidence, effort, principles,\n       ROUND(reach * impact * confidence / 100.0 / effort) AS rice\nFROM rice\nORDER BY rice DESC;\n```\n\n### 8. Из чего сложились трудозатраты\n\nКонтрольный вопрос: укладывается ли каждое решение в лимиты квартала? Что станет с оценкой, если решить ту же гипотезу дешевле или дороже?\n\n| id | Решение, которое оценивал | Роли и человеко-дни | Итого |\n|---|---|---|---|\n| H1 | блок «разбор одного хода» на экране после поражения | дизайн 2, фронтенд 3; эксперимент: фронтенд 1, бэкенд 2, аналитик 3 | 11 |\n| H2 | подпись к плиткам: «3+0 — 3 минуты на партию» и спокойный режим первым | дизайн 0,5, фронтенд 1; эксперимент 6 | 7,5 |\n| H3 | блок «научиться играть» на главной для новичка | дизайн 2, фронтенд 3; эксперимент 6 | 11 |\n| H4 | первый рейтинг ниже для новичков | дизайн 1, фронтенд 2, бэкенд 20; эксперимент 6 | 29 — не влезает в 20 дней разработки |\n| H5 | — | — | — |\n\n### 9. Насколько устойчив лидер\n\nКакое одно число в таблице достаточно поменять, чтобы лидер сменился, и на сколько? Влияние H2 с 0,5 на 1: H2 станет 90 и обгонит H1 (82). Или охват H1 считать только по проигравшим все партии (321 вместо 1134): H1 станет 23. Меньше всего уверена во влиянии H2 — проверить можно экспериментом с подписями.\n\nКонтрольный вопрос: насколько ты уверен в этом числе и чем его можно проверить?\n\n## Выбор\n\nБеру H1: она выше всех по оценке, её эффект пережил проверку на честность, и решение укладывается в лимиты и в принципы Lichess.\n",
+  "src/ex05.md": "# Задание 5. Решение\n\nГипотеза: H1. После поражения — тупик\n\nКаркас: `src/wireframe.html`, шаблон: `h1_posle_partii.html`\n\nПроверка: `python3 src/run_sql.py src/ex05.md`, каркас — в браузере.\n\n## 1. Что меняем\n\nЭкран после партии. Если новичок проиграл, над кнопками появляется блок «Где ты мог сыграть лучше»: одна позиция из партии и кнопка «Посмотреть ход». Пометка 1 — новый блок; пометка 2 — «Анализ партии» переезжает из угла под блок, крупнее.\n\n## 2. Для кого\n\nНовички в первую неделю после регистрации, после проигранной партии. Сайт знает дату регистрации и результат партии. В месяц — около 1134 человек (июль, задание 4).\n\n## 3. Чем платим\n\n| Роль | Человеко-дни | Ставка | Сумма |\n|---|---|---|---|\n| Дизайнер | 2 | 16 000 ₽ | 32 000 ₽ |\n| Фронтенд | 4 | 20 000 ₽ | 80 000 ₽ |\n| Бэкенд | 2 | 24 000 ₽ | 48 000 ₽ |\n| Аналитик | 3 | 16 000 ₽ | 48 000 ₽ |\n| Модератор | 4 | 6 000 ₽ | 24 000 ₽ |\n\nИтого: 232 000 ₽\n\nЛимиты — деньги, дни разработки, срок: 232 000 из 600 000 ₽; разработка 6 из 20 человеко-дней; запуск через 3 недели из 6.\n\nЧто ещё забирает решение: место над кнопкой «Реванш»; опытные игроки блок не увидят; переводы кнопки — 1–2 недели; оставшихся денег хватит ещё на одну гипотезу.\n\n## 4. Что измерим\n\nГлавная метрика — определение через поля таблицы `newcomers`: доля `back_w1 = 1` среди новичков с `full_week = 1` и `games0 > wins0`.\n\n### Метрика сейчас\n\n**Ответ:** Сейчас (новички июля, проигравшие хотя бы одну партию в первый день): вернулись за неделю 70,8% из 1134.\n\n```sql\nSELECT ROUND(AVG(back_w1) * 100, 1), COUNT(*) FROM newcomers WHERE full_week = 1 AND signup_month = '2026-07' AND games0 > wins0;\n```\n\nЦель, срок и с кем сравниваем: +4 п. п. за 4 недели эксперимента; половина новичков видит блок, половина — нет, сравниваем между ними.\n\nОграничитель — что не должно ухудшиться: партий в первый день (`games0`) в среднем — блок не должен отбить охоту играть.\n\n### Ограничитель сейчас\n\n**Ответ:** Сейчас новички июля играют в первый день в среднем 2,97 партии.\n\n```sql\nSELECT ROUND(AVG(games0), 2), COUNT(*) FROM newcomers WHERE signup_month = '2026-07';\n```\n\n## 5. Что докажет, что мы ошиблись\n\nЕсли через 4 недели эксперимента доля вернувшихся у тех, кто видел блок, выше контрольной меньше чем на 2 п. п. или партий в первый день стало меньше на 0,2 и больше — убираем блок и берём следующую гипотезу, H2.\n\n## 6. Принципы Lichess\n\nСильнее всего задевает «сайт не давит на игрока»: блок появляется только после поражения, без уведомлений, не мешает нажать «Реванш» и закрывается одной кнопкой. Отказаться — крестик на блоке и галочка в настройках.\n\n## 7. Что может пойти не так\n\nБлок отвлекает от игры, и новичок играет меньше. Следим за ограничителем с первой недели и сравниваем с половиной без блока.\n",
+  "src/problem_decomposition.md": "# Разложение проблемы: H3. Обучение спрятано\n\nГипотеза из задания 3 (`src/ex03.md`, H3): уроки и задачи держат новичков, но новичок их не находит.\nЧто проверено: в первый день уроки открыли 7,4% новичков, задачи — 16,1%; нашедшие возвращаются чаще (70,1% против 54,6%),\nно внутри периода до волны разница всего 9 п. п. Неопределённость: находят ли обучение те, кто и так заинтересован,\nи что мешает остальным.\n\n| Составляющая | Что может происходить | Как проверить | Что уже известно и чего не хватает |\n|---|---|---|---|\n| 1. Вход не замечают | новичок на главной (шаг 1) не видит пункт «Обучение» в шапке и сразу жмёт плитку игры | доля новичков, открывших «Обучение» в первый день, от всех новичков дня; по журналу переходов, за неделю | известно: уроки открыли 7,4% в первый день; неизвестно, видели ли пункт меню остальные — переходов в данных нет |\n| 2. Непонятно, зачем учиться | новичок видит раздел, но не понимает, чем уроки помогут после поражения | опрос из одного вопроса в разделе «Обучение» после ухода с него, доля ответов «не понял, зачем»; 2 недели | данных нет: в выгрузке только факт урока, не причина отказа |\n| 3. Первый урок брошен | новичок открыл урок и не дошёл до конца | доля завершивших первый урок среди начавших; по событиям урока, за месяц | известно только число пройденных уроков `lessons0`; начатых и брошенных в данных нет |\n\n## Краткий итог\n\nПервой проверяю составляющую 1: она дешевле всех (данные переходов у сайта есть) и решает, что делать. Если пункт меню\nпочти никто не открывает — уместен заметный вход в обучение на главной (решение H3). Если открывают, но уходят\n(составляющие 2 и 3) — менять нужно сам первый урок, а вход на главную не поможет.\n",
+  "src/rice.csv": "id,name,reach,impact,confidence,effort,principles,comment\nH1,После поражения — тупик,1134,1,80,11,да,\"охват за июль: проиграли хотя бы одну партию в день регистрации; влияние — разница 16 п. п. внутри периода до волны\"\nH2,Быстрая игра слишком быстрая,1347,0.5,50,7.5,да,\"охват — все новички июля; контроля времени в данных нет, поэтому уверенность 50\"\nH3,Обучение спрятано,936,0.5,80,11,риск,\"охват — новички июля без уроков и задач; внутри периода разница 9 п. п.; блок на главной могут не захотеть опытные игроки\"\nH4,Первый рейтинг врёт,1347,1,50,29,риск,\"рейтинга соперников в данных нет; меняется ядро рейтинга — нужно обсуждение с сообществом\"\n",
+  "src/wireframe.html": "<!DOCTYPE html>\n<html lang=\"ru\">\n<head>\n<meta charset=\"utf-8\">\n<title>Экран после партии</title>\n<style>\n  body { font-family: sans-serif; margin: 12px; color: #222; }\n  .cols { display: flex; gap: 16px; flex-wrap: wrap; }\n  .col { flex: 1 1 260px; border: 1px solid #999; padding: 8px; }\n  .col h2 { font-size: 15px; margin: 0 0 8px; }\n  .box { background: #ddd; border: 1px solid #aaa; padding: 8px; margin: 6px 0; font-size: 13px; }\n  .row { display: flex; gap: 6px; } .row .box { flex: 1; text-align: center; }\n  .new { outline: 3px dashed #1a7f37; background: #e6f4ea; }\n  .gone { opacity: .35; text-decoration: line-through; }\n  .note { font-size: 13px; }\n</style>\n</head>\n<body>\n<!--\n  Каркас «было / стало». Слева — «Было»: набросок экрана сейчас. Сверь его с сайтом или скриншотом и поправь.\n  Справа — «Стало»: пока копия «Было». Меняй её:\n    - новый элемент — блок с class=\"box new\";\n    - убранный элемент — допиши к классу gone: class=\"box gone\";\n    - пометки объясняй списком под каркасом.\n  Только серые блоки и подписи: без цвета и красоты.\n-->\n<h1 style=\"font-size:17px\">Экран после партии</h1>\n<div class=\"cols\">\n  <div class=\"col\">\n    <h2>Было</h2>\n    <div class=\"box\">Доска: финальная позиция</div>\n    <div class=\"box\">Итог: «Чёрные выиграли. Время вышло» или «Мат»</div>\n    <div class=\"row\"><div class=\"box\">Реванш</div><div class=\"box\">Новый соперник</div></div>\n    <div class=\"box\">Кнопка «Анализ партии» — сбоку, мелко</div>\n    <div class=\"box\">Чат с соперником</div>\n  </div>\n  <div class=\"col\">\n    <h2>Стало</h2>\n    <div class=\"box\">Доска: финальная позиция</div>\n    <div class=\"box\">Итог: «Чёрные выиграли. Время вышло» или «Мат»</div>\n    <div class=\"box new\">1. Где ты мог сыграть лучше: одна позиция из партии и кнопка «Посмотреть ход»</div>\n    <div class=\"box new\">2. Анализ партии — крупно, под разбором</div>\n    <div class=\"row\"><div class=\"box\">Реванш</div><div class=\"box\">Новый соперник</div></div>\n    <div class=\"box gone\">Кнопка «Анализ партии» — сбоку, мелко</div>\n    <div class=\"box\">Чат с соперником</div>\n  </div>\n</div>\n<h2 style=\"font-size:15px\">Пометки</h2>\n<ol class=\"note\">\n  <li>Новый блок: только после поражения и только в первую неделю новичка. Закрывается крестиком.</li>\n  <li>«Анализ партии» переехал из угла под разбор и стал крупнее.</li>\n  <li>Убран мелкий «Анализ» сбоку: он теперь под блоком.</li>\n</ol>\n</body>\n</html>\n"
+ },
+ "sql": {
+  "ex01.md": {
+   "1.": [
+    "SELECT MIN(date), MAX(date), COUNT(DISTINCT date) FROM activity;",
+    "SELECT COUNT(*), MIN(signup_date), MAX(signup_date) FROM users;",
+    "SELECT COUNT(*) FROM users WHERE signup_date >= '2026-07-01';"
+   ],
+   "2.": [
+    "SELECT date, COUNT(DISTINCT user_id) AS dau FROM act GROUP BY date ORDER BY dau DESC LIMIT 3;",
+    "SELECT date, COUNT(DISTINCT user_id) AS dau FROM act GROUP BY date ORDER BY dau LIMIT 1;"
+   ],
+   "3.": [
+    "SELECT week, COUNT(DISTINCT user_id), COUNT(DISTINCT date) FROM act GROUP BY week;"
+   ],
+   "4.": [
+    "SELECT month, COUNT(DISTINCT user_id), COUNT(DISTINCT date), COUNT(*) FROM act GROUP BY month;"
+   ],
+   "5.": [
+    "SELECT month, ROUND(COUNT(*) * 1.0 / COUNT(DISTINCT date), 1), COUNT(DISTINCT user_id), ROUND(COUNT(*) * 1.0 / COUNT(DISTINCT date) / COUNT(DISTINCT user_id), 3) FROM act GROUP BY month;"
+   ],
+   "6.": [
+    "SELECT month, signup_month = month, COUNT(DISTINCT user_id), ROUND(COUNT(*) * 1.0 / COUNT(DISTINCT date) / COUNT(DISTINCT user_id), 3) FROM act GROUP BY month, signup_month = month;"
+   ],
+   "7.": [
+    "SELECT signup_month, COUNT(*) FROM newcomers GROUP BY signup_month;",
+    "SELECT signup_month, month, COUNT(DISTINCT user_id) FROM act WHERE signup_month >= '2026-07' GROUP BY signup_month, month;"
+   ]
+  },
+  "ex02.md": {
+   "2.": [
+    "SELECT cohort, d0, ROUND(d1 * 100.0 / d0, 1), ROUND(d7 * 100.0 / d0, 1), ROUND(d30 * 100.0 / d0, 1) FROM cohorts;",
+    "SELECT cohort, d0, d7 FROM cohorts ORDER BY d7 DESC LIMIT 3;",
+    "SELECT cohort, d0, ROUND(d7 * 100.0 / d0, 1) FROM cohorts WHERE d7 IS NOT NULL ORDER BY d7 * 1.0 / d0 DESC LIMIT 3;"
+   ],
+   "3.": [
+    "SELECT MIN(cohort), MAX(cohort), COUNT(*), SUM(d0) FROM cohorts GROUP BY cohort >= '2026-08-14', cohort >= '2026-08-20';",
+    "SELECT MIN(cohort), COUNT(*), ROUND(SUM(d1) * 100.0 / SUM(d0), 1) FROM cohorts WHERE d1 IS NOT NULL GROUP BY cohort >= '2026-08-14', cohort >= '2026-08-20';",
+    "SELECT MIN(cohort), COUNT(*), ROUND(SUM(d7) * 100.0 / SUM(d0), 1), ROUND(AVG(d7 * 100.0 / d0), 1) FROM cohorts WHERE d7 IS NOT NULL GROUP BY cohort >= '2026-08-14', cohort >= '2026-08-20';",
+    "SELECT MIN(cohort), COUNT(*), ROUND(SUM(d30) * 100.0 / SUM(d0), 1) FROM cohorts WHERE d30 IS NOT NULL GROUP BY cohort >= '2026-08-14', cohort >= '2026-08-20';"
+   ],
+   "4.": [
+    "SELECT date, COUNT(*) FROM activity WHERE date BETWEEN '2026-09-06' AND '2026-09-12' GROUP BY date;",
+    "SELECT date, COUNT(*) FROM act WHERE signup_date < '2026-07-01' AND date BETWEEN '2026-09-06' AND '2026-09-12' GROUP BY date;"
+   ]
+  },
+  "ex03.md": {
+   "H1.": [
+    "SELECT wins0 = 0, COUNT(*), ROUND(AVG(back_w1) * 100, 1) FROM newcomers WHERE full_week = 1 GROUP BY wins0 = 0;"
+   ],
+   "H2.": [
+    "SELECT games0, COUNT(*), ROUND(AVG(back_w1) * 100, 1) FROM newcomers WHERE full_week = 1 GROUP BY games0;"
+   ],
+   "H3.": [
+    "SELECT ROUND(AVG(lessons0 > 0) * 100, 1), ROUND(AVG(puzzles0 > 0) * 100, 1) FROM newcomers;",
+    "SELECT lessons0 + puzzles0 > 0, COUNT(*), ROUND(AVG(back_w1) * 100, 1) FROM newcomers WHERE full_week = 1 GROUP BY lessons0 + puzzles0 > 0;"
+   ],
+   "H4.": [
+    "SELECT signup_month, ROUND(SUM(wins0) * 100.0 / SUM(games0), 1), COUNT(*) FROM newcomers GROUP BY signup_month;"
+   ],
+   "Проверка": [
+    "SELECT wins0 = 0, COUNT(*), ROUND(AVG(back_w1) * 100, 1) FROM newcomers WHERE full_week = 1 AND signup_date < '2026-08-14' GROUP BY wins0 = 0;"
+   ]
+  },
+  "ex04.md": {
+   "1.": [
+    "SELECT signup_month, COUNT(*), ROUND(AVG(wins0 = 0) * 100, 1), ROUND(AVG(lessons0 + puzzles0 = 0) * 100, 1) FROM newcomers GROUP BY signup_month;"
+   ],
+   "2.": [
+    "SELECT COUNT(*) FROM newcomers WHERE signup_month = '2026-07' AND games0 > wins0;"
+   ],
+   "3.": [
+    "SELECT COUNT(*) FROM newcomers WHERE signup_month = '2026-07';"
+   ],
+   "4.": [
+    "SELECT COUNT(*) FROM newcomers WHERE signup_month = '2026-07' AND lessons0 + puzzles0 = 0;"
+   ],
+   "5.": [
+    "SELECT COUNT(*) FROM newcomers WHERE signup_month = '2026-07';"
+   ]
+  },
+  "ex05.md": {
+   "Метрика": [
+    "SELECT ROUND(AVG(back_w1) * 100, 1), COUNT(*) FROM newcomers WHERE full_week = 1 AND signup_month = '2026-07' AND games0 > wins0;"
+   ],
+   "Ограничитель": [
+    "SELECT ROUND(AVG(games0), 2), COUNT(*) FROM newcomers WHERE signup_month = '2026-07';"
+   ]
+  }
+ },
+ "results": {
+  "ex01.md": {
+   "1.": {
+    "only": "1. Период",
+    "rows": [
+     "    ('2026-07-01', '2026-09-28', 90)",
+     "    (8115, '2026-01-01', '2026-09-28')",
+     "    (6015,)"
+    ]
+   },
+   "2.": {
+    "only": "2. DAU",
+    "rows": [
+     "    ('2026-08-15', 1406)",
+     "    ('2026-08-16', 1333)",
+     "    ('2026-08-14', 1116)",
+     "    ('2026-09-09', 243)"
+    ]
+   },
+   "3.": {
+    "only": "3. WAU",
+    "rows": [
+     "    ('2026-06-29', 1491, 5)",
+     "    ('2026-07-06', 1846, 7)",
+     "    ('2026-07-13', 1965, 7)",
+     "    ('2026-07-20', 2011, 7)",
+     "    ('2026-07-27', 2118, 7)",
+     "    ('2026-08-03', 2149, 7)",
+     "    ('2026-08-10', 3494, 7)",
+     "    ('2026-08-17', 2827, 7)",
+     "    ('2026-08-24', 2349, 7)",
+     "    ('2026-08-31', 2382, 7)",
+     "    ('2026-09-07', 2321, 7)",
+     "    ('2026-09-14', 2809, 7)",
+     "    ('2026-09-21', 2513, 7)",
+     "    ('2026-09-28', 733, 1)"
+    ]
+   },
+   "4.": {
+    "only": "4. MAU",
+    "rows": [
+     "    ('2026-07', 3174, 31, 18758)",
+     "    ('2026-08', 5335, 31, 24871)",
+     "    ('2026-09', 4055, 28, 22023)"
+    ]
+   },
+   "5.": {
+    "only": "5. Средний",
+    "rows": [
+     "    ('2026-07', 605.1, 3174, 0.191)",
+     "    ('2026-08', 802.3, 5335, 0.15)",
+     "    ('2026-09', 786.5, 4055, 0.194)"
+    ]
+   },
+   "6.": {
+    "only": "6. Новички",
+    "rows": [
+     "    ('2026-07', 0, 1827, 0.251)",
+     "    ('2026-07', 1, 1347, 0.109)",
+     "    ('2026-08', 0, 2258, 0.246)",
+     "    ('2026-08', 1, 3077, 0.08)",
+     "    ('2026-09', 0, 2464, 0.254)",
+     "    ('2026-09', 1, 1591, 0.102)"
+    ]
+   },
+   "7.": {
+    "only": "7. Кто",
+    "rows": [
+     "    ('2026-07', 1347)",
+     "    ('2026-08', 3077)",
+     "    ('2026-09', 1591)",
+     "    ('2026-07', '2026-07', 1347)",
+     "    ('2026-07', '2026-08', 396)",
+     "    ('2026-07', '2026-09', 183)",
+     "    ('2026-08', '2026-08', 3077)",
+     "    ('2026-08', '2026-09', 465)",
+     "    ('2026-09', '2026-09', 1591)"
+    ]
+   }
+  },
+  "ex02.md": {
+   "2.": {
+    "only": "2. Удержание",
+    "rows": [
+     "    ('2026-07-01', 42, 42.9, 19.0, 7.1)",
+     "    ('2026-07-02', 30, 26.7, 16.7, 3.3)",
+     "    ('2026-07-03', 37, 37.8, 16.2, 8.1)",
+     "    ('2026-07-04', 58, 39.7, 20.7, 3.4)",
+     "    ('2026-07-05', 54, 29.6, 20.4, 3.7)",
+     "    ('2026-07-06', 40, 37.5, 22.5, 2.5)",
+     "    ('2026-07-07', 35, 22.9, 20.0, 5.7)",
+     "    ('2026-07-08', 44, 36.4, 15.9, 9.1)",
+     "    ('2026-07-09', 33, 42.4, 3.0, 3.0)",
+     "    ('2026-07-10', 38, 57.9, 10.5, 2.6)",
+     "    ('2026-07-11', 54, 38.9, 9.3, 9.3)",
+     "    ('2026-07-12', 48, 39.6, 25.0, 6.3)",
+     "    ('2026-07-13', 40, 30.0, 22.5, 2.5)",
+     "    ('2026-07-14', 38, 23.7, 13.2, 2.6)",
+     "    ('2026-07-15', 41, 26.8, 24.4, 7.3)",
+     "    ('2026-07-16', 36, 30.6, 13.9, 5.6)",
+     "    ('2026-07-17', 42, 28.6, 19.0, 2.4)",
+     "    ('2026-07-18', 57, 36.8, 24.6, 5.3)",
+     "    ('2026-07-19', 53, 37.7, 7.5, 3.8)",
+     "    ('2026-07-20', 53, 35.8, 22.6, 3.8)",
+     "    ('2026-07-21', 36, 33.3, 13.9, 2.8)",
+     "    ('2026-07-22', 38, 36.8, 18.4, 0.0)",
+     "    ('2026-07-23', 38, 26.3, 21.1, 5.3)",
+     "    ('2026-07-24', 50, 42.0, 14.0, 0.0)",
+     "    ('2026-07-25', 42, 35.7, 26.2, 9.5)",
+     "    ('2026-07-26', 46, 34.8, 13.0, 2.2)",
+     "    ('2026-07-27', 46, 34.8, 21.7, 4.3)",
+     "    ('2026-07-28', 49, 30.6, 12.2, 4.1)",
+     "    ('2026-07-29', 44, 25.0, 13.6, 2.3)",
+     "    ('2026-07-30', 44, 18.2, 25.0, 9.1)",
+     "    … ещё 60 строк",
+     "    ('2026-08-15', 556, 27)",
+     "    ('2026-08-16', 404, 24)",
+     "    ('2026-08-01', 53, 15)",
+     "    ('2026-08-08', 45, 33.3)",
+     "    ('2026-08-01', 53, 28.3)",
+     "    ('2026-07-25', 42, 26.2)"
+    ]
+   },
+   "3.": {
+    "only": "3. Периоды",
+    "rows": [
+     "    ('2026-07-01', '2026-08-13', 44, 1942)",
+     "    ('2026-08-14', '2026-08-19', 6, 1934)",
+     "    ('2026-08-20', '2026-09-28', 40, 2139)",
+     "    ('2026-07-01', 44, 35.6)",
+     "    ('2026-08-14', 6, 21.1)",
+     "    ('2026-08-20', 39, 34.1)",
+     "    ('2026-07-01', 44, 17.8, 17.6)",
+     "    ('2026-08-14', 6, 4.9, 5.5)",
+     "    ('2026-08-20', 33, 13.8, 15.4)",
+     "    ('2026-07-01', 44, 4.6)",
+     "    ('2026-08-14', 6, 1.6)",
+     "    ('2026-08-20', 10, 3.9)"
+    ]
+   },
+   "4.": {
+    "only": "4. Самая",
+    "rows": [
+     "    ('2026-09-06', 902)",
+     "    ('2026-09-07', 719)",
+     "    ('2026-09-08', 739)",
+     "    ('2026-09-09', 243)",
+     "    ('2026-09-10', 735)",
+     "    ('2026-09-11', 742)",
+     "    ('2026-09-12', 909)",
+     "    ('2026-09-06', 556)",
+     "    ('2026-09-07', 450)",
+     "    ('2026-09-08', 453)",
+     "    ('2026-09-09', 125)",
+     "    ('2026-09-10', 444)",
+     "    ('2026-09-11', 450)",
+     "    ('2026-09-12', 542)"
+    ]
+   }
+  },
+  "ex03.md": {
+   "H1.": {
+    "only": "H1. После",
+    "rows": [
+     "    (0, 3877, 67.3)",
+     "    (1, 1835, 38.4)"
+    ]
+   },
+   "H2.": {
+    "only": "H2. Быстрая",
+    "rows": [
+     "    (1, 1523, 44.1)",
+     "    (2, 1685, 54.1)",
+     "    (3, 1121, 62.4)",
+     "    (4, 723, 71.4)",
+     "    (5, 360, 79.2)",
+     "    (6, 300, 77.7)"
+    ]
+   },
+   "H3.": {
+    "only": "H3. Обучение",
+    "rows": [
+     "    (7.4, 16.1)",
+     "    (0, 4456, 54.6)",
+     "    (1, 1256, 70.1)"
+    ]
+   },
+   "H4.": {
+    "only": "H4. Первый",
+    "rows": [
+     "    ('2026-07', 45.8, 1347)",
+     "    ('2026-08', 41.8, 3077)",
+     "    ('2026-09', 44.6, 1591)"
+    ]
+   },
+   "Проверка": {
+    "only": "Проверка на",
+    "rows": [
+     "    (0, 1506, 76.7)",
+     "    (1, 436, 60.8)"
+    ]
+   }
+  },
+  "ex04.md": {
+   "1.": {
+    "only": "1. За",
+    "rows": [
+     "    ('2026-07', 1347, 23.8, 69.5)",
+     "    ('2026-08', 3077, 36.5, 82.0)",
+     "    ('2026-09', 1591, 28.8, 76.2)"
+    ]
+   },
+   "2.": {
+    "only": "2. Охват",
+    "rows": [
+     "    (1134,)"
+    ]
+   },
+   "3.": {
+    "only": "3. Охват",
+    "rows": [
+     "    (1347,)"
+    ]
+   },
+   "4.": {
+    "only": "4. Охват",
+    "rows": [
+     "    (936,)"
+    ]
+   },
+   "5.": {
+    "only": "5. Охват",
+    "rows": [
+     "    (1347,)"
+    ]
+   },
+   "7.": {
+    "only": "7. Таблица",
+    "rows": [
+     "    ('H1', 'После поражения — тупик', 1134.0, 1.0, 80.0, 11.0, 'да', 82.0)",
+     "    ('H2', 'Быстрая игра слишком быстрая', 1347.0, 0.5, 50.0, 7.5, 'да', 45.0)",
+     "    ('H3', 'Обучение спрятано', 936.0, 0.5, 80.0, 11.0, 'риск', 34.0)",
+     "    ('H4', 'Первый рейтинг врёт', 1347.0, 1.0, 50.0, 29.0, 'риск', 23.0)"
+    ]
+   }
+  },
+  "ex05.md": {
+   "Метрика": {
+    "only": "Метрика сейчас",
+    "rows": [
+     "    (70.8, 1134)"
+    ]
+   },
+   "Ограничитель": {
+    "only": "Ограничитель сейчас",
+    "rows": [
+     "    (2.97, 1347)"
+    ]
+   }
+  }
+ }
+};
+})(typeof window !== 'undefined' ? window : globalThis);
+
 /* ===== content/00-world.js ===== */
 /* Content, part 1: the practice world (home folder, the "capsule" repository), checks and step builders.
    Chapters live in the numbered files next to this one and are loaded in file-name order.
@@ -7011,6 +7510,473 @@ PT.CH.push({ id: 'p6final', proj: 'p6', title: 'Чек-поинт', sub: 'Сда
 ] });
 })(typeof window !== 'undefined' ? window : globalThis);
 
+/* ===== content/80-world7.js ===== */
+/* Content, day 7 «Зашёл и не вернулся»: the product repository (capsule7) with a chess site's activity export.
+   The repository files live in world7/ and are packed into PT.W7 by tools/gen-world2.js; the export itself
+   (data/users.csv, data/activity.csv, data/cohort_report.csv) is generated in the page by src/gen7.js, so the
+   trainer file stays small. The question templates are the Pool's own; the reference answers come from
+   tools/day7_answers.py and PT.W7.sql / PT.W7.results are the same answers, cut into code tiles.
+   Aligned with the project's materials: rules_rus, metrics_rus, sql_rus, signals_rus, rice_rus, budget_rus,
+   lichess_rus, acceptance_rus. */
+(function (G) {
+'use strict';
+const PT = G.PT;
+const V = PT.vfs;
+const { L, isSh, sh, out, lines, pkt, say, quiz } = PT.K;
+
+/* ---------- the world ---------- */
+const NAME = 'capsule7';
+const ROOT7 = S => S.home + '/' + NAME;
+const file7 = (S, p) => { const n = V.node(S, p.startsWith('/') ? p : ROOT7(S) + '/' + p); return n && n.f ? n.t : null; };
+const writeRepo7 = (S, p, t) => V.writeFile(S, p.startsWith('/') ? p : ROOT7(S) + '/' + p, t);
+const CLONE7 = 'git clone git@gitlab.capsule:pir/' + NAME + '.git';
+PT.makeRemote7 = function () {
+  const c1 = '7b2d1e0f9a8c7b6d5e4f3a2b1c0d9e8f7a6b5c4d';
+  const d = PT.gen7();
+  const tree = Object.assign({}, PT.W7.tree, { 'data/users.csv': d.users, 'data/activity.csv': d.activity, 'data/cohort_report.csv': d.cohorts });
+  return {
+    name: NAME, realPy: true, sqlite: true,
+    commits: { [c1]: { id: c1, tree, msg: 'Капсула-7 из 2030: выгрузка шахматного сайта', author: 'Ты из 2030 <future@capsule>', date: 'Tue Dec 17 06:58:00 2030 +0300', parent: null } },
+    heads: { master: c1 }, meta: {}
+  };
+};
+/* Same computer as before (home folder, letter, git identity), a new repository on the server. */
+PT.freshWorld7 = function (user) {
+  const S = PT.freshWorld(user);
+  S.remoteRepo = PT.makeRemote7();
+  S.gitIdent = { name: user, email: user + '@campus' };
+  return S;
+};
+PT.PROJECTS.push({ id: 'p7', n: 'День 7', of: 'дня 7', title: 'Зашёл и не вернулся', world: user => PT.freshWorld7(user) });
+
+/* ---------- tasks (README «День 07. «Зашёл и не вернулся»») ---------- */
+Object.assign(PT.TASKS, {
+  g0: { n: 'Старт', title: 'Продакт' },
+  g1: { n: 'Задание 1', title: 'Рекорд или проблема' },
+  g2: { n: 'Задание 2', title: 'Когортный отчёт' },
+  g3: { n: 'Задание 3', title: 'Почему уходят' },
+  g4: { n: 'Задание 4', title: 'Что делать первым' },
+  g5: { n: 'Задание 5', title: 'Решение' },
+  g6: { n: 'Задание 6', title: 'Разложить проблему на измеримые составляющие' },
+  gcp: { n: 'Чек-поинт', title: 'Защита' }
+});
+
+/* ---------- what the programs print on this export ---------- */
+const DB_OUT = 'users: 8115 строк\nactivity: 65652 строк\nact: 65652 строк\nnewcomers: 6015 строк\ncohorts: 90 строк\nrice: 4 строк\n';
+const DAU_Q = 'SELECT date, COUNT(DISTINCT user_id) AS dau FROM act GROUP BY date';
+const CHART_DAU = 'python3 src/chart.py "' + DAU_Q + '" dau';
+
+/* ---------- commands and checks ---------- */
+const RUN = (f, only) => 'python3 src/run_sql.py src/' + f + (only ? ' "' + only + '"' : '');
+const E = q => 'python3 src/run_sql.py -e "' + q + '"';
+const isRunSql = sh(/^python3 (\.\/)?src\/run_sql\.py /);
+const isE = ev => isRunSql(ev) && / -e /.test(L(ev));
+const noError = ev => !/ОШИБКА|Traceback/.test(out(ev) + (ev.err || ''));
+const shows = (...parts) => ev => noError(ev) && parts.every(p => out(ev).includes(p));
+const isPyFile = f => sh(new RegExp('^python3 (\\./)?src/' + f.replace('.', '\\.') + '$'));
+/* a whole file run: «python3 src/run_sql.py src/ex01.md» without a heading filter */
+const ranFile = f => ev => isRunSql(ev) && new RegExp(' (\\./)?src/' + f.replace('.', '\\.') + '$').test(L(ev)) && noError(ev);
+/* a one-off query with -e: the result must hold these parts; the query itself is the learner's */
+const eStep = (goal, t, q, parts, o) => Object.assign({
+  k: 'do', goal, t, ok: ev => isE(ev) && shows(...parts)(ev), ans: E(q),
+  near: [[ev => isE(ev) && /ОШИБКА/.test(out(ev)), 'База ответила `ОШИБКА`. Прочитай, на каком слове она споткнулась: опечатка в имени таблицы или поля, пропущенная запятая или кавычка. Кнопка ↑ вернёт команду — поправь и запусти снова.'],
+    [ev => isSh(ev) && /run_sql\.py -e [^"]/.test(L(ev)), 'Запрос нужно взять в двойные кавычки целиком: `-e "SELECT …"`. Текст внутри запроса — в одинарных.']],
+  hint: ['Шаблон: `python3 src/run_sql.py -e "запрос"`', '`' + E(q) + '`']
+}, o || {});
+
+/* ---------- code tiles: one tile per query of a question ---------- */
+const SQL = PT.W7.sql, RES = PT.W7.results;
+/* the result lines of src/run_sql.py output: «    (6015,)», «    ОШИБКА: …»; the echoed queries are left out */
+const rowsOf = text => (text || '').split('\n').filter(l => /^    (\(|ОШИБКА|… ещё)/.test(l));
+const sameRows = (text, md, num) => JSON.stringify(rowsOf(text)) === JSON.stringify(RES[md][num].rows);
+const sqlPuzzle = (md, num, o) => Object.assign({ k: 'parsons', file: 'src/' + md, sql: num, given: [], lines: SQL[md][num], extra: o.extra || [],
+  run: [RUN(md, RES[md][num].only)], pass: outs => sameRows(outs[0].out, md, num) }, o);
+
+/* ---------- nano ---------- */
+const ffNano7 = (p, fix) => S => { writeRepo7(S, p, fix(file7(S, p) || '')); };
+const isNano = ev => isSh(ev) && /^nano /.test(L(ev));
+const SOL = p => PT.W7.solution[p];
+/* «**Ответ:**» lines with text after the colon */
+const answers = t => ((t || '').match(/^\*\*Ответ:\*\* \S/gm) || []).length;
+/* the text under «## Вывод» (or another «## …» heading) is no longer the template's hint */
+const concluded = (t, headTitle, hint) => { const m = (t || '').match(new RegExp('^## ' + headTitle + '\\s*\\n\\s*\\n([^\\n]*)', 'm')); return !!m && m[1].trim() !== '' && m[1].trim() !== hint; };
+/* a nano step that fills a whole answer file; the «Ответ» button writes the reference */
+const nanoStep = (p, goal, t, ready, nh, notYet, o) => Object.assign({
+  k: 'do', goal, t, ok: (ev, S) => isNano(ev) && ready(file7(S, p)), ans: 'nano ' + p,
+  near: [[(ev, S) => isNano(ev) && !ready(file7(S, p)), notYet]],
+  nh, nfix: () => SOL(p), ff: ffNano7(p, () => SOL(p)),
+  hint: ['`nano ' + p + '`', 'В nano есть «Помощь» с примером и «Ответ»']
+}, o || {});
+
+/* ---------- saving in GitLab ---------- */
+function saveAns7(S, paths, msg) {
+  const g = S.git; const tree = PT.sh.headTree(g);
+  const changed = paths.filter(p => tree[p] !== file7(S, p));
+  if (changed.some(p => g.index[p] !== file7(S, p))) return 'git add ' + paths.join(' ');
+  if (changed.length) return 'git commit -m "' + msg + '"';
+  if (g.remote[g.HEAD] !== g.heads[g.HEAD]) return g.upstream[g.HEAD] ? 'git push' : 'git push -u origin develop';
+  return 'git status';
+}
+const pushed7 = paths => (ev, S) => !!(S.git && S.git.remote.develop) && paths.every(p => S.git.commits[S.git.remote.develop].tree[p] === file7(S, p) && file7(S, p) !== null);
+const saveStep7 = (paths, msg, goal) => ({ k: 'do', goal: goal || 'Сохрани в GitLab', t: 'Закоммить ' + paths.map(p => '`' + p + '`').join(' и ') + ' и запушь в ветку `develop`.', ok: pushed7(paths), ans: S => saveAns7(S, paths, msg), ff: ['git add ' + paths.join(' '), 'git commit -m "' + msg + '"', 'git push -u origin develop'], hint: ['Три команды по очереди. Первая: `git add ' + paths.join(' ') + '`', 'Вторая: `git commit -m "…"` — в кавычках коротко, что сделано', 'Третья: `git push`. Если git попросит upstream — `git push -u origin develop`'] });
+
+PT.K7 = { NAME, ROOT7, file7, writeRepo7, CLONE7, DB_OUT, DAU_Q, CHART_DAU, RUN, E, isRunSql, isE, noError, shows, isPyFile, ranFile, eStep, SQL, RES, rowsOf, sameRows, sqlPuzzle, ffNano7, isNano, SOL, answers, concluded, nanoStep, saveAns7, pushed7, saveStep7, L, isSh, sh, out, lines, pkt, say, quiz };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== content/81-p7start.js ===== */
+/* День 7, глава «Продакт» (p7start). */
+(function (G) {
+'use strict';
+const PT = G.PT;
+const { ROOT7, CLONE7, DB_OUT, isPyFile, sh, out, pkt, say, quiz } = PT.K7;
+
+PT.CH.push({ id: 'p7start', proj: 'p7', title: 'Продакт', sub: 'Шахматный сайт, рекордная аудитория и выгрузка', task: 'g0', cwd: 'home',
+  mat: [['README.md', 'Старт работы'], ['rules_rus.md', 'Режим дня: «Доступ открыт»'], ['lichess_rus.md', 'Что такое Lichess'], ['README.md', 'SQL на сегодня']],
+  steps: [
+  pkt('Привет! Вчера ты была аналитиком. Сегодня ты UX/UI-дизайнер или продакт-менеджер: решаешь, что поменять на сайте, чтобы новички не уходили. Правила вчерашние: ИИ и поиск можно, каждое число проверяй сама.'),
+  say('**Ситуация.** Lichess — бесплатный шахматный сайт без рекламы, он живёт на пожертвования. Новички регистрируются, играют несколько партий и пропадают. А месячная аудитория только что побила рекорд, и руководство радуется.\n\nКейс учебный: данные сгенерированы, а принципы и механики сайта — настоящие.'),
+  quiz('Месячная аудитория — рекорд. Значит, с новичками всё хорошо?', ['Да, раз людей стало больше', 'Не обязательно: рекорд могут сделать люди, которые зашли один раз', 'Рекорды не смотрим, они ничего не значат'], 1, 'Рекорд говорит, сколько людей заглянуло, но не говорит, кто остался. Первое задание — проверить, есть ли проблема вообще и какое число её показывает.'),
+  { k: 'clone' },
+  { k: 'do', goal: 'Склонируй капсулу-7', t: 'Скачай новый репозиторий: нажми «Вставить в терминал» на карточке GitLab и ⏎.', ok: (ev, S) => !!(S.git && S.git.root === ROOT7(S)), ans: CLONE7, re: '`git clone адрес` скачивает репозиторий в новую папку (глава «Своя копия»).', hint: ['`git clone` и адрес репозитория', '`' + CLONE7 + '`'] },
+  { k: 'do', goal: 'Зайди в репозиторий', t: 'Перейди в папку `capsule7` — корень репозитория. Все команды дня запускают отсюда.', ok: (ev, S) => S.cwd === ROOT7(S), ans: 'cd capsule7', hint: ['`cd` и имя папки', '`cd capsule7`'] },
+  { k: 'do', goal: 'Создай ветку develop', t: 'Вся работа — в ветке `develop`. Создай её и сразу перейди в неё.', ok: (ev, S) => !!(S.git && S.git.HEAD === 'develop'), ans: 'git checkout -b develop', re: '`git checkout -b имя` создаёт ветку и сразу переходит в неё (глава «Своя копия»).', hint: ['`git checkout` с флагом, который создаёт ветку', '`git checkout -b develop`'] },
+  { k: 'do', goal: 'Осмотрись', t: 'Выведи, что лежит в корне репозитория.', ok: (ev, S) => sh(/^ls( -\w+)*$/)(ev) && /data/.test(out(ev)) && /materials/.test(out(ev)) && S.cwd === ROOT7(S), ans: 'ls', after: '`data` — выгрузка сайта, `src` — программы и заготовки заданий, `materials` — шаблоны каркасов для задания 5. В Бассейне в `materials` лежат ещё справочники: правила, метрики, сигналы, бюджет.', hint: ['Команда из двух букв', '`ls`'] },
+  say('База — как вчера: `src/db.py` при каждом запуске собирает SQLite в памяти из файлов `data/` и твоего `src/rice.csv`. Сложное уже сделано за тебя: в таблице `act` готовы неделя, месяц и номер дня с регистрации, в `newcomers` — что каждый новичок делал в первый день и вернулся ли он потом.'),
+  { k: 'do', goal: 'Проверь, что база собирается', t: 'Запусти `python3 src/db.py`.', ok: ev => isPyFile('db.py')(ev) && out(ev) === DB_OUT, ans: 'python3 src/db.py', after: 'Шесть таблиц — можно работать. В Бассейне числа другие: выгрузка там своя, а таблицы и поля те же.', hint: ['`python3` и путь к файлу', '`python3 src/db.py`'] },
+  { k: 'do', goal: 'Загляни в выгрузку', t: 'Выведи первые 3 строки `data/activity.csv`.', ok: ev => sh(/^head -n ?3 (\.\/)?data\/activity\.csv$/)(ev), ans: 'head -n 3 data/activity.csv', re: '`head -n 3 файл` — первые 3 строки файла (глава «Файлы»).', after: 'Одна строка — один человек в один день, когда он заходил: сколько сыграл партий, сколько выиграл, сколько решил задач и прошёл уроков. Нет строки — в этот день не заходил.', hint: ['`head -n 3` и путь к файлу', '`head -n 3 data/activity.csv`'] },
+  say('Поля `newcomers`, которые понадобятся чаще всего:\n- `games0`, `wins0`, `puzzles0`, `lessons0` — партии, победы, задачи и уроки в день регистрации;\n- `back_d1` — 1, если зашёл на следующий день, `back_w1` — если хотя бы раз за дни с 1-го по 7-й;\n- `full_week` — 1, если вся первая неделя новичка есть в выгрузке.\n\nВсе поля описаны в начале `src/db.py`.'),
+  quiz('Новичок зарегистрировался 25 сентября, выгрузка кончается 28-го. Почему его `back_w1` нельзя сравнивать с июльскими?', ['Его неделя ещё не прошла', 'Он слабее играет', 'В сентябре другие правила'], 0, 'У него в выгрузке только 3 дня из 7 — «не вернулся» может значить «ещё не успел». Поэтому в запросах про возвраты пишут `WHERE full_week = 1`.'),
+  pkt('Каждое задание сегодня кончается выводом, и вывод с каждым разом сильнее: есть ли проблема → где она → почему → что делать первым → что именно делать.')
+] });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== content/82-p7record.js ===== */
+/* День 7, глава «Рекорд или проблема» (p7record): пункты 1–4 задания 1. */
+(function (G) {
+'use strict';
+const PT = G.PT;
+const { RUN, CHART_DAU, isRunSql, sqlPuzzle, sh, out, pkt, say, quiz } = PT.K7;
+
+const F = 'ex01.md';
+
+PT.CH.push({ id: 'p7record', proj: 'p7', title: 'Рекорд или проблема', sub: 'Период, DAU, WAU и MAU', task: 'g1', part: 'пункты 1–4', cwd: 'repo',
+  mat: [['README.md', 'Задание 1. Рекорд или проблема'], ['metrics_rus.md', 'DAU, WAU, MAU — сколько людей'], ['sql_rus.md', 'Даты']],
+  steps: [
+  say('Ответы — в `src/ex01.md`. Под каждым пунктом строка `**Ответ:**` для чисел и ответа на контрольный вопрос и блок ```` ```sql ```` для запросов. Запускает их `src/run_sql.py`, как вчера.'),
+  { k: 'do', goal: 'Запусти пустое задание', t: 'Запусти `' + RUN(F) + '`.', ok: ev => isRunSql(ev) && /пока пустые/.test(out(ev)), ans: RUN(F), hint: ['`' + RUN(F) + '`'] },
+  say("**Пункт 1.** За какие дни выгрузка и сколько в ней пользователей? Разные дни — `COUNT(DISTINCT date)`. Даты записаны текстом `ГГГГ-ММ-ДД` и сравниваются как даты: `signup_date >= '2026-07-01'`."),
+  sqlPuzzle(F, '1.', { goal: 'Собери запросы пункта 1', t: 'Собери три запроса: границы периода, всех пользователей и тех, кто зарегистрировался за период. Одна строка лишняя.', extra: ["SELECT COUNT(*) FROM users WHERE signup_date > '2026-07-01';"], why: 'Знак `>` потерял бы тех, кто зарегистрировался 1 июля. Граница нужна включительно: `>=`.' }),
+  quiz('Пользователей 8115, а за период зарегистрировались 6015. Кто остальные 2100?', ['Ошибка выгрузки', 'Те, кто зарегистрировался раньше, с января, и заходил в эти дни', 'Боты'], 1, 'Новичок — тот, чей первый день есть в выгрузке: с 1 июля. Именно они лежат в `newcomers`. Остальные — старые игроки.'),
+  say('**Пункт 2.** DAU — сколько **разных** людей заходили за день: `COUNT(DISTINCT user_id)` по одному дню. Три дня с самым большим DAU — `ORDER BY dau DESC LIMIT 3`, один с самым маленьким — `ORDER BY dau LIMIT 1`.'),
+  sqlPuzzle(F, '2.', { goal: 'Собери запросы пункта 2', t: 'Собери два запроса: три самых больших DAU и самый маленький. Одна строка лишняя.', extra: ['SELECT date, COUNT(DISTINCT user_id) AS dau FROM act ORDER BY dau DESC LIMIT 3;'], why: 'Без `GROUP BY date` весь период сложился бы в одну строку.' }),
+  say('Четыре дня — ещё не картина. Чтобы увидеть ритм, нужен график. `src/chart.py` рисует его по одному запросу: первая колонка — подписи, остальные — линии. Получается страница `src/charts/имя.html`.'),
+  { k: 'do', goal: 'Нарисуй DAU', t: 'Нарисуй DAU по дням:\n```\n' + CHART_DAU + '\n```', ok: ev => sh(/^python3 (\.\/)?src\/chart\.py /)(ev) && /Готово: src\/charts\/dau\.html/.test(out(ev)), ans: CHART_DAU, after: 'В Бассейне страницу открывают в браузере: `xdg-open src/charts/dau.html` или перетаскивают файл в окно. Здесь она ниже.', hint: ['`python3 src/chart.py`, запрос в двойных кавычках и имя графика', '`' + CHART_DAU + '`'] },
+  { k: 'img', file: 'src/charts/dau.html', alt: 'DAU по дням', t: 'По горизонтали — дни с 1 июля по 28 сентября, по вертикали — DAU.' },
+  quiz('Что повторяется на графике каждую неделю?', ['Подъём в субботу и воскресенье', 'Провал каждую среду', 'Ничего, график ровный'], 0, 'Зубцы — выходные: в выходные играют больше. Пик 14–16 августа выше любых выходных — это уже не ритм, а событие.'),
+  quiz('9 сентября DAU — 243, а в соседние среды около 720. Что это?', ['Обычная среда', 'Событие: что-то случилось именно в этот день', 'Ошибка в запросе'], 1, 'Повторение видно каждую неделю, событие — один раз. Что случилось 9 сентября, выяснишь в задании 2.'),
+  say('**Пункт 3.** WAU — разные люди за неделю. Неделя в `act` уже посчитана: поле `week` — понедельник недели. Рядом посчитай, сколько в каждой неделе разных дней: так видно, все ли недели полные.'),
+  sqlPuzzle(F, '3.', { goal: 'Собери запрос пункта 3', t: 'Собери запрос: WAU и число дней по неделям.', extra: ['SELECT week, COUNT(user_id) FROM act GROUP BY week;'], why: '`COUNT(user_id)` посчитал бы человека столько раз, сколько дней он заходил: это сумма DAU, а не WAU.' }),
+  quiz('В последней неделе 733 человека, в предпоследней — 2513. Аудитория рухнула?', ['Да, люди ушли', 'Нет: в последней неделе всего 1 день', 'Да, был сбой'], 1, 'Выгрузка кончается в понедельник 28 сентября, и первая неделя тоже неполная — 5 дней. Неполная неделя всегда меньше полной: сравнивать их напрямую нельзя.'),
+  say('**Пункт 4.** MAU — разные люди за месяц, поле `month`. Рядом посчитай дни месяца и `COUNT(*)`: в `act` одна строка — один человек в один день, так что `COUNT(*)` за месяц — это сумма DAU.'),
+  sqlPuzzle(F, '4.', { goal: 'Собери запрос пункта 4', t: 'Собери запрос: MAU, дни и сумма DAU по месяцам.', extra: ['SELECT month, COUNT(DISTINCT user_id) FROM act;'], why: 'Без `GROUP BY month` три месяца слились бы в одну строку.' }),
+  quiz('MAU июля — 3174, а сумма DAU за июль — 18758. Почему они не равны?', ['Кто заходил 10 дней, в сумме DAU посчитан 10 раз, а в MAU — один', 'В июле был сбой', 'MAU считают по неделям'], 0, 'MAU — сколько разных людей, сумма DAU — сколько «человеко-дней». Их отношение пригодится в следующей главе: это липкость.'),
+  quiz('Все ли месяцы в выгрузке полные?', ['Все три', 'Сентябрь неполный: 28 дней из 30', 'Июль неполный'], 1, 'MAU сентября занижен: двух дней не хватает. Сравнивать его с августом напрямую нельзя.'),
+  pkt('Август — рекорд: 5335 человек. Осталось понять, кто эти люди и остались ли они.')
+] });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== content/83-p7sticky.js ===== */
+/* День 7, глава «Липкость» (p7sticky): пункты 5–7 и вывод задания 1. */
+(function (G) {
+'use strict';
+const PT = G.PT;
+const { RUN, isRunSql, ranFile, sqlPuzzle, eStep, file7, nanoStep, answers, concluded, saveStep7, out, pkt, say, quiz } = PT.K7;
+
+const F = 'ex01.md';
+const HINT = 'Есть ли проблема? Одно число, которое это показывает. Почему рекордный MAU её не опровергает.';
+const ready = t => answers(t) >= 7 && concluded(t, 'Вывод', HINT);
+
+PT.CH.push({ id: 'p7sticky', proj: 'p7', title: 'Липкость', sub: 'Кто сделал рекорд и кто остался', task: 'g1', part: 'пункты 5–7 и вывод', cwd: 'repo',
+  mat: [['README.md', 'Задание 1. Рекорд или проблема'], ['metrics_rus.md', 'Липкость — как часто возвращаются'], ['sql_rus.md', 'Ловушка: деление целых чисел'], ['sql_rus.md', 'Приём 2: группировать можно по условию']],
+  steps: [
+  say('**Липкость** = средний DAU за месяц / MAU. Если липкость 20%, человек из месячной аудитории заходит в среднем в 20% дней — около 6 дней из 30. Липкость падает, когда приходит много тех, кто заглянул раз-другой.'),
+  say('Средний DAU месяца — сумма DAU на число дней: `COUNT(*) * 1.0 / COUNT(DISTINCT date)`. Зачем `* 1.0` — проверь сама.'),
+  eStep('Поймай ловушку', 'Посчитай одним запросом `30 / 400` и `30 * 1.0 / 400`.', 'SELECT 30 / 400, 30 * 1.0 / 400', ['(0, 0.075)'], { after: 'Целое на целое в SQLite — снова целое: дробная часть пропала. `* 1.0` делает число дробным, и деление честное.' }),
+  sqlPuzzle(F, '5.', { goal: 'Собери запрос пункта 5', t: 'Собери запрос: средний DAU, MAU и липкость по месяцам.', extra: ['SELECT month, COUNT(*) / COUNT(DISTINCT date) / COUNT(DISTINCT user_id) FROM act GROUP BY month;'], why: 'Без `* 1.0` целое деление дало бы 0 вместо липкости.' }),
+  quiz('MAU в августе вырос с 3174 до 5335, а липкость упала с 0,191 до 0,150. Что это говорит о пришедших?', ['Пришли люди, которые заглянули раз-другой', 'Старые игроки стали заходить реже', 'Ничего'], 0, 'Аудитория выросла, а заходят в среднем реже. Чтобы понять, кто именно «разбавил» липкость, раздели аудиторию на части.'),
+  say('**Пункт 6.** Раздели MAU каждого месяца на новичков этого месяца и остальных. Группировать можно по условию: `signup_month = month` даёт 1 для новичков месяца и 0 для остальных.'),
+  sqlPuzzle(F, '6.', { goal: 'Собери запрос пункта 6', t: 'Собери запрос: две части MAU и липкость каждой.', extra: ['SELECT month, signup_month, COUNT(DISTINCT user_id) FROM act GROUP BY month, signup_month;'], why: 'По `signup_month` вышла бы строка на каждый месяц регистрации с января, а нужно два куска: новички месяца и остальные.' }),
+  quiz('Чья липкость изменилась?', ['Остальных: 0,251 → 0,246 → 0,254', 'Новичков: 0,109 → 0,080 → 0,102', 'Обеих частей одинаково'], 1, 'У остальных липкость стоит на месте. Упала у новичков августа: рекорд сделали они, и они же заходят реже всех.'),
+  say('**Пункт 7.** Кто остался: сколько новичков июля заходили в августе и сколько новичков августа — в сентябре. Месяц регистрации и месяц активности — два поля `act`: группируй по обоим.'),
+  sqlPuzzle(F, '7.', { goal: 'Собери запросы пункта 7', t: 'Собери два запроса: новички по месяцам и в каких месяцах они заходили. Одна строка лишняя.', extra: ['SELECT signup_month, COUNT(DISTINCT user_id) FROM act GROUP BY signup_month;'], why: 'Без `month` не видно, в каком месяце новичок заходил: только что он вообще был.' }),
+  quiz('Июльских в августе — 396 из 1347 (29%), августовских в сентябре — 465 из 3077 (15%). Если бы август удерживался как июль, сколько людей мы недосчитались?', ['Около 440: 3077 × 0,29 ≈ 905, а пришли 465', 'Около 70: 465 − 396', 'Нисколько: 465 больше, чем 396'], 0, 'В штуках августовских больше, а в доле — вдвое меньше. Сентябрь короче на 2 дня, но такую разницу это не объясняет.'),
+  say('**Вывод** — в конце `ex01.md`: есть ли проблема, одно число, которое это показывает, и почему рекордный MAU её не опровергает.'),
+  nanoStep('src/' + F, 'Впиши ответы и вывод', 'Открой `src/ex01.md` в nano. Впиши ответ в каждую строку `**Ответ:**` и вывод вместо строки-подсказки под «Вывод». Сохрани и выйди.', ready,
+    'После `**Ответ:**` — пробел, числа и ответ на контрольный вопрос. Например:\n```\n**Ответ:** Выгрузка — с 1 июля по 28 сентября, 90 дней. Пользователей 8115, за период зарегистрировались 6015.\n```\nВывод — одним абзацем с числом.',
+    'Заполнено не всё: в каждой из семи строк `**Ответ:**` после двоеточия нужен текст, а под «Вывод» — твой абзац вместо подсказки. Открой файл снова и допиши.'),
+  { k: 'do', goal: 'Прогони задание целиком', t: 'Запусти `' + RUN(F) + '` и проверь, что числа в ответах совпадают с результатами.', ok: ev => ranFile(F)(ev) && /\*\*Ответ:\*\* \S/.test(out(ev)), ans: RUN(F), hint: ['`' + RUN(F) + '`'] },
+  saveStep7(['src/' + F], 'Задание 1: рекорд или проблема'),
+  pkt('Проблема есть, и её показывает одно число: из августовских новичков в сентябре заходили 15%, а из июльских в августе — 29%. Рекордный MAU её не опровергает: его и сделали новички, которые не вернулись.')
+] });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== content/84-p7cohorts.js ===== */
+/* День 7, глава «Когортный отчёт» (p7cohorts): задание 2. */
+(function (G) {
+'use strict';
+const PT = G.PT;
+const { RUN, ranFile, sqlPuzzle, eStep, nanoStep, answers, concluded, saveStep7, out, pkt, say, quiz } = PT.K7;
+
+const F = 'ex02.md';
+const HINT = 'Какие новички уходят и когда? Отличаются ли они от остальных новичков? С числами.';
+const ready = t => answers(t) >= 3 && !/^\| [1-4] \| \|/m.test(t || '') && concluded(t, 'Вывод', HINT);
+
+PT.CH.push({ id: 'p7cohorts', proj: 'p7', title: 'Когортный отчёт', sub: 'Находки, проценты, периоды и странный день', task: 'g2', cwd: 'repo',
+  mat: [['README.md', 'Задание 2. Когортный отчёт'], ['metrics_rus.md', 'Когорта и удержание'], ['metrics_rus.md', 'Как читать когортный отчёт'], ['sql_rus.md', 'Арифметика по колонкам']],
+  steps: [
+  say('Кто-то из аналитиков выгрузил когортный отчёт `data/cohort_report.csv` и ничего к нему не написал. В базе это таблица `cohorts`.\n- **Когорта** — все, кто зарегистрировался в один день.\n- Строка — когорта, столбцы `d0` … `d30` — сколько из неё заходили в день 0, 1, … 30 после регистрации. Это **люди, а не проценты**.\n- Каждая ячейка — календарная дата: когорта + N дней.'),
+  eStep('Посмотри на август', "Выведи `cohort`, `d0`, `d1` и `d7` когорт с 12 по 17 августа.", "SELECT cohort, d0, d1, d7 FROM cohorts WHERE cohort BETWEEN '2026-08-12' AND '2026-08-17'", ["('2026-08-15', 556,"], { after: 'Обычная когорта — 40–50 человек, а 14–17 августа — в разы больше.' }),
+  quiz('Когорты 14–19 августа в `d0` — от сотни до 556 человек, обычно 40–50. Что здесь видно прямо в отчёте, а что — догадка?', ['И размер, и причина видны в отчёте', 'Размер виден, а «реклама или турнир» — догадка, её надо проверить', 'Всё догадка'], 1, 'Отчёт показывает только числа. Объяснение — твоя гипотеза, и к каждой находке нужно написать, как её проверить.'),
+  eStep('Посмотри на начало сентября', 'Выведи `cohort`, `d1`, `d2` и `d3` когорт с 5 по 9 сентября.', "SELECT cohort, d1, d2, d3 FROM cohorts WHERE cohort BETWEEN '2026-09-05' AND '2026-09-09'", ["('2026-09-08', 6, 14, 15)", "('2026-09-07', 16, 3, 14)"]),
+  quiz('Провалены ячейки `2026-09-08 d1` (6), `2026-09-07 d2` (3) и `2026-09-06 d3` (4). Что у них общего?', ['Это одна календарная дата — 9 сентября', 'Это одни выходные', 'Это последние когорты'], 0, 'Когорта + N дней: 8 + 1, 7 + 2, 6 + 3 — всё 9 сентября. В отчёте такое видно как косую линию.'),
+  quiz('Внизу справа ячейки пустые. Что это значит?', ['Никто не зашёл', 'Эти дни ещё не наступили: выгрузка кончилась 28 сентября', 'Отчёт сломан'], 1, 'Пустое — не ноль. В базе там `NULL`, и при подсчёте удержания такие когорты нужно отбрасывать.'),
+  say('В Бассейне находки ищут глазами: открывают CSV в LibreOffice Calc и включают цветовую шкалу — отдельно для штук и для процентов. Нужно не меньше четырёх: где (когорта и столбец), что видно, как это объяснить и как проверить.'),
+  say('**Пункт 2.** Удержание дня N = dN / d0. Считай прямо по колонкам: `ROUND(d7 * 100.0 / d0, 1)` — `100.0`, а не `100`, иначе деление целое. Отдельно найди лучшие когорты в штуках и в процентах.'),
+  sqlPuzzle(F, '2.', { goal: 'Собери запросы пункта 2', t: 'Собери три запроса: удержание всех когорт, лучшие по `d7` в штуках и в процентах. Одна строка лишняя.', extra: ['SELECT cohort, d0, ROUND(d7 * 100 / d0, 1) FROM cohorts WHERE d7 IS NOT NULL ORDER BY d7 DESC LIMIT 3;'], why: '`* 100` без точки дал бы целые проценты, а сортировка по `d7` — лучших в штуках, а не в процентах.' }),
+  quiz('Лучшая когорта в штуках — 2026-08-15 (27 человек на 7-й день), в процентах — 2026-08-08 (33,3%). Почему картина поменялась?', ['Большая когорта удерживает больше людей, но меньшую долю', 'Ошибка в запросе', 'В августе считают иначе'], 0, 'Когорты волны в штуках сверху, а в процентах внизу: 3–5% на 7-й день.'),
+  say("**Пункт 3.** Периоды. Границы видно по `d0`: до 14 августа, волна 14–19 августа, с 20 августа. Группировать можно по двум условиям сразу: `GROUP BY cohort >= '2026-08-14', cohort >= '2026-08-20'` — получится три группы.\n\nУдержание периода — от сумм: `SUM(d7) * 100.0 / SUM(d0)`. Когорты, у которых день ещё не наступил, отбрасывай: `WHERE d7 IS NOT NULL`."),
+  sqlPuzzle(F, '3.', { goal: 'Собери запросы пункта 3', t: 'Собери четыре запроса: когорты и новички периода, потом удержание дня 1, 7 и 30. Одна строка лишняя.', extra: ["SELECT MIN(cohort), COUNT(*), ROUND(SUM(d7) * 100.0 / SUM(d0), 1) FROM cohorts GROUP BY cohort >= '2026-08-14', cohort >= '2026-08-20';"], why: 'Без `WHERE d7 IS NOT NULL` в знаменатель попали бы новички, чей 7-й день не наступил, — удержание вышло бы ниже настоящего.' }),
+  quiz('Удержание дня 30 после волны посчитано по 10 когортам из 40. Почему?', ['У остальных 30-й день ещё не наступил', 'Остальные пустые из-за сбоя', 'Так задано в отчёте'], 0, 'Это тоже ответ на контрольный вопрос: по скольким когортам посчитано число, пишут рядом с числом.'),
+  quiz('Удержание дня 7 после волны от сумм — 13,8%, а среднее процентов когорт — 15,4%. Почему они разные?', ['В среднем процентов маленькая когорта весит столько же, сколько большая', 'Ошибка округления', 'Одно из чисел неверное'], 0, 'От сумм каждый новичок весит одинаково. Среднее процентов даёт маленьким когортам лишний вес — поэтому выбирают суммы.'),
+  say('**Пункт 4.** Самая странная находка — провал 9 сентября. Подтверди её не по `cohorts`, а по `activity`: сколько людей заходили в дни вокруг. И проверь, только новички или все: старые игроки — те, у кого `signup_date` раньше 1 июля.'),
+  sqlPuzzle(F, '4.', { goal: 'Собери запросы пункта 4', t: 'Собери два запроса: все, кто заходил 6–12 сентября, и только старые игроки. Одна строка лишняя.', extra: ["SELECT date, COUNT(*) FROM act WHERE signup_date >= '2026-07-01' AND date BETWEEN '2026-09-06' AND '2026-09-12' GROUP BY date;"], why: 'Это новички, а нужно проверить остальных: `signup_date < \'2026-07-01\'`.' }),
+  quiz('Старые игроки 9 сентября — 125 вместо 450. Что это значит?', ['Сбой коснулся всех: дело в сайте, а не в новичках', 'Старые игроки ушли навсегда', 'Это был выходной'], 0, 'Все ячейки, которые выпадают на 9 сентября, занижены — например, удержание дня 1 когорты 2026-09-08. Их нельзя брать как есть.'),
+  nanoStep('src/' + F, 'Впиши находки, ответы и вывод', 'Открой `src/ex02.md` в nano. Заполни таблицу находок (четыре строки), строки `**Ответ:**` и вывод. Сохрани и выйди.', ready,
+    'Строка таблицы — пять полей через `|`. Например:\n```\n| 1 | когорты 2026-08-14 — 2026-08-19, столбец d0 | от 105 до 556 человек вместо обычных 40–50 | волна регистраций | регистрации по дням в users |\n```\nВывод: какие новички уходят, когда, чем отличаются — с числами.',
+    'Заполнено не всё: нужны четыре строки находок, три ответа и абзац под «Вывод» вместо подсказки. Открой файл снова и допиши.'),
+  { k: 'do', goal: 'Прогони задание целиком', t: 'Запусти `' + RUN(F) + '`.', ok: ev => ranFile(F)(ev) && /\*\*Ответ:\*\* \S/.test(out(ev)), ans: RUN(F), hint: ['`' + RUN(F) + '`'] },
+  saveStep7(['src/' + F], 'Задание 2: когортный отчёт'),
+  pkt('Сильнее всего уходят новички волны, и уходят сразу: на следующий день вернулся 21% против 35% до волны. Почему — в задании 3.')
+] });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== content/85-p7why.js ===== */
+/* День 7, глава «Почему уходят» (p7why): задание 3. */
+(function (G) {
+'use strict';
+const PT = G.PT;
+const { RUN, ranFile, sqlPuzzle, eStep, nanoStep, answers, concluded, saveStep7, out, pkt, say, quiz } = PT.K7;
+
+const F = 'ex03.md';
+const HINT = 'Какие гипотезы идут в задание 4 и с каким вердиктом.';
+const ready = t => answers(t) >= 5 && !/^\| [1-6]\. \| \|/m.test(t || '') && !/^\| \| \| \|$/m.test(t || '') && ((t || '').match(/^Вердикт: \S/gm) || []).length >= 4 && concluded(t, 'Вывод', HINT);
+
+PT.CH.push({ id: 'p7why', proj: 'p7', title: 'Почему уходят', sub: 'Путь новичка, сигналы и четыре гипотезы', task: 'g3', cwd: 'repo',
+  mat: [['README.md', 'Задание 3. Почему уходят'], ['lichess_rus.md', 'Механики, которые пригодятся'], ['signals_rus.md', 'Сигналы'], ['sql_rus.md', 'Приём 1: доля — это AVG от условия']],
+  steps: [
+  pkt('Сейчас захочется придумать за человека, почему он ушёл. Представь, что кто-то так объяснил твой уход: не спросил, а сразу решил, какой кнопкой тебя вернуть. С этим чувством и смотри на путь новичка.'),
+  say('**Путь новичка.** В Бассейне открываешь lichess.org в приватном окне — играть можно без регистрации — и проходишь первый день: главная, первая партия, экран после партии, что дальше. Если сайт не открывается — скриншоты из `materials/screens/`. В таблице не меньше 6 шагов: что видит новичок, что может сделать, где может уйти.'),
+  quiz('Новичок проиграл первую партию. Что ему предлагает экран после партии?', ['Разбор ошибок и подходящий урок', 'Реванш или нового соперника: играть дальше', 'Ничего'], 1, 'Кнопка анализа есть, но сбоку. Главное на экране — сыграть ещё. Это шаг, на котором живёт первая гипотеза.'),
+  say('**Сигналы** — письма, посты, отзывы, идеи коллег. Сигнал — не факт: громкий пост может ничего не значить, а тихая жалоба — оказаться главной. Часть сигналов вообще не про удержание. Для каждого решаешь: к какой гипотезе он относится, веришь ли ему и почему.'),
+  quiz('Опрос ушедших: письмо отправили 900 новичкам, ответили 17. Самый частый ответ — «нет времени». Верим?', ['Да: это прямой ответ ушедших', 'Осторожно: ответили 2%, а «нет времени» часто вежливая отговорка', 'Опросы всегда врут'], 1, 'Ответили те, кому не лень отвечать, — это не все ушедшие. Сигнал тихий и слабый, но не бесполезный.'),
+  quiz('Коллега предлагает каждый вечер слать новичкам письмо «Ты пропустил 3 партии!». К какой гипотезе это?', ['К H1', 'Ни к какой: это давление на игрока, тёмный паттерн — против принципов Lichess', 'К H4'], 1, 'Такое решение получает флаг, какой бы сильной ни была аналитика. Самый опасный сигнал — тот, который хочется сразу взять в работу.'),
+  say('Четыре гипотезы команды:\n- **H1. После поражения — тупик**: экран после партии предлагает только играть дальше;\n- **H2. Быстрая игра слишком быстрая**: новичок берёт контроль времени, не понимая его, и проигрывает по времени;\n- **H3. Обучение спрятано**: уроки и задачи держат, но новичок их не находит;\n- **H4. Первый рейтинг слишком высокий**: все начинают с 1500, и новичка сводят с сильными.\n\nДля каждой — шаг пути, что будет видно в данных, если она верна, запрос и вердикт: подтверждается, не опровергнута, но есть другое объяснение, опровергнута или не проверить этими данными.'),
+  say('**H1.** Если тупик после поражения правда гонит новичков, то проигравшие все партии в первый день возвращаются заметно реже. Сравни две группы одним запросом: `GROUP BY wins0 = 0`. Доля вернувшихся — `AVG(back_w1)`, и только у тех, чья неделя целиком в выгрузке.'),
+  sqlPuzzle(F, 'H1.', { goal: 'Собери запрос H1', t: 'Собери запрос: возвраты за неделю у проигравших всё и у остальных.', extra: ['SELECT wins0 = 0, COUNT(*), ROUND(AVG(back_w1) * 100, 1) FROM newcomers GROUP BY wins0 = 0;'], why: 'Без `full_week = 1` в группы попали бы новички последней недели: их неделя не прошла, и они «не вернулись» раньше времени.' }),
+  quiz('Проиграли всё — вернулись 38,4%, остальные — 67,3%. Какое другое объяснение даёт тот же результат?', ['Слабые и незаинтересованные и проигрывают, и уходят — экран тут ни при чём', 'Ошибка в данных', 'Другого объяснения нет'], 0, 'Связь в данных ещё не причина. Это другое объяснение проверишь в конце главы.'),
+  say('**H2.** Новичок берёт `1+0`, не понимая, что это минута на всю партию, и проигрывает по времени.'),
+  quiz('Есть ли в данных контроль времени или причина поражения?', ['Есть: games0', 'Нет: только партии, победы, задачи и уроки', 'Есть: lessons0'], 1, 'Значит, вердикт H2 — «не проверить этими данными», и пишут, каких данных не хватает. Запрос всё равно полезен: видно, что возвраты растут с числом партий в первый день.'),
+  sqlPuzzle(F, 'H2.', { goal: 'Собери запрос H2', t: 'Собери запрос: возвраты по числу партий в первый день.', extra: ['SELECT games0, ROUND(AVG(back_w1) * 100, 1) FROM newcomers WHERE full_week = 1;'], why: 'Без `GROUP BY games0` вышла бы одна строка на всех.' }),
+  say('**H3.** Если обучение спрятано, уроки и задачи в первый день находят немногие, а нашедшие возвращаются чаще. Два запроса: доля нашедших — `AVG(lessons0 > 0)` (доля — это AVG от условия), и сравнение групп по `lessons0 + puzzles0 > 0`.'),
+  sqlPuzzle(F, 'H3.', { goal: 'Собери запросы H3', t: 'Собери два запроса: доля нашедших уроки и задачи и возвраты нашедших и остальных. Одна строка лишняя.', extra: ['SELECT ROUND(AVG(lessons0), 1), ROUND(AVG(puzzles0), 1) FROM newcomers;'], why: '`AVG(lessons0)` — среднее число уроков, а не доля тех, кто открыл хоть один.' }),
+  say('**H4.** Если первый рейтинг слишком высокий, новичков сводят с сильными, и в первый день они выигрывают намного реже половины. Доля побед — `SUM(wins0) * 100.0 / SUM(games0)`.'),
+  sqlPuzzle(F, 'H4.', { goal: 'Собери запрос H4', t: 'Собери запрос: доля побед в первый день по месяцам регистрации.', extra: ['SELECT signup_month, SUM(wins0) / SUM(games0) FROM newcomers GROUP BY signup_month;'], why: 'Целое на целое даёт 0: нужно `* 100.0`.' }),
+  quiz('Доля побед в первый день — 42–46%. Вердикт H4?', ['Подтверждается', 'Опровергнута', 'Не проверить этими данными: рейтинга соперников нет'], 2, 'Новички проигрывают чуть чаще, чем выигрывают, — но без рейтинга соперников не сказать, сильнее ли их соперники.'),
+  say("**Проверка на честность.** Сильнее всех выглядит H1: разница 29 пунктов. Но в августе была волна, и её новички проигрывали чаще. Повтори проверку внутри одного периода из задания 2 — до волны: `signup_date < '2026-08-14'`."),
+  sqlPuzzle(F, 'Проверка', { goal: 'Собери проверку на честность', t: 'Собери запрос H1 внутри периода до волны.', extra: ["SELECT wins0 = 0, COUNT(*), ROUND(AVG(back_w1) * 100, 1) FROM newcomers WHERE full_week = 1 AND signup_date >= '2026-08-14' GROUP BY wins0 = 0;"], why: "С `>=` в группу попала бы сама волна. Период до неё — `signup_date < '2026-08-14'`." }),
+  quiz('До волны: проиграли всё — 60,8%, остальные — 76,7%. Разница 16 пунктов вместо 29. Что это значит?', ['Эффект пропал', 'Эффект остался, но почти половину разницы давала волна', 'Эффект вырос'], 1, 'Новички волны и проигрывали чаще, и уходили чаще — это раздувало H1. В задании 4 влияние H1 считаем по 16 пунктам, а не по 29.'),
+  eStep('А что с H3?', 'Повтори сравнение H3 внутри того же периода до волны: возвраты нашедших уроки или задачи и остальных.', "SELECT lessons0 + puzzles0 > 0, COUNT(*), ROUND(AVG(back_w1) * 100, 1) FROM newcomers WHERE full_week = 1 AND signup_date < '2026-08-14' GROUP BY lessons0 + puzzles0 > 0", ['(0, 1394, 70.4)', '(1, 548, 79.9)'], { after: 'Разница 9,5 пункта вместо 15,5: новички волны и учились реже, и уходили чаще. Без этой проверки H3 выглядела бы вдвое сильнее.' }),
+  nanoStep('src/' + F, 'Впиши путь, сигналы, гипотезы и вывод', 'Открой `src/ex03.md` в nano. Заполни таблицу пути (6 шагов), таблицу сигналов, у каждой гипотезы шаг пути, что будет видно и вердикт, строки `**Ответ:**` и вывод. Сохрани и выйди.', ready,
+    'Строка пути — четыре поля через `|`:\n```\n| 4. | экран после партии: «Реванш», «Новый соперник» | играть дальше | проиграл — и ничего не объясняют |\n```\nВердикт — одно из четырёх: подтверждается; не опровергнута, но есть другое объяснение; опровергнута; не проверить этими данными.',
+    'Заполнено не всё: нужны 6 шагов пути, сигналы, вердикты H1–H4, пять ответов и абзац под «Вывод». Открой файл снова и допиши.'),
+  { k: 'do', goal: 'Прогони задание целиком', t: 'Запусти `' + RUN(F) + '`.', ok: ev => ranFile(F)(ev) && /\*\*Ответ:\*\* \S/.test(out(ev)), ans: RUN(F), hint: ['`' + RUN(F) + '`'] },
+  saveStep7(['src/' + F], 'Задание 3: почему уходят'),
+  pkt('В задание 4 идут H1 — подтверждается, H3 — не опровергнута, но есть другое объяснение, H2 и H4 — не проверить этими данными. Опровергнутых нет: значит, оценивать будем все четыре.')
+] });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== content/86-p7rice.js ===== */
+/* День 7, глава «Что делать первым» (p7rice): задание 4. */
+(function (G) {
+'use strict';
+const PT = G.PT;
+const { RUN, isRunSql, isPyFile, sqlPuzzle, file7, nanoStep, answers, concluded, saveAns7, pushed7, rowsOf, L, lines, out, pkt, say, quiz } = PT.K7;
+
+const F = 'ex04.md';
+const RICE = 'src/rice.csv';
+const HEAD = 'id,name,reach,impact,confidence,effort,principles,comment';
+const HINT = 'Какую гипотезу берёшь в задание 5 и почему.';
+const ready = t => answers(t) >= 6 && !/^\| H[1-4] \| \|/m.test(t || '') && concluded(t, 'Выбор', HINT);
+/* the cells of one CSV line: a comma inside double quotes does not split */
+const cells = l => { const r = []; let cur = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === ',' && !q) { r.push(cur); cur = ''; } else cur += ch; } r.push(cur); return r.map(c => c.trim()); };
+/* the estimates are hers: any table that db.py reads and that follows rice_rus.md will do */
+function riceProblem(t) {
+  const ls = lines(t || '').filter(l => l.trim());
+  if (ls[0] !== HEAD) return 'Первая строка — названия колонок `' + HEAD + '`, её не меняй.';
+  const rows = ls.slice(1).map(cells);
+  for (const id of ['H1', 'H2', 'H3', 'H4']) if (!rows.some(r => r[0] === id)) return 'Нет строки ' + id + ': гипотезы из шаблона не удаляй.';
+  for (const r of rows) {
+    const [id, , reach, impact, conf, effort, pr] = r;
+    if (r.length > 8) return 'В строке ' + id + ' колонок больше восьми. Дробь пиши через точку — `0.5`, а текст с запятой бери в двойные кавычки.';
+    if (!/^\d+(\.\d+)?$/.test(reach || '')) return 'В строке ' + id + ' охват (`reach`) — число новичков в месяц, например `1134`.';
+    if (!['3', '2', '1', '0.5', '0.25'].includes(impact)) return 'В строке ' + id + ' влияние (`impact`) — 3, 2, 1, 0.5 или 0.25.';
+    if (!['100', '80', '50'].includes(conf)) return 'В строке ' + id + ' уверенность (`confidence`) — 100, 80 или 50.';
+    if (!/^\d+(\.\d+)?$/.test(effort || '') || !(+effort > 0)) return 'В строке ' + id + ' трудозатраты (`effort`) — человеко-дни, число больше нуля.';
+    if (!['да', 'риск', 'нет'].includes(pr)) return 'В строке ' + id + ' поле `principles` — да, риск или нет.';
+  }
+  return null;
+}
+const riceCommitted = S => Object.values(S.git.commits).some(c => c.msg === 'rice' && c.tree[RICE] === file7(S, RICE));
+const PATHS = [RICE, 'src/' + F];
+
+PT.CH.push({ id: 'p7rice', proj: 'p7', title: 'Что делать первым', sub: 'Охват, RICE и коммит rice', task: 'g4', cwd: 'repo',
+  mat: [['README.md', 'Задание 4. Что делать первым'], ['rice_rus.md', 'Четыре оценки'], ['rice_rus.md', 'Как заполнять src/rice.csv'], ['budget_rus.md', 'Ориентиры по трудозатратам']],
+  steps: [
+  say('Гипотез больше, чем сил. **RICE** сравнивает их по одной шкале:\n- **R**, охват — сколько новичков в месяц затронет изменение;\n- **I**, влияние — 3, 2, 1, 0.5 или 0.25;\n- **C**, уверенность — 100, 80 или 50;\n- **E**, трудозатраты — человеко-дни всех ролей.\n\nОценка = R × I × C / 100 / E. Само число ничего не значит — важно, какая гипотеза выше какой.'),
+  say('**Пункт 1.** За какой месяц считать охват? Сравни месяцы: сколько новичков и какая доля из них с проблемой.'),
+  sqlPuzzle(F, '1.', { goal: 'Собери запрос пункта 1', t: 'Собери запрос: новички по месяцам, доля проигравших всё и доля без уроков и задач.', extra: ['SELECT signup_month, COUNT(*) FROM newcomers;'], why: 'Без `GROUP BY signup_month` три месяца слились бы в одну строку.' }),
+  quiz('Какой месяц ближе к тому, что будет после запуска?', ['Август: самый большой', 'Июль: полный и без волны', 'Сентябрь: последний'], 1, 'В августе волна — охват раздуло бы больше чем вдвое. В сентябре 28 дней и своя маленькая волна. Выбор и причину пишут в `ex04.md`.'),
+  say("**Охват.** Кого считать затронутым — всех, кто увидит изменение, или только тех, у кого проблема? Здесь считаем тех, кто увидит. Для H1 экран после поражения видит каждый, кто проиграл хоть одну партию: `games0 > wins0`. Месяц — июль: `signup_month = '2026-07'`."),
+  sqlPuzzle(F, '2.', { goal: 'Собери охват H1', t: 'Собери запрос охвата H1.', extra: ['SELECT COUNT(*) FROM newcomers WHERE games0 > wins0;'], why: 'Без месяца посчитаны все три месяца сразу, а охват — в месяц.' }),
+  sqlPuzzle(F, '3.', { goal: 'Собери охват H2', t: 'Быструю игру видит каждый новичок. Собери запрос охвата H2.', extra: ['SELECT COUNT(*) FROM newcomers;'], why: 'Без месяца — все новички за три месяца.' }),
+  sqlPuzzle(F, '4.', { goal: 'Собери охват H3', t: 'Изменение для тех, кто в первый день не нашёл ни урока, ни задачи. Собери запрос охвата H3.', extra: ["SELECT COUNT(*) FROM newcomers WHERE signup_month = '2026-07' AND lessons0 + puzzles0 > 0;"], why: '`> 0` — те, кто обучение нашёл. Изменение для остальных: `= 0`.' }),
+  sqlPuzzle(F, '5.', { goal: 'Собери охват H4', t: 'Рейтинг 1500 получает каждый новичок. Собери запрос охвата H4.', extra: ["SELECT COUNT(*) FROM newcomers WHERE signup_month = '2026-07' AND wins0 = 0;"], why: 'Первый рейтинг получают все, а не только проигравшие.' }),
+  say('**Трудозатраты** — для того решения, которое реально предложишь, по ориентирам из `budget_rus.md`. Например, новый блок на готовом экране, данные для которого уже есть: дизайн 2 + фронтенд 3. И эксперимент: показать изменение части новичков и сравнить с остальными — фронтенд 1, бэкенд 2, аналитик 3. Итого 11 человеко-дней.'),
+  quiz('H4 — поменять первый рейтинг: бэкенд 15–25 дней. Лимит разработки — 20 человеко-дней на квартал. Что с H4?', ['Влезает', 'Скорее всего, не влезает в лимит разработки, как ни высока оценка', 'Лимит неважен'], 1, 'Фронтенд и бэкенд вместе — не больше 20 дней. Плюс рейтинг — ядро системы: до запуска 2–4 недели обсуждения с сообществом.'),
+  say('**Уверенность** — из вердикта задания 3: 80 — данные поддерживают, но есть другое объяснение; 50 — проверить нечем. **Влияние** — по разнице в данных: у H1 внутри периода 16 пунктов — среднее (1), у H3 — 9 пунктов, малое (0.5).'),
+  { k: 'do', goal: 'Посмотри шаблон таблицы', t: 'Выведи `src/rice.csv`.', ok: ev => /^(cat|head)( -n ?\d+)? (\.\/)?src\/rice\.csv$/.test(L(ev)) && /^id,name/m.test(out(ev)), ans: 'cat ' + RICE, after: 'Первая строка — названия колонок, её не трогай. В строках H1–H4 пока пусто после названия.', hint: ['`cat` и путь к файлу', '`cat src/rice.csv`'] },
+  nanoStep(RICE, 'Заполни RICE', 'Открой `src/rice.csv` в nano и заполни оценки H1–H4: охват, влияние, уверенность, трудозатраты, принципы и комментарий. Сохрани и выйди.', t => !riceProblem(t),
+    'Строка — восемь колонок через запятую. Например:\n```\nH1,После поражения — тупик,1134,1,80,11,да,"охват за июль, см. ex04.md"\n```\nДробь — через точку: `0.5`. Текст с запятой — в двойных кавычках.',
+    (ev, S) => riceProblem(file7(S, RICE)) + ' Открой файл в nano ещё раз и поправь.'),
+  { k: 'do', goal: 'Проверь, что таблица прочиталась', t: 'Запусти `python3 src/db.py`: если какое-то число не распозналось, он напишет строку с `[!]`.', ok: ev => isPyFile('db.py')(ev) && !/\[!\]/.test(out(ev)) && /rice: [4-9] строк/.test(out(ev)), ans: 'python3 src/db.py', hint: ['`python3 src/db.py`'] },
+  { k: 'do', goal: 'Найди лидера', t: 'Запусти раздел «Таблица RICE» из `ex04.md`: запрос уже в заготовке.', ok: ev => isRunSql(ev) && /7\. Таблица/.test(L(ev)) && rowsOf(out(ev)).length >= 4 && !rowsOf(out(ev)).some(r => /ОШИБКА|None/.test(r)), ans: RUN(F, '7. Таблица'), after: 'Порядок строк — твой ответ на вопрос «что делать первым». С оценками из подсказки: H1 — 82, H2 — 45, H3 — 34, H4 — 23.', hint: ['`run_sql.py`, файл и заголовок в кавычках', '`' + RUN(F, '7. Таблица') + '`'] },
+  quiz('Какое одно число перевернёт лидера?', ['Влияние H2 с 0.5 на 1: H2 станет 90 и обгонит H1 (82)', 'Трудозатраты H4 с 29 на 28', 'Название H1'], 0, 'Или охват H1 только по проигравшим все партии: 321 вместо 1134, и H1 упадёт до 23. Числа, от которых зависит лидер, на защите проверяют первыми.'),
+  nanoStep('src/' + F, 'Впиши охват, трудозатраты и выбор', 'Открой `src/ex04.md` в nano. Впиши месяц, ответы к охватам и таблице RICE, таблицу трудозатрат H1–H4 и выбор. Сохрани и выйди.', ready,
+    'Строка трудозатрат — решение, роли и итог:\n```\n| H1 | блок «разбор одного хода» на экране после поражения | дизайн 2, фронтенд 3; эксперимент 6 | 11 |\n```\nВыбор — какую гипотезу берёшь и почему.',
+    'Заполнено не всё: нужны шесть ответов, строки H1–H4 в таблице трудозатрат и абзац под «Выбор». Открой файл снова и допиши.'),
+  say('Порядок коммитов проверяют: коммит, который заполнил `rice.csv`, должен стоять раньше первого коммита с решением в `ex05.md`. Сообщение — ровно `rice`. Менять оценку потом можно, но тогда в `ex05.md` честно пишут, что поменяла и почему.'),
+  { k: 'do', goal: 'Закоммить rice', t: 'Закоммить `src/rice.csv` и `src/ex04.md` с сообщением ровно `rice` и запушь.', ok: (ev, S) => pushed7(PATHS)(ev, S) && riceCommitted(S), ans: S => saveAns7(S, PATHS, 'rice'), ff: ['git add ' + PATHS.join(' '), 'git commit -m "rice"', 'git push'], near: [[(ev, S) => /^git commit/.test(ev.line || '') && !riceCommitted(S) && ev.code === 0, 'Коммит есть, но сообщение не `rice`. По заданию оно ровно такое: поправь что-нибудь в `src/rice.csv` (например, комментарий) и закоммить снова с `-m "rice"`.']], hint: ['`git add`, потом `git commit -m "rice"`, потом `git push`'] },
+  pkt('Оценки записаны в историю раньше решения. Теперь — само решение для лидера.')
+] });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== content/87-p7solution.js ===== */
+/* День 7, глава «Решение» (p7solution): задание 5. */
+(function (G) {
+'use strict';
+const PT = G.PT;
+const { RUN, ranFile, sqlPuzzle, file7, nanoStep, answers, saveStep7, sh, L, lines, out, pkt, say, quiz } = PT.K7;
+
+const F = 'ex05.md';
+const WF = 'src/wireframe.html';
+const TPL = 'materials/wireframes/h1_posle_partii.html';
+const CP = 'cp ' + TPL + ' ' + WF;
+/* the «Стало» column has a new block, and the notes are hers */
+const wired = t => { const i = (t || '').indexOf('<h2>Стало</h2>'); return i > 0 && t.slice(i).includes('class="box new"') && !t.includes('<li>…</li>'); };
+const HINTS = ['Одно изменение и экран. Что означает каждая пометка каркаса.', 'Кто увидит изменение, как сайт это определит, сколько человек в месяц.', 'Условие с числом и сроком. Что делаем, если оно выполнилось.', 'Какой принцип решение задевает сильнее всего и почему не нарушает. Как от изменения отказаться.', 'Один главный риск и что с ним делаем.'];
+const ready = t => answers(t) >= 2 && /^Гипотеза: \S/m.test(t || '') && /^Итого: \S/m.test(t || '') && !/^\| \| \| \| \|$/m.test(t || '') && HINTS.every(h => !lines(t || '').includes(h));
+
+PT.CH.push({ id: 'p7solution', proj: 'p7', title: 'Решение', sub: 'Каркас «было / стало», смета, метрика и критерий ошибки', task: 'g5', cwd: 'repo',
+  mat: [['README.md', 'Задание 5. Решение'], ['budget_rus.md', 'Ставки'], ['budget_rus.md', 'Чем ещё платим'], ['rules_rus.md', 'Требования учебного кейса — сквозное требование']],
+  steps: [
+  pkt('Заметила привычку? Когда на что-то потрачено много времени, мы вспоминаем замысел так, чтобы он походил на результат. Поэтому что заставит тебя признать ошибку, записывают заранее.'),
+  say('Одно изменение для лидера — H1, экран после партии. Не экран мечты, а то, что команда сделает за 6 недель и за деньги из бюджета и что не стыдно показать сообществу Lichess: без давления, рекламы и платных функций.\n\nСначала **каркас**: серые блоки и подписи, без цвета и красоты.'),
+  { k: 'do', goal: 'Найди шаблоны', t: 'Выведи, что лежит в `materials/wireframes`.', ok: ev => sh(/^ls( -\w+)* (\.\/)?materials\/wireframes\/?$/)(ev) && /h1_posle_partii/.test(out(ev)), ans: 'ls materials/wireframes', after: 'По шаблону на гипотезу: `h1_posle_partii.html` — экран после партии, `h2…` — быстрая игра, `h3…` — обучение, `h4…` — рейтинг, `svoya.html` — пустой.', hint: ['`ls` и путь к папке', '`ls materials/wireframes`'] },
+  say('`cp откуда куда` копирует файл: исходник остаётся на месте, рядом появляется копия под новым именем. Шаблон не меняют — работают с копией.'),
+  { k: 'do', goal: 'Скопируй шаблон', t: 'Скопируй шаблон H1 в `src/wireframe.html`.', ok: (ev, S) => file7(S, WF) === PT.W7.tree[TPL], ans: CP, hint: ['`cp`, шаблон и куда положить копию', '`' + CP + '`'] },
+  { k: 'img', file: WF, alt: 'Каркас экрана после партии', t: 'Слева «Было» — набросок экрана сейчас, справа «Стало» — пока копия. В Бассейне сверяют «Было» с сайтом или скриншотом и открывают файл в браузере.' },
+  say('Меняешь только «Стало»:\n- новый элемент — блок с `class="box new"`;\n- убранный — добавь к классу `gone`: `class="box gone"`;\n- пометки объясни списком под каркасом.\n\nКак это делается, написано в комментарии в начале шаблона.'),
+  nanoStep(WF, 'Нарисуй «Стало»', 'Открой `src/wireframe.html` в nano. В колонке «Стало» добавь новый блок, пометь убранное и впиши пометки вместо `<li>…</li>`. Сохрани и выйди.', wired,
+    'Новый блок в «Стало», под итогом партии:\n```\n<div class="box new">1. Где ты мог сыграть лучше: одна позиция и кнопка «Посмотреть ход»</div>\n```\nВ списке «Пометки» — что означает каждая.',
+    'Пока не всё: в колонке «Стало» нужен блок с `class="box new"`, а в «Пометках» — твои пункты вместо `<li>…</li>`.'),
+  { k: 'img', file: WF, alt: 'Каркас: было и стало', t: 'Зелёная рамка — новое, зачёркнутое — убранное.' },
+  say('**Смета** — по ролям и человеко-дням, ставки из `budget_rus.md`. Проверь три лимита: деньги, дни разработки, срок. И допиши то, что не в рублях: место на экране, привычки опытных игроков, время до результата, на что не хватит лимита.'),
+  quiz('В смете: дизайнер 2, фронтенд 4, бэкенд 2, аналитик 3 и модератор 4 дня. Сколько дней идёт в лимит разработки?', ['6: фронтенд и бэкенд', '15: все роли', '11: все, кроме модератора'], 0, 'Лимит разработки — фронтенд и бэкенд вместе, не больше 20 дней. Остальные роли идут только в деньги.'),
+  say('**Что измерим.** Главная метрика — через поля `newcomers`: для H1 — доля вернувшихся за неделю (`back_w1`) среди новичков, которые проиграли хотя бы одну партию (`games0 > wins0`). Её значение сейчас — запросом. **Ограничитель** — что не должно ухудшиться: сколько партий новичок играет в первый день.'),
+  sqlPuzzle(F, 'Метрика', { goal: 'Собери метрику сейчас', t: 'Собери запрос: главная метрика у новичков июля.', extra: ["SELECT ROUND(AVG(back_w1) * 100, 1), COUNT(*) FROM newcomers WHERE full_week = 1 AND signup_month = '2026-07' AND wins0 = 0;"], why: 'Изменение увидят все, кто проиграл хоть одну партию, а не только проигравшие всё: `games0 > wins0`.' }),
+  sqlPuzzle(F, 'Ограничитель', { goal: 'Собери ограничитель сейчас', t: 'Собери запрос: партий в первый день у новичков июля.', extra: ['SELECT ROUND(AVG(games0), 2), COUNT(*) FROM newcomers;'], why: 'Сравнивают с тем же месяцем, что и метрику: июль, без волны.' }),
+  quiz('Когда записывают, что докажет ошибку?', ['После запуска, когда видны результаты', 'До запуска: условие с числом и сроком', 'Не записывают'], 1, 'Например: «если через 4 недели доля вернувшихся с блоком выше контрольной меньше чем на 2 пункта — убираем блок и берём H2». Записанное заранее не подгонишь под результат.'),
+  nanoStep('src/' + F, 'Опиши решение', 'Открой `src/ex05.md` в nano. Заполни гипотезу и шаблон, все семь разделов, смету с итогом и строки `**Ответ:**`. Сохрани и выйди.', ready,
+    'Строка сметы — роль, дни, ставка и сумма:\n```\n| Фронтенд | 4 | 20 000 ₽ | 80 000 ₽ |\n```\nКаждую строку-подсказку раздела замени своим текстом.',
+    'Заполнено не всё: гипотеза, смета с итогом, два ответа и текст вместо строк-подсказок во всех разделах. Открой файл снова и допиши.'),
+  { k: 'do', goal: 'Прогони задание целиком', t: 'Запусти `' + RUN(F) + '`.', ok: ev => ranFile(F)(ev) && /\*\*Ответ:\*\* \S/.test(out(ev)), ans: RUN(F), hint: ['`' + RUN(F) + '`'] },
+  saveStep7([WF, 'src/' + F], 'Задание 5: решение'),
+  pkt('Решение есть: что меняем, для кого, сколько стоит, как измерим и что докажет ошибку. И коммит rice стоит раньше.')
+] });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== content/88-p7decomp.js ===== */
+/* День 7, глава «Разложить проблему» (p7decomp): задание 6. */
+(function (G) {
+'use strict';
+const PT = G.PT;
+const { nanoStep, saveStep7, pkt, say, quiz } = PT.K7;
+
+const D = 'src/problem_decomposition.md';
+const ready = t => /^## Краткий итог\s*\n\s*\n\S/m.test(t || '') && ((t || '').match(/^\| ?[1-3]\. /gm) || []).length >= 3 && /\bH[1-5]\b/.test(t || '');
+
+PT.CH.push({ id: 'p7decomp', proj: 'p7', title: 'Разложить проблему', sub: 'Три измеримые составляющие одной гипотезы', task: 'g6', cwd: 'repo',
+  mat: [['README.md', 'Задание 6. Разложить проблему на измеримые составляющие']],
+  steps: [
+  say('Похожие результаты в данных бывают от разных затруднений — и требуют разных действий. Инструмент: взять одну гипотезу, которую данные не проверяют до конца, и разложить её на **три измеримые составляющие**. Для каждой:\n- **что может происходить** — конкретное затруднение: у какой группы и на каком шаге пути;\n- **как проверить** — что измерять, по какому источнику, в каких единицах; для доли — числитель и знаменатель;\n- **что уже известно и чего не хватает** — со ссылкой на задание 3.'),
+  quiz('Какую гипотезу взять?', ['H1: она подтверждается', 'H3: связь в данных есть, а причины не видно', 'Любую опровергнутую'], 1, 'Нашедшие обучение возвращаются чаще, но почему остальные не находят, данные не говорят. Это и раскладывают.'),
+  quiz('Что из этого — не новая составляющая для H3?', ['«Вход в обучение не замечают»', '«Первый урок открыт, но брошен»', 'Та же доля нашедших, только в процентах вместо штук'], 2, 'Пересчёт из штук в проценты или новое имя показателя — тот же самый показатель.'),
+  quiz('Как проверить «первый урок брошен»?', ['Доля завершивших первый урок: числитель — завершили, знаменатель — начали', 'Сколько всего уроков на сайте', 'Спросить в чате, кто бросал уроки'], 0, 'В выгрузке такого нет: только число пройденных уроков. Значит, в таблице пишут, как собрать эти данные, не нарушая принципов Lichess.'),
+  say('Файла для задания 6 в заготовках нет — его создаёшь сама: `src/problem_decomposition.md`. В нём гипотеза со ссылкой на задание 3, таблица из трёх составляющих и «Краткий итог»: что проверить первым и какое действие будет уместно при одном результате и какое — при другом.'),
+  nanoStep(D, 'Разложи гипотезу', 'Создай `src/problem_decomposition.md` в nano: гипотеза, таблица из трёх составляющих и «Краткий итог». Сохрани и выйди.', ready,
+    'Каркас файла:\n```\n# Разложение проблемы: H3. Обучение спрятано\n\n| Составляющая | Что может происходить | Как проверить | Что уже известно и чего не хватает |\n|---|---|---|---|\n| 1. Вход не замечают | … | … | … |\n\n## Краткий итог\n\n…\n```',
+    'Пока не всё: нужна ссылка на гипотезу (H1–H5), три строки таблицы, которые начинаются с `| 1.`, `| 2.`, `| 3.`, и абзац под `## Краткий итог`.'),
+  saveStep7([D], 'Задание 6: разложение проблемы'),
+  pkt('Теперь видно, что уже проверено, а что ещё нужно выяснить, прежде чем действовать. Осталась защита.')
+] });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== content/89-p7final.js ===== */
+/* День 7, глава «Чек-поинт» (p7final). */
+(function (G) {
+'use strict';
+const PT = G.PT;
+const { RUN, ranFile, sh, out, pkt, say, quiz } = PT.K7;
+
+PT.FINAL7 = 'Это снова я.\n\nСегодня ты решала, что делать. Проверила, что рекорд скрывает проблему, нашла в отчёте волну и сбой, отличила связь от причины и записала оценки раньше решения — и то, что заставит тебя признать ошибку.\n\nПомнишь, вчера ты поняла: решает не аналитик. Сегодня решала ты — и каждое число могла показать.\n\nДо связи. Ты из 2030.';
+
+PT.CH.push({ id: 'p7final', proj: 'p7', title: 'Чек-поинт', sub: 'Сдача и защита: рассказ, «не верим», изменение условий', task: 'gcp', cwd: 'repo',
+  mat: [['README.md', 'Чек-поинт'], ['acceptance_rus.md', 'Как проходит'], ['acceptance_rus.md', 'Вопросы на изменение условий']],
+  steps: [
+  pkt('Правильного решения нет: оценивают не выбор, а то, как ты его обосновала и выдерживает ли оно вопросы.'),
+  { k: 'table', t: 'Что сдаётся за день', head: ['Файл', 'Как проверяется'], rows: [
+    ['`src/ex01.md`', '`python3 src/run_sql.py src/ex01.md`'],
+    ['`src/ex02.md`', 'запуск и ячейки отчёта'],
+    ['`src/ex03.md`', 'запуск: путь, сигналы, гипотезы'],
+    ['`src/ex04.md`, `src/rice.csv`', 'запуск и `git log`: rice раньше задания 5'],
+    ['`src/ex05.md`, `src/wireframe.html`', 'запуск, каркас — в браузере'],
+    ['`src/problem_decomposition.md`', 'три составляющие и итог'],
+    ['`src/prototype/`, `src/ex07.md`', 'бонус: прототип с ИИ — в тренажёре его нет']
+  ] },
+  say('Защита по шагам:\n- **рассказ — 3 минуты**: проблема одним числом, гипотеза, что было и что стало, как измеришь и что докажет ошибку;\n- **не верим**: проверяющий просит показать источник чисел, запускает запросы, меняет одну оценку в `rice.csv` и просит до запуска сказать, изменится ли порядок;\n- **изменение условий**: два вопроса из `acceptance_rus.md`;\n- **данные**: запускает задания 1 и 2 и сверяет числа.'),
+  quiz('Проверяющий меняет трудозатраты H2 с 7.5 на 15. Изменится ли порядок?', ['Нет: H2 падает с 45 до 22, H1 остаётся первой', 'Да: H2 станет лидером', 'Станет поровну'], 0, 'Оценка обратно пропорциональна трудозатратам: вдвое больше дней — вдвое меньше оценка. Лидер не меняется, а H2 опускается ниже H3.'),
+  quiz('Бюджет урезали вдвое: 300 000 ₽. Что с решением за 232 000 ₽?', ['Влезает, но на вторую гипотезу денег уже не хватит', 'Не влезает', 'Неважно'], 0, 'Отвечая на изменение условий, называют, что решение теряет: здесь — запас на следующую гипотезу.'),
+  quiz('Новичков стало вдвое больше. Что меняется в RICE?', ['Охват всех гипотез вдвое — порядок тот же', 'Только охват H1', 'Порядок обязательно меняется'], 0, 'Если вырос охват всех гипотез одинаково, порядок не сдвигается. Если новые новички другие, например слабее, — сдвинутся влияния, и порядок надо пересчитать.'),
+  quiz('Экран после партии трогать запретили. Что делаешь?', ['Беру следующую по оценке гипотезу, которая укладывается в принципы', 'Всё равно делаю блок', 'Отказываюсь от задания'], 0, 'Вторая по оценке — H2: подпись к контролю времени на главной. Её экран другой.'),
+  say('Финальный забег — четыре задачи. «Подсказка» и «Ответ» на месте, но попробуй без них.'),
+  { k: 'do', goal: 'Проверь ветку и изменения', t: 'Одной командой покажи ветку и изменения, которых нет в коммитах.', ok: ev => sh(/^git status( -s| --short)?$/)(ev) && ev.code === 0, ans: 'git status', hint: ['Команда, с которой начинают, когда непонятно, что происходит'] },
+  { k: 'do', goal: 'Запусти задание 1', t: 'Проверяющий запускает задания 1–2 и сверяет числа. Запусти задание 1.', ok: ev => ranFile('ex01.md')(ev), ans: RUN('ex01.md'), hint: ['`run_sql.py` и файл задания 1'] },
+  { k: 'do', goal: 'Покажи таблицу RICE', t: 'Запусти раздел «Таблица RICE» из задания 4.', ok: ev => /run_sql\.py (\.\/)?src\/ex04\.md "7\. Таблица"$/.test((ev.line || '').trim()) && /\('H1'/.test(out(ev)), ans: RUN('ex04.md', '7. Таблица'), hint: ['`run_sql.py`, файл задания 4 и заголовок в кавычках'] },
+  { k: 'do', goal: 'Покажи порядок коммитов', t: 'Покажи историю коротко: коммит `rice` должен быть раньше задания 5.', ok: sh(/^git log --oneline/), ans: 'git log --oneline', hint: ['`git log` с флагом, который сжимает коммит до строки'] },
+  { k: 'final', proj: 'p7' }
+] });
+})(typeof window !== 'undefined' ? window : globalThis);
+
 /* ===== content/98-materials.js ===== */
 /* Where each chapter's topic is in the Pool's own files: in the Pool there is no internet, only the task's
    repository with README and the handbooks in materials/. The chapter header shows these as «file → section».
@@ -7073,6 +8039,7 @@ PT.CHEAT = [
   ['Справка', [['команда --help', 'показать краткую справку'], ['help cd', 'показать справку по встроенным командам bash'], ['man команда', 'открыть руководство, выход — q'], ['python3 -m pydoc str.strip', 'показать справку по Python']]],
   ['Git', [['git clone адрес', 'скачать репозиторий'], ['git branch -a', 'показать все ветки: свои и на сервере (remotes/origin/…)'], ['git checkout develop', 'перейти в ветку'], ['git checkout -b develop', 'создать ветку и перейти'], ['git status', 'показать ветку и что изменено'], ['git diff', 'показать изменения, ещё не добавленные через git add'], ['git diff --cached', 'показать, что попадёт в коммит'], ['git add файл', 'подготовить к коммиту'], ['git commit -m "…"', 'сохранить точку истории'], ['git log --oneline', 'показать историю коммитов, по строке на коммит'], ['git push -u origin develop', 'отправить ветку в GitLab в первый раз'], ['git push', 'отправить новые коммиты в GitLab'], ['git restore файл', 'вернуть файл к последнему коммиту'], ['git status -h', 'показать краткую справку команды']]],
   ['Команда и экзамен', [['git pull', 'забрать коммиты коллег — перед каждым git push'], ['Updates were rejected', 'на сервере чужой коммит: git pull, потом снова git push'], ['Merge branch … в редакторе', 'сообщение слияния после git pull: «Сохранить и выйти»'], ['CONFLICT (content)', 'двое правили одни строки: оставь нужные, удали метки <<<<<<< ======= >>>>>>>, потом git add и git commit'], ['git merge --abort', 'отменить слияние, если запуталась'], ['git clone адрес day2', 'прошлый репозиторий — в папку рядом, не внутрь командного'], ['tail -n +2 файл >> datasets/team.csv', 'дописать строки без заголовка; одиночный > стёр бы файл'], ['python3 testing/run_tests.py всё', 'проверить экзамен целиком'], ['python3 src/exam.py < answers.txt', 'экзамен с ответами из файла: имя, потом по ответу в строке'], ['bash run_exam.sh --stable', 'экзамен с устойчивым итогом (бонус)']]],
+  ['Метрики (день 7)', [['COUNT(DISTINCT user_id)', 'разные люди: за день — DAU, за неделю — WAU, за месяц — MAU'], ['COUNT(*) * 1.0 / COUNT(DISTINCT date)', 'средний DAU: * 1.0 — чтобы деление не было целым'], ['GROUP BY signup_month = month', 'группы по условию: 1 — да, 0 — нет'], ['ROUND(d7 * 100.0 / d0, 1)', 'удержание дня 7 в процентах'], ['WHERE d7 IS NOT NULL', 'отбросить когорты, чей день ещё не наступил'], ["signup_date LIKE '2026-07%'", 'все даты июля'], ['python3 src/chart.py "SELECT …" имя', 'график по запросу: src/charts/имя.html'], ['cp откуда куда', 'скопировать файл']]],
   ['SQL (день 6)', [['python3 src/run_sql.py -e "SELECT …"', 'один запрос, не записывая его в файл'], ['python3 src/run_sql.py src/ex03.md', 'все запросы из блоков ```sql файла'], ['SELECT поле FROM таблица LIMIT 3', 'взять поля, первые три строки'], ['WHERE period = \'после\' AND written = 1', 'оставить подходящие строки'], ['ORDER BY 2 DESC', 'сортировать по второму полю, по убыванию'], ['COUNT(*), COUNT(DISTINCT login)', 'строки и разные значения'], ['GROUP BY topic', 'посчитать отдельно по каждой группе'], ['HAVING COUNT(*) > 100', 'оставить нужные группы'], ['ROUND(AVG(bot_result = \'закрыл\'), 3)', 'доля — это AVG от условия'], ['agent_id IS NULL', 'пустое значение; = NULL так не работает']]],
   ['Python: файл и функции', [['with open(path, encoding="utf-8") as source:', 'открыть файл; закроется сам'], ['text = source.read()', 'прочитать файл целиком в строку'], ['text.split("\\n")', 'разрезать на строки'], ['line.split(";")', 'разрезать строку на поля'], ['int("7")', 'строку — в число; на "два" будет ValueError'], ['name.replace("\\\\n", "\\n")', 'записанный \\n — в настоящий перенос'], ['for x in items:', 'повторить для каждого элемента'], ['continue', 'сразу к следующему шагу цикла'], ['x not in ["1", "2", "3"]', 'x нет в списке'], ['d = {}  d["k"] = 1  d["k"]', 'словарь: положить и достать по ключу'], ['d.get(k, 0) + 1', 'посчитать: текущее число или 0, плюс 1'], ['def f(a):  return x, y', 'функция; вернуть два значения'], ['import bank', 'подключить модуль bank.py'], ['print("ОТЛАДКА:", repr(x))', 'временная печать; убрать до коммита']]],
   ['Проверка кода', [['python3 testing/test_bank.py 1', 'запустить тест Задания 1; без номера — все'], ['python3 src/partner/lint.py src', 'запустить линтер: найдёт небрежности в коде'], ['Traceback', 'читать снизу: последняя строка — что, File … line — где'], ['wc -w файл', 'посчитать слова в файле']]],
@@ -7649,7 +8616,7 @@ const totalOf = pid => chsOf(pid).reduce((n, c) => n + c.steps.filter(s => ISTEP
 const validKeys = pid => Object.keys(P.done).filter(k => { const [c, i] = k.split('.'); const ch = CH.find(x => x.id === c); return ch && projOf(ch) === pid && ch.steps[+i] && ISTEP[ch.steps[+i].k]; });
 const curProj = () => G.ch >= 0 ? projOf(CH[G.ch]) : G.sandbox && G.sbProj ? G.sbProj : projOf(CH.find(c => c.id === P.last) || CH[0]);
 const bytesNow = pid => { pid = pid || curProj(); return Math.min(4096, Math.round(4096 * validKeys(pid).length / totalOf(pid))); };
-const LETTERS = { p1: { lab: 'Вторая часть письма', text: () => PT.FINAL }, p2: { lab: 'Письмо после дня 2', text: () => PT.FINAL2 }, p3: { lab: 'Письмо после дней 3–4', text: () => PT.FINAL3 }, p6: { lab: 'Письмо после дня 6', text: () => PT.FINAL6 } };
+const LETTERS = { p1: { lab: 'Вторая часть письма', text: () => PT.FINAL }, p2: { lab: 'Письмо после дня 2', text: () => PT.FINAL2 }, p3: { lab: 'Письмо после дней 3–4', text: () => PT.FINAL3 }, p6: { lab: 'Письмо после дня 6', text: () => PT.FINAL6 }, p7: { lab: 'Письмо после дня 7', text: () => PT.FINAL7 } };
 function chStat(ch) { let t = 0, d = 0; ch.steps.forEach((s, i) => { if (ISTEP[s.k]) { t++; if (P.done[ch.id + '.' + i]) d++; } }); return { t, d }; }
 
 /* ---------- terminal ---------- */
@@ -7856,15 +8823,20 @@ for (const ev of ['keyup', 'click', 'select']) inp.addEventListener(ev, () => li
 termEl.addEventListener('click', e => { if (e.target === termEl || e.target === tout || e.target.closest('.live')) inp.focus(); });
 $('#tsize').onclick = () => focusPane(stage.dataset.focus === 'term' ? 'read' : 'term');
 $('#tbar').addEventListener('click', e => { if (e.target.id !== 'tsize' && stage.dataset.focus !== 'term') focusPane('term'); });
+/* The command line is a one-line textarea, not an <input>: Chrome on Android puts its passwords / cards / addresses
+   bar above the keyboard for an <input> even with autocomplete="off", and that bar eats the screen. So ⏎ sends the
+   line here (the form's button still sends it too), and a line break that gets in some other way becomes a space. */
+inp.addEventListener('beforeinput', e => { if (e.inputType === 'insertLineBreak' || e.inputType === 'insertParagraph') { e.preventDefault(); submitLine(); } });
 inp.addEventListener('keydown', e => {
-  if (e.key === 'ArrowUp') { e.preventDefault(); hist(-1); }
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); submitLine(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); hist(-1); }
   else if (e.key === 'ArrowDown') { e.preventDefault(); hist(1); }
   else if (e.key === 'Tab') { e.preventDefault(); tab(); }
   else if (e.ctrlKey && /^[cC]$/.test(e.key) && inp.selectionStart === inp.selectionEnd) { e.preventDefault(); sig('INTR'); }
   else if (e.ctrlKey && /^[dD]$/.test(e.key)) { e.preventDefault(); sig('EOF'); }
   else if (e.ctrlKey && /^[lL]$/.test(e.key)) { e.preventDefault(); term.clear(); }
 });
-inp.addEventListener('input', () => { if (G.mode === 'pager' && /q/i.test(inp.value)) { inp.value = ''; resolvePend('q'); return; } live.draw(); });
+inp.addEventListener('input', () => { if (/[\r\n]/.test(inp.value)) inp.value = inp.value.replace(/[\r\n]+/g, ' '); if (G.mode === 'pager' && /q/i.test(inp.value)) { inp.value = ''; resolvePend('q'); return; } live.draw(); });
 
 const io = {
   write: (t, c) => term.write(t, c),
@@ -7961,7 +8933,12 @@ async function renderPassive(st) {
     case 'code': return add('card', '<div class="lab">' + esc(st.label) + '</div><pre class="code">' + esc(st.t) + '</pre>');
     case 'img': {
       const n = PT.vfs.node(S, PT.rootOf(S) + '/' + st.file); const t = n && n.f ? n.t : '';
-      return add('card', '<div class="lab">' + esc(st.file) + '</div>' + (/^<svg[\s>]/.test(t) ? '<img class="chart" alt="' + esc(st.alt || st.file) + '" src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(t) + '">' : '<p>Картинки пока нет: сначала запусти скрипт, который её рисует.</p>') + (st.t ? md(st.t) : ''));
+      /* a picture: an SVG file or a page with an SVG inside (src/chart.py); any other page (a wireframe) is shown as is */
+      const svg = (t.match(/<svg[\s>][\s\S]*<\/svg>/) || [''])[0];
+      const body = svg ? '<img class="chart" alt="' + esc(st.alt || st.file) + '" src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '">'
+        : /<html[\s>]/i.test(t) ? '<iframe class="page" sandbox="" title="' + esc(st.alt || st.file) + '" srcdoc="' + esc(t) + '"></iframe>'
+        : '<p>Картинки пока нет: сначала запусти скрипт, который её рисует.</p>';
+      return add('card', '<div class="lab">' + esc(st.file) + '</div>' + body + (st.t ? md(st.t) : ''));
     }
     case 'demo': {
       const el = add('card demo', '<div class="lab">Пример</div><pre class="tb"></pre>' + (st.note ? md(st.note) : ''));
@@ -8254,7 +9231,7 @@ async function openSandbox() {
   if (gen !== G.gen) return;
   prep.remove();
   G.S.cwd = PT.rootOf(G.S); G.S.env.PWD = G.S.cwd; G.pyHist = []; updateTop(); PT.pyb.prefetch();
-  add('card head', '<div class="lab">Без заданий и проверок</div><h1>Песочница</h1>' + md(pid === 'p6' ? 'Здесь всё так, как после последней главы дня 6: капсула-6 склонирована, ветка `develop`, запросы заданий 1–5 и 8 на месте. Пробуй что угодно — сломать можно, а «Песочница» на карте всё вернёт.\n\nИдеи:\n- `python3 src/run_sql.py -e "SELECT topic, COUNT(*) FROM clean GROUP BY topic"` — свой запрос, не записывая его в файл\n- перенеси строку `src/razmetka.csv` в соседний блок и посмотри, куда сдвинется главное число: `python3 src/run_sql.py src/ex06.md "Главное число"`\n- поменяй заголовок графика в `src/ex06_chart.py` и запусти его снова' : pid === 'p3' ? 'Здесь всё так, как после последней главы дней 3–4: капсула-3 склонирована, ветка `develop`, экзамен собран и проходит тесты. Пробуй что угодно — сломать можно, а «Песочница» на карте всё вернёт.\n\nИдеи:\n- пройди свой экзамен `bash run_exam.sh` и посмотри `results.csv`\n- допиши вопрос в `datasets/team.csv` и проверь его `check_bank.py` и матрицей\n- попробуй своё правило для `--own` и сравни с лесенкой на одном файле ответов' : pid === 'p2' ? 'Здесь всё так, как после последней главы дня 2: капсула-2 склонирована, ветка `develop`, `src/bank.py` готов. Пробуй что угодно — сломать можно, а «Песочница» на карте всё вернёт.\n\nИдеи:\n- добавь в `datasets/my_questions.csv` ещё вопросов и посмотри `--matrix`\n- испорти строку в копии банка и проверь, что программа её пропустит\n- поменяй функцию в `src/bank.py` и посмотри, что скажут тесты и линтер' : 'Здесь всё так, как после последней главы: капсула склонирована, ветка `develop`, скрипт и программы на месте. Пробуй что угодно — сломать можно, а «Песочница» на карте всё вернёт.\n\nИдеи:\n- посчитай по банку что-нибудь своё: например, вопросы типа `короткий` через `grep -c`\n- напиши в nano свою программу-проверку и прогони её через `<` и `diff`\n- `python3` — и поэкспериментируй со строками\n- `man grep`, `man cut` — почитай справку'));
+  add('card head', '<div class="lab">Без заданий и проверок</div><h1>Песочница</h1>' + md(pid === 'p7' ? 'Здесь всё так, как после последней главы дня 7: капсула-7 склонирована, ветка `develop`, задания 1–6 на месте. Пробуй что угодно — сломать можно, а «Песочница» на карте всё вернёт.\n\nИдеи:\n- `python3 src/run_sql.py -e "SELECT signup_month, ROUND(AVG(back_d1) * 100, 1) FROM newcomers GROUP BY signup_month"` — свой запрос, не записывая его в файл\n- поменяй одну оценку в `src/rice.csv` и до запуска скажи, изменится ли порядок: `python3 src/run_sql.py src/ex04.md "7. Таблица"`\n- нарисуй WAU: `python3 src/chart.py "SELECT week, COUNT(DISTINCT user_id) AS wau FROM act GROUP BY week" wau`' : pid === 'p6' ? 'Здесь всё так, как после последней главы дня 6: капсула-6 склонирована, ветка `develop`, запросы заданий 1–5 и 8 на месте. Пробуй что угодно — сломать можно, а «Песочница» на карте всё вернёт.\n\nИдеи:\n- `python3 src/run_sql.py -e "SELECT topic, COUNT(*) FROM clean GROUP BY topic"` — свой запрос, не записывая его в файл\n- перенеси строку `src/razmetka.csv` в соседний блок и посмотри, куда сдвинется главное число: `python3 src/run_sql.py src/ex06.md "Главное число"`\n- поменяй заголовок графика в `src/ex06_chart.py` и запусти его снова' : pid === 'p3' ? 'Здесь всё так, как после последней главы дней 3–4: капсула-3 склонирована, ветка `develop`, экзамен собран и проходит тесты. Пробуй что угодно — сломать можно, а «Песочница» на карте всё вернёт.\n\nИдеи:\n- пройди свой экзамен `bash run_exam.sh` и посмотри `results.csv`\n- допиши вопрос в `datasets/team.csv` и проверь его `check_bank.py` и матрицей\n- попробуй своё правило для `--own` и сравни с лесенкой на одном файле ответов' : pid === 'p2' ? 'Здесь всё так, как после последней главы дня 2: капсула-2 склонирована, ветка `develop`, `src/bank.py` готов. Пробуй что угодно — сломать можно, а «Песочница» на карте всё вернёт.\n\nИдеи:\n- добавь в `datasets/my_questions.csv` ещё вопросов и посмотри `--matrix`\n- испорти строку в копии банка и проверь, что программа её пропустит\n- поменяй функцию в `src/bank.py` и посмотри, что скажут тесты и линтер' : 'Здесь всё так, как после последней главы: капсула склонирована, ветка `develop`, скрипт и программы на месте. Пробуй что угодно — сломать можно, а «Песочница» на карте всё вернёт.\n\nИдеи:\n- посчитай по банку что-нибудь своё: например, вопросы типа `короткий` через `grep -c`\n- напиши в nano свою программу-проверку и прогони её через `<` и `diff`\n- `python3` — и поэкспериментируй со строками\n- `man grep`, `man cut` — почитай справку'));
   loop(gen); toBottom();
 }
 
@@ -8355,7 +9332,7 @@ function openMap() {
   }).join('');
   $('#mlist').querySelectorAll('[data-c]').forEach(x => { x.onclick = () => openChapter(+x.dataset.c); });
   $('#mlist').querySelectorAll('[data-r]').forEach(x => { x.onclick = () => openChapter(+x.dataset.r, 0); });
-  $('#mletter').hidden = bytesNow('p1') < 4096; $('#mletter2').hidden = bytesNow('p2') < 4096; $('#mletter3').hidden = bytesNow('p3') < 4096; $('#mletter6').hidden = bytesNow('p6') < 4096;
+  $('#mletter').hidden = bytesNow('p1') < 4096; $('#mletter2').hidden = bytesNow('p2') < 4096; $('#mletter3').hidden = bytesNow('p3') < 4096; $('#mletter6').hidden = bytesNow('p6') < 4096; $('#mletter7').hidden = bytesNow('p7') < 4096;
   $('#mtr').textContent = 'Пояснения на русском: ' + (P.tr === false ? 'выкл' : 'вкл');
   $('#map').hidden = false; $('#map').scrollTop = 0;
 }
@@ -8372,6 +9349,7 @@ $('#mtr').onclick = () => { P.tr = P.tr === false; save(); $('#mtr').textContent
 $('#mletter').onclick = () => { $('#map').hidden = true; add('card head', '<h1>' + LETTERS.p1.lab + '</h1>'); renderFinal({ proj: 'p1' }); toBottom(); };
 $('#mletter3').onclick = () => { $('#map').hidden = true; add('card head', '<h1>' + LETTERS.p3.lab + '</h1>'); renderFinal({ proj: 'p3' }); toBottom(); };
 $('#mletter6').onclick = () => { $('#map').hidden = true; add('card head', '<h1>' + LETTERS.p6.lab + '</h1>'); renderFinal({ proj: 'p6' }); toBottom(); };
+$('#mletter7').onclick = () => { $('#map').hidden = true; add('card head', '<h1>' + LETTERS.p7.lab + '</h1>'); renderFinal({ proj: 'p7' }); toBottom(); };
 $('#mletter2').onclick = () => { $('#map').hidden = true; add('card head', '<h1>' + LETTERS.p2.lab + '</h1>'); renderFinal({ proj: 'p2' }); toBottom(); };
 $('#brst').onclick = async () => { if (G.ch < 0) return; if (await ask('Начать главу «' + CH[G.ch].title + '» заново? Байты за пройденные шаги останутся.', 'Начать заново')) openChapter(G.ch, 0); };
 $('#mreset').onclick = async () => { if (await ask('Стереть весь прогресс и байты на этом устройстве? Вернуть их будет нельзя.', 'Стереть')) { const name = P.name; P = blank(); P.name = name; save(); openChapter(0, 0); } };
